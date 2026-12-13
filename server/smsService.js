@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import twilio from 'twilio';
 import https from 'https';
 
-const OTP_SECRET = process.env.OTP_SECRET || 'ctr-nirmal-kumar-secret-key-salt-2026';
+const OTP_SECRET = process.env.OTP_SECRET || 'vms-mustafa-secret-key-salt-2026';
 const OTP_EXPIRY_MINUTES = 5;
 const RESEND_COOLDOWN_SECONDS = 60;
 const MAX_VERIFY_ATTEMPTS = 5;
@@ -65,7 +65,7 @@ export async function sendOtpSms(phone, otp, purpose) {
   // Format phone to E.164 (+91XXXXXXXXXX)
   const normalizedPhone = phone.startsWith('+91') ? phone : `+91${phone.replace(/\D/g, '')}`;
   const purposeText = purpose === 'submit_petition' ? 'Petition Submission' : 'Petition Tracking';
-  const messageBody = `Your OTP for CTR Nirmal Kumar Citizen Portal (${purposeText}) is ${otp}. Valid for 5 minutes. Do not share this code with anyone.`;
+  const messageBody = `Your OTP for V.M.S. Mustafa Citizen Portal (${purposeText}) is ${otp}. Valid for 5 minutes. Do not share this code with anyone.`;
 
   // Real Twilio Delivery
   if (provider === 'twilio') {
@@ -107,7 +107,7 @@ export async function sendOtpSms(phone, otp, purpose) {
   if (provider === 'msg91') {
     const authKey = process.env.MSG91_AUTH_KEY;
     const templateId = process.env.MSG91_TEMPLATE_ID;
-    const senderId = process.env.MSG91_SENDER_ID || 'CTRNKL';
+    const senderId = process.env.MSG91_SENDER_ID || 'VMSMLA';
 
     if (!authKey || !templateId || authKey.includes('YOUR_')) {
       if (isDevMode) {

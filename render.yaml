@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: ctr-nirmal-kumar-portal
+    name: vms-mustafa-portal
     env: node
     plan: free
     region: singapore
@@ -23,7 +23,7 @@ services:
       - key: SMTP_APP_PASSWORD
         sync: false
       - key: SMTP_FROM
-        value: CTR Nirmal Kumar Citizen Portal <ironkyle007@gmail.com>
+        value: V.M.S. Mustafa Citizen Portal <ironkyle007@gmail.com>
       - key: OTP_DEV_MODE
         value: "false"
 

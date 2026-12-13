@@ -60,18 +60,18 @@ const isVideoAttachment = (filename, mimeType) => {
 
 export default function AdminApp() {
   // Language state (Tamil / English)
-  const [language, setLanguage] = useState(() => localStorage.getItem("ctr_admin_lang") || "தமிழ்");
+  const [language, setLanguage] = useState(() => localStorage.getItem("vms_admin_lang") || "தமிழ்");
   const tamil = language === "தமிழ்";
 
   const toggleLanguage = (lang) => {
     setLanguage(lang);
-    localStorage.setItem("ctr_admin_lang", lang);
+    localStorage.setItem("vms_admin_lang", lang);
   };
 
-  const [token, setToken] = useState(() => sessionStorage.getItem("ctr_admin_token") || "");
+  const [token, setToken] = useState(() => sessionStorage.getItem("vms_admin_token") || "");
   const [adminUser, setAdminUser] = useState(() => {
     try {
-      const u = sessionStorage.getItem("ctr_admin_user");
+      const u = sessionStorage.getItem("vms_admin_user");
       return u ? JSON.parse(u) : null;
     } catch {
       return null;
@@ -170,9 +170,9 @@ export default function AdminApp() {
         );
       }
 
-      sessionStorage.setItem("ctr_admin_token", data.token);
+      sessionStorage.setItem("vms_admin_token", data.token);
       if (data.user) {
-        sessionStorage.setItem("ctr_admin_user", JSON.stringify(data.user));
+        sessionStorage.setItem("vms_admin_user", JSON.stringify(data.user));
         setAdminUser(data.user);
       }
       setToken(data.token);
@@ -187,7 +187,7 @@ export default function AdminApp() {
 
   // 3. Admin Logout
   const handleLogout = async () => {
-    const activeToken = token || sessionStorage.getItem("ctr_admin_token");
+    const activeToken = token || sessionStorage.getItem("vms_admin_token");
     try {
       if (activeToken) {
         await fetch("/api/admin/logout", {
@@ -198,8 +198,8 @@ export default function AdminApp() {
     } catch (err) {
       console.warn("Logout error:", err);
     } finally {
-      sessionStorage.removeItem("ctr_admin_token");
-      sessionStorage.removeItem("ctr_admin_user");
+      sessionStorage.removeItem("vms_admin_token");
+      sessionStorage.removeItem("vms_admin_user");
       setToken("");
       setAdminUser(null);
       setPetitions([]);
@@ -390,7 +390,7 @@ export default function AdminApp() {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `CTR_NirmalKumar_Petitions_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `VMS_Mustafa_Petitions_Report_${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -477,13 +477,13 @@ export default function AdminApp() {
 
           <div className="admin-page-header">
             <div className="admin-page-emblem-wrap">
-              <img src="/hero-thalaivar.png" alt="CTR Nirmal Kumar" className="admin-page-emblem" />
+              <img src="/hero-thalaivar.png" alt="V.M.S. Mustafa" className="admin-page-emblem" />
             </div>
             <span className="admin-page-kicker">
               {tamil ? "தமிழ்நாடு சட்டமன்ற உறுப்பினர் அலுவலகம்" : "TAMIL NADU LEGISLATIVE ASSEMBLY"}
             </span>
             <h1 className="admin-page-title">
-              {tamil ? "சி.டி.ஆர். நிர்மல் குமார் தொகுதி அலுவலகம்" : "Office of CTR Nirmal Kumar, MLA"}
+              {tamil ? "வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்" : "Office of V.M.S. Mustafa, MLA"}
             </h1>
             <p className="admin-page-subtitle">
               {tamil
@@ -597,7 +597,7 @@ export default function AdminApp() {
           <img src="/hero-thalaivar.png" alt="Emblem" className="admin-topbar-emblem" />
           <div>
             <h1 className="admin-topbar-title">
-              {tamil ? "சி.டி.ஆர். நிர்மல் குமார் தொகுதி அலுவலகம்" : "Office of CTR Nirmal Kumar, MLA"}
+              {tamil ? "வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்" : "Office of V.M.S. Mustafa, MLA"}
             </h1>
             <span className="admin-topbar-subtitle">
               {tamil
@@ -1151,7 +1151,7 @@ export default function AdminApp() {
                     placeholder={
                       tamil
                         ? "எ.கா: மனு பரிசீலிக்கப்பட்டு உரிய துறை அதிகாரிகளுக்கு நடவடிக்கைக்காக பரிந்துரைக்கப்பட்டுள்ளது."
-                        : "e.g. Petition reviewed and forwarded to Thiruparankundram department engineers for prompt resolution."
+                        : "e.g. Petition reviewed and forwarded to Madurai Central department engineers for prompt resolution."
                     }
                     className="inspector-notes-textarea"
                   />
@@ -1222,8 +1222,8 @@ export default function AdminApp() {
                 </h3>
                 <small style={{ color: "#6b5a51" }}>
                   {tamil
-                    ? "சி.டி.ஆர். நிர்மல் குமார் தொகுதி அலுவலகம் · திருப்பரங்குன்றம்"
-                    : "Office of CTR Nirmal Kumar, MLA · Thiruparankundram Constituency"}
+                    ? "வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம் · மதுரை மத்தியம்"
+                    : "Office of V.M.S. Mustafa, MLA · Madurai Central Constituency"}
                 </small>
               </div>
               <button onClick={() => setShowReportsModal(false)} className="admin-search-clear" style={{ position: "static" }}>

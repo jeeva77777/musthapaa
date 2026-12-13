@@ -11,22 +11,22 @@ import {
 } from "lucide-react";
 
 // ============================================================
-// MLA CONSTITUENCY OFFICE - C.T.R. NIRMAL KUMAR (AC 195)
-// Precise Coordinates: Tirunagar Main Rd, Thiruparankundram
+// MLA CONSTITUENCY OFFICE - V.M.S. MUSTAFA (MADHAR BADHURUDEEN)
+// Madurai Central Constituency, Madurai
 // ============================================================
 const MLA_OFFICE = {
   titleEn: "MLA Office",
   titleTa: "எம்.எல்.ஏ அலுவலகம்",
-  fullTitleEn: "CTR Nirmal Kumar MLA Constituency Office & Citizen Hub",
-  fullTitleTa: "சி.டி.ஆர். நிர்மல் குமார் எம்.எல்.ஏ அலுவலகம் & மக்கள் மையம்",
-  addressEn: "No. 45, Tirunagar Main Rd, (Near 2nd Bus Stop), Thiruparankundram, Madurai, Tamil Nadu 625006",
-  addressTa: "எண். 45, திருநகர் பிரதான சாலை (2வது பேருந்து நிறுத்தம் அருகில்), திருப்பரங்குன்றம், மதுரை, தமிழ்நாடு 625006",
-  email: "tpkmlactr@gmail.com",
-  phone: "80156 64603",
-  phoneDisplay: "80156 64603",
+  fullTitleEn: "V.M.S. Mustafa (Madhar Badhurudeen) MLA Constituency Office & Citizen Hub",
+  fullTitleTa: "வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்) எம்.எல்.ஏ அலுவலகம் & மக்கள் மையம்",
+  addressEn: "Madurai Central Assembly Constituency Office, Simmakkal / SS Colony, Madurai, Tamil Nadu 625001",
+  addressTa: "மதுரை மத்திய சட்டமன்றத் தொகுதி அலுவலகம், சிம்மக்கல் / எஸ்.எஸ். காலனி, மதுரை, தமிழ்நாடு 625001",
+  email: "mlamaduraicentral@tn.gov.in",
+  phone: "+91 452 234 0193",
+  phoneDisplay: "Update Office Phone",
   phoneBadge: "24/7",
-  lat: 9.8765,
-  lng: 78.0675
+  lat: 9.9252,
+  lng: 78.1198
 };
 
 export default function MlaOfficeSection({ tamil = true }) {
@@ -109,10 +109,21 @@ export default function MlaOfficeSection({ tamil = true }) {
     // Zoom control at top right
     L.control.zoom({ position: "topright" }).addTo(map);
 
-    // Clean Google Maps Road tile layer
-    L.tileLayer("https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}", {
+    // Reliable public road tile layer (OpenStreetMap) with automatic fallback to CartoDB Voyager
+    const primaryTiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19
-    }).addTo(map);
+    });
+    let fallbackApplied = false;
+    primaryTiles.on("tileerror", () => {
+      if (fallbackApplied || !mapInstanceRef.current) return;
+      fallbackApplied = true;
+      map.removeLayer(primaryTiles);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        maxZoom: 19,
+        subdomains: "abcd"
+      }).addTo(map);
+    });
+    primaryTiles.addTo(map);
 
     const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${MLA_OFFICE.lat},${MLA_OFFICE.lng}`;
 
@@ -177,7 +188,20 @@ export default function MlaOfficeSection({ tamil = true }) {
 
     mapInstanceRef.current = map;
 
+    // Ensure Leaflet recalculates dimensions after reveal animations or container resize
+    const resizeTimer = setTimeout(() => {
+      map.invalidateSize();
+    }, 300);
+    const resizeObserver = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(() => map.invalidateSize())
+      : null;
+    if (resizeObserver && mapContainerRef.current) {
+      resizeObserver.observe(mapContainerRef.current);
+    }
+
     return () => {
+      clearTimeout(resizeTimer);
+      if (resizeObserver) resizeObserver.disconnect();
       map.remove();
       mapInstanceRef.current = null;
     };

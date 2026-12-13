@@ -93,289 +93,111 @@ const parseEventDateValue = (dateStr = "") => {
 const sortByNewestDate = (items) =>
   [...items].sort((a, b) => parseEventDateValue(b.date) - parseEventDateValue(a.date));
 
-const media = "https://ctrnirmalkumar.com/wp-content/uploads/2026/";
 const rawStories = [
   {
-    id: "madurai-bni-mmd-2026",
-    date: "05 DEC 2026",
-    dateTamil: "05 டிசம்பர் 2026",
-    category: "BUSINESS & ENTERPRISE · MADURAI",
-    categoryTamil: "தொழில் & வணிகம் · மதுரை",
-    title: "Madurai: Minister CTR Nirmal Kumar Interacts with Entrepreneurs at MMD 2026 – BNI Business Conclave",
-    tamil: "மதுரை: MMD 2026 – BNI வணிகக் கூட்டத்தில் தொழில்முனைவோர்களுடன் அமைச்சர் CTR. நிர்மல் குமார் கலந்துரையாடல்",
-    summary: "On 05.12.2026, Hon’ble Minister for Energy & Law Thiru. CTR Nirmal Kumar attended the MMD 2026 – BNI Business Meet held at The Residency Signature Hotel (5 L), Madurai, and interacted with entrepreneurs and business leaders. Madurai West MLA Thiru. S.R. Thangapandi and Madurai South MLA Thiru. M.M. Gobisan were present.",
-    summaryTamil: "05.12.2026 அன்று மதுரை மாவட்டம் 5 L, The Residency Signature ஹோட்டலில் நடைபெற்ற MMD 2026 – BNI வணிகக் கூட்டத்தில் கலந்துகொண்டு, தொழில்முனைவோர்கள் மற்றும் வணிகத் துறையினருடன் மாண்புமிகு எரிசக்தி மற்றும் சட்டத்துறை அமைச்சர் திரு. CTR நிர்மல் குமார் அவர்கள் கலந்துரையாடினார். இந்நிகழ்வில் மதுரை மேற்கு சட்டமன்ற உறுப்பினர் திரு. எஸ்.ஆர். தங்கப்பாண்டி மற்றும் மதுரை தெற்கு சட்டமன்ற உறுப்பினர் திரு. எம்.எம். கோபிசன் ஆகியோர் உடனிருந்தனர்.",
-    image: "/madurai-bni-mmd-2.jpg",
-    photos: [
-      "/madurai-bni-mmd-2.jpg",
-      "/madurai-bni-mmd-1.jpg",
-      "/madurai-bni-mmd-3.jpg"
-    ],
-    videoUrl: "/madurai-bni-mmd-2026.mp4",
-    alt: "Minister CTR Nirmal Kumar addressing entrepreneurs at MMD 2026 BNI Business Meet in Madurai",
-    altTamil: "மதுரை MMD 2026 – BNI வணிகக் கூட்டத்தில் உரையாற்றும் அமைச்சர் CTR நிர்மல் குமார்",
-    caption: "MMD 2026 · BNI MADURAI",
-    captionTamil: "MMD 2026 · BNI மதுரை"
+    id: "dec-2026-peoples-voice-actions",
+    date: "12 DEC 2026",
+    dateTamil: "12 டிசம்பர் 2026",
+    category: "PEOPLE’S VOICE · STATEMENT",
+    categoryTamil: "மக்களின் குரல் · அறிக்கை",
+    title: "“Actions Speak Louder Than Words”: MLA V.M.S. Mustafa Highlights Tamil Pride & People-Centric Governance",
+    tamil: "“பேச்சால் அல்ல... செயலால்”: உலகத் தமிழர்களின் உணர்வும் மக்களுக்கான ஆட்சியும் — MLA வி.எம்.எஸ். முஸ்தபா",
+    summary: "Madurai Central MLA and District Secretary V.M.S. Mustafa shared statements emphasizing action-oriented governance, Tamil heritage across the globe, and the enduring public support for people-first leadership in Tamil Nadu.",
+    summaryTamil: "தமிழ்நாட்டில் மக்களின் பேராதரவுடன் நடைபெறும் மக்கள் நல ஆட்சியின் செயல்பாடுகளையும், உலகத் தமிழர்களின் உணர்வையும் முன்வைத்து “பேச்சால் அல்ல... செயலால்” என்ற தலைப்பில் மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர் வி.எம்.எஸ். முஸ்தபா கருத்து தெரிவித்தார்.",
+    image: null,
+    photos: [],
+    instagramUrl: "https://www.instagram.com/vms_mustafa_mla/",
+    alt: "MLA V.M.S. Mustafa official portrait and statement update",
+    altTamil: "மதுரை மத்திய தொகுதி MLA வி.எம்.எஸ். முஸ்தபா அறிக்கை",
+    caption: "PEOPLE’S VOICE · @VMS_MUSTAFA_MLA",
+    captionTamil: "மக்களின் குரல் · @VMS_MUSTAFA_MLA"
   },
   {
-    id: "tcoa-silver-jubilee-chennai",
-    date: "02 DEC 2026",
-    dateTamil: "02 டிசம்பர் 2026",
-    category: "SILVER JUBILEE CONFERENCE · CHENNAI",
-    categoryTamil: "வெள்ளி விழா மாநாடு · சென்னை",
-    title: "Chennai: Minister CTR Nirmal Kumar Addresses & Greets Tamil Nadu Cable TV Operators Association (TCOA) 25th Silver Jubilee Conference",
-    tamil: "சென்னை: தமிழக கேபிள் டிவி ஆபரேட்டர்கள் பொதுநலச் சங்கத்தின் (TCOA) 25-ஆம் ஆண்டு வெள்ளி விழா மாநாட்டில் பங்கேற்பு — CTR. நிர்மல் குமார்",
-    summary: "Attended the 25th Silver Jubilee Conference of the Tamil Nadu Cable TV Operators Welfare Association (TCOA) held at Nehru Indoor Stadium, Chennai (02.12.2026). Met and extended warm congratulations and best wishes to TCOA Founder Thiru. Sakilan, State President Thiru. Suba Vellaichamy, State General Secretary Thiru. Radhakrishnan, State Treasurer Thiru. Vishnuvardhan, and cable TV operators gathered from across Tamil Nadu.",
-    summaryTamil: "02.12.2026 அன்று சென்னை நேரு உள்விளையாட்டு அரங்கில் நடைபெற்ற தமிழக கேபிள் டிவி ஆபரேட்டர்கள் பொதுநலச் சங்கத்தின் (TCOA) 25-ஆம் ஆண்டு வெள்ளி விழா மாநாட்டில் கலந்துகொண்டு, சங்கத்தின் நிறுவனர் திரு. சகிலன் அவர்கள், மாநிலத் தலைவர் திரு. சுபா வெள்ளைச்சாமி அவர்கள், மாநிலப் பொதுச்செயலாளர் திரு. ராதாகிருஷ்ணன் அவர்கள், மாநிலப் பொருளாளர் திரு. விஷ்ணுவர்தன் அவர்கள் மற்றும் தமிழ்நாடு முழுவதிலுமிருந்து வருகை தந்த கேபிள் டிவி ஆபரேட்டர்களைச் சந்தித்து பாராட்டுகளையும் வாழ்த்துகளையும் தெரிவித்தார்.",
-    image: "/tcoa-silver-jubilee-2.jpg",
-    photos: [
-      "/tcoa-silver-jubilee-2.jpg",
-      "/tcoa-silver-jubilee-1.jpg",
-      "/tcoa-silver-jubilee-3.jpg"
-    ],
-    videoUrl: "/tcoa-silver-jubilee.mp4",
-    alt: "CTR Nirmal Kumar addressing the TCOA 25th Silver Jubilee Conference at Nehru Indoor Stadium, Chennai",
-    altTamil: "சென்னை நேரு உள்விளையாட்டு அரங்கில் நடைபெற்ற TCOA 25-ஆம் ஆண்டு வெள்ளி விழா மாநாட்டில் உரையாற்றும் CTR. நிர்மல் குமார்",
-    caption: "TCOA SILVER JUBILEE · CHENNAI",
-    captionTamil: "TCOA வெள்ளி விழா மாநாடு · சென்னை"
+    id: "dec-2026-minority-rights-harmony",
+    date: "11 DEC 2026",
+    dateTamil: "11 டிசம்பர் 2026",
+    category: "MINORITY RIGHTS & HARMONY · MADURAI",
+    categoryTamil: "சிறுபான்மையினர் உரிமை & நல்லிணக்கம்",
+    title: "“Upholding Minority Rights & Constitutional Justice”: Madurai Central MLA V.M.S. Mustafa",
+    tamil: "“சிறுபான்மையினர் உரிமை & மத நல்லிணக்கம்”: தர்கா கொடியேற்ற உரிமை குறித்து MLA வி.எம்.எஸ். முஸ்தபா குரல்",
+    summary: "Speaking out strongly on issues affecting minority rights and religious harmony, Madurai Central MLA V.M.S. Mustafa reiterated TVK’s commitment to safeguarding equal constitutional rights and communal harmony across Tamil Nadu.",
+    summaryTamil: "சிறுபான்மையினர் உரிமைகள் மற்றும் தர்கா கொடியேற்றம் தொடர்பான வழக்கில் நீதியை நிலைநாட்ட வலியுறுத்தி, தமிழ்நாட்டில் மத நல்லிணக்கமும் சம உரிமையும் காக்கப்பட வேண்டும் என மதுரை மத்திய தொகுதி MLA வி.எம்.எஸ். முஸ்தபா வலியுறுத்தினார்.",
+    image: null,
+    photos: [],
+    instagramUrl: "https://www.instagram.com/vms_mustafa_mla/",
+    alt: "MLA V.M.S. Mustafa speaking on minority rights and communal harmony",
+    altTamil: "சிறுபான்மையினர் உரிமை குறித்து குரல் கொடுக்கும் MLA வி.எம்.எஸ். முஸ்தபா",
+    caption: "EQUAL RIGHTS · MADURAI CENTRAL",
+    captionTamil: "சம உரிமை · மதுரை மத்தியம்"
   },
   {
-    id: "law-interns-appointment-2026-2027",
-    date: "01 DEC 2026",
-    dateTamil: "01 டிசம்பர் 2026",
-    category: "LAW & YOUTH · CHENNAI SECRETARIAT",
-    categoryTamil: "சட்டத் துறை & இளைஞர் நலன் · தலைமைச் செயலகம்",
-    title: "Secretariat, Chennai: Appointment Orders Issued to 28 Newly Selected Law Interns for 2026–2027 on Merit",
-    tamil: "தலைமைச் செயலகம்: 2026–2027 ஆண்டிற்காக தகுதியின் அடிப்படையில் தேர்ந்தெடுக்கப்பட்ட 28 சட்டத் துறைத் தன்னார்வப் பயிற்சியாளர்களுக்கு (Law Interns) நியமன ஆணைகள் வழங்கல் — CTR. நிர்மல் குமார்",
-    summary: "On 01.12.2026 at the Secretariat, Chennai, Minister for Energy Resources & Law Thiru. CTR Nirmal Kumar handed over training appointment orders to 28 newly selected Law Interns chosen purely on merit for the 2026–2027 term in the Law Department, encouraging them to build hands-on legal and legislative experience.",
-    summaryTamil: "01.12.2026 அன்று சென்னை தலைமைச் செயலகத்தில், சட்டத் துறையில் 2026–2027 ஆம் ஆண்டிற்கான தகுதியின் அடிப்படையில் புதிதாகத் தேர்ந்தெடுக்கப்பட்ட 28 சட்டத் துறைத் தன்னார்வப் பயிற்சியாளர்களுக்கு (Law Interns) பயிற்சிக்கான நியமன ஆணைகளை மாண்புமிகு எரிசக்தி மற்றும் சட்டத்துறை அமைச்சர் திரு. CTR நிர்மல் குமார் அவர்கள் வழங்கி வாழ்த்தினார்.",
-    image: "/law-interns-appointment-1.jpg",
-    photos: [
-      "/law-interns-appointment-1.jpg",
-      "/law-interns-appointment-2.jpg",
-      "/law-interns-appointment-3.jpg"
-    ],
-    alt: "Minister CTR Nirmal Kumar with the 28 newly appointed Law Interns for 2026–2027 at Chennai Secretariat",
-    altTamil: "சென்னை தலைமைச் செயலகத்தில் 2026–2027 ஆண்டிற்கான 28 சட்டத் துறைத் தன்னார்வப் பயிற்சியாளர்களுடன் அமைச்சர் CTR நிர்மல் குமார்",
-    caption: "LAW INTERNS APPOINTMENT · CHENNAI",
-    captionTamil: "சட்டத் துறைப் பயிற்சியாளர்கள் · சென்னை"
+    id: "madurai-central-welfare-drives-2026",
+    date: "NOV 2026",
+    dateTamil: "நவம்பர் 2026",
+    category: "PUBLIC WELFARE · MADURAI CENTRAL",
+    categoryTamil: "மக்கள் நலப் பணிகள் · மதுரை மத்தியம்",
+    title: "Madurai Central: MLA V.M.S. Mustafa Leads Welfare Aid & Civic Amenity Drives Across Thathaneri, Ashok Nagar & Arappalayam",
+    tamil: "மதுரை மத்தியம்: தத்தனேரி, அசோக் நகர் மற்றும் ஆரப்பாளையம் பகுதிகளில் நலத்திட்ட உதவிகள் & அடிப்படை வசதிகள் ஆய்வு — வி.எம்.எஸ். முஸ்தபா",
+    summary: "MLA V.M.S. Mustafa (Madhar Badhurudeen) inspected civic infrastructure and distributed public welfare assistance across Thathaneri, Ashok Nagar, Arappalayam, and surrounding Madurai Central wards, addressing drinking water, drainage, and street-level needs directly with residents.",
+    summaryTamil: "மதுரை மத்திய தொகுதிக்குட்பட்ட தத்தனேரி, அசோக் நகர், ஆரப்பாளையம் உள்ளிட்ட வார்டுகளில் சட்டமன்ற உறுப்பினர் வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்) அவர்கள் நேரில் கள ஆய்வு மேற்கொண்டு, பொதுமக்களுக்கு நலத்திட்ட உதவிகளை வழங்கி அடிப்படை வசதிகளைச் சீரமைக்க நடவடிக்கை எடுத்தார்.",
+    image: null,
+    photos: [],
+    instagramUrl: "https://www.instagram.com/vms_mustafa_mla/",
+    alt: "MLA V.M.S. Mustafa meeting residents and distributing welfare aid in Madurai Central",
+    altTamil: "மதுரை மத்திய தொகுதி மக்களுக்கு நலத்திட்ட உதவிகளை வழங்கும் MLA வி.எம்.எஸ். முஸ்தபா",
+    caption: "WELFARE DRIVE · MADURAI CENTRAL",
+    captionTamil: "மக்கள் நலப் பணி · மதுரை மத்தியம்"
   },
   {
-    id: "megamalai-field-inspection",
-    date: "20 NOV 2026",
-    dateTamil: "20 நவம்பர் 2026",
-    category: "FIELD INSPECTION · THENI",
-    categoryTamil: "நேரடி கள ஆய்வு · தேனி",
-    title: "Theni: Field Inspection & Redressal of Long-Pending Grievances in Varusanadu & Megamalai Hill Villages by Minister CTR Nirmal Kumar",
-    tamil: "தேனி: வருசநாடு & மேகமலை மலைக்கிராமங்களில் நேரில் கள ஆய்வு — அமைச்சர் CTR. நிர்மல் குமார்",
-    summary: "In accordance with the directives of the Hon’ble Chief Minister, Minister CTR Nirmal Kumar conducted an intensive on-ground field inspection in the remote hill villages surrounding Varusanadu and Megamalai in Theni district. The Minister directly listened to the long-pending public grievances regarding road connectivity, drinking water, healthcare, and livelihood facilities, and instructed officials to take immediate time-bound action.",
-    summaryTamil: "தேனி மாவட்டம், வருசநாடு மற்றும் மேகமலை சுற்றுவட்டார மலைக்கிராமங்களில் நீண்டகாலமாக நிலவி வரும் பிரச்சினைகளுக்குத் தீர்வு காணும் வகையில், மாண்புமிகு முதலமைச்சர் அவர்களின் அறிவுறுத்தலின்படி, மாண்புமிகு அமைச்சர் திரு. சி.டி.ஆர். நிர்மல்குமார் அவர்கள் நேரில் கள ஆய்வு மேற்கொண்டு பொதுமக்களின் கோரிக்கைகளைக் கேட்டறிந்தார்.",
-    image: "/varusanadu-megamalai-1.jpg",
-    photos: [
-      "/varusanadu-megamalai-1.jpg",
-      "/varusanadu-megamalai-2.jpg",
-      "/varusanadu-megamalai-3.jpg",
-      "/varusanadu-megamalai-4.jpg",
-      "/varusanadu-megamalai-5.jpg",
-      "/varusanadu-megamalai-6.jpg"
-    ],
-    videoUrl: "/varusanadu-megamalai-inspection.mp4",
-    instagramUrl: "https://www.instagram.com/reel/Dfzdz83zdcN/?lqvp=Mml5cG0wNWg2dXJ6",
-    alt: "CTR Nirmal Kumar conducting field inspection in Varusanadu and Megamalai hill villages",
-    altTamil: "தேனி வருசநாடு மற்றும் மேகமலை மலைக்கிராமங்களில் கள ஆய்வு மேற்கொள்ளும் அமைச்சர் CTR. நிர்மல் குமார்",
-    caption: "VARUSANADU & MEGAMALAI · THENI",
-    captionTamil: "வருசநாடு & மேகமலை கள ஆய்வு · தேனி"
+    id: "assembly-session-2026",
+    date: "18 JUN 2026",
+    dateTamil: "18 ஜூன் 2026",
+    category: "LEGISLATIVE ASSEMBLY · CHENNAI",
+    categoryTamil: "சட்டமன்றக் கூட்டத்தொடர் · சென்னை",
+    title: "17th Tamil Nadu Legislative Assembly: V.M.S. Mustafa Participates in Inaugural Session Representing Madurai Central",
+    tamil: "17-வது தமிழ்நாடு சட்டமன்ற முதல் கூட்டத்தொடர்: மதுரை மத்திய தொகுதி சார்பில் பங்கேற்றார் MLA வி.எம்.எஸ். முஸ்தபா",
+    summary: "After taking oath as a Member of the 17th Tamil Nadu Legislative Assembly in May 2026, Madurai Central MLA V.M.S. Mustafa (Madhar Badhurudeen) participated in the Assembly session on 18 June 2026 to voice civic, commercial, and infrastructure priorities for Madurai Central.",
+    summaryTamil: "2026 மே மாதம் 17-வது தமிழ்நாடு சட்டமன்ற உறுப்பினராகப் பதவியேற்றதைத் தொடர்ந்து, ஜூன் 18, 2026 அன்று நடைபெற்ற முதல் சட்டமன்றக் கூட்டத்தொடரில் மதுரை மத்திய தொகுதி மக்களின் குரலாக MLA வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்) பங்கேற்றார்.",
+    image: null,
+    photos: [],
+    alt: "V.M.S. Mustafa representing Madurai Central in the 17th Tamil Nadu Legislative Assembly",
+    altTamil: "தமிழ்நாடு சட்டமன்றக் கூட்டத்தொடரில் மதுரை மத்திய தொகுதி MLA வி.எம்.எஸ். முஸ்தபா",
+    caption: "17TH ASSEMBLY · CHENNAI",
+    captionTamil: "17-வது சட்டமன்றம் · சென்னை"
   },
   {
-    id: "thoothukudi-thermal-power-station",
-    date: "17 NOV 2026",
-    dateTamil: "17 நவம்பர் 2026",
-    category: "ENERGY & POWER · THOOTHUKUDI",
-    categoryTamil: "எரிசக்தி & மின்வாரியம் · தூத்துக்குடி",
-    title: "Thoothukudi Thermal Power Station: Minister CTR Nirmal Kumar Inspects Unit 1 & 2 Restoration (210 MW Each), Launches Unit 1 Trial Run & Plants Sapling",
-    tamil: "தூத்துக்குடி அனல் மின் நிலையம்: அலகு-1 & 2 மறுசீரமைப்புப் பணிகள் ஆய்வு, அலகு-1 சோதனை ஓட்டம் தொடக்கம் & மரக்கன்று நடும் விழா — CTR. நிர்மல் குமார்",
-    summary: "On 17.11.2026, Hon’ble Minister for Energy & Law Thiru. CTR Nirmal Kumar inspected the ongoing restoration works at Units 1 and 2 (210 MW capacity each) damaged in an unexpected fire accident at the Thoothukudi Thermal Power Station, inaugurated the Unit 1 trial run, and planted a sapling in the plant premises. Additional Chief Secretary / TANGEDCO Chairman Thiru. Rajesh Lakhoni, IAS, TNPGCL Managing Director (FAC) Thiru. P. N. Sridhar, IAS, Srivaikuntam MLA Thiru. K. Saravanan, TNPGCL Director (Technical) Thiru. John Dalton, and Chief Engineer Thiru. Prabhakar were present.",
-    summaryTamil: "17.11.2026 அன்று தூத்துக்குடி அனல் மின் நிலையத்தில் எதிர்பாராத விதமாக ஏற்பட்ட தீ விபத்தினால் கடுமையாகப் பாதிக்கப்பட்ட தலா 210 மெகாவாட் மின் உற்பத்தித் திறன் கொண்ட அலகு - 1 மற்றும் அலகு - 2 ஆகியவற்றில் மேற்கொள்ளப்பட்டு வரும் மறுசீரமைப்புப் பணிகளை மாண்புமிகு எரிசக்தி மற்றும் சட்டத்துறை அமைச்சர் திரு. CTR நிர்மல் குமார் அவர்கள் நேரில் பார்வையிட்டு, அலகு - 1-ன் சோதனை ஓட்டத்தைத் தொடங்கி வைத்து, அனல் மின் நிலைய வளாகத்தில் மரக்கன்றையும் நட்டார். இந்நிகழ்வில் கூடுதல் தலைமைச் செயலாளர் / மின்வாரியத் தலைவர் திரு. ராஜேஷ் லக்கானி, இ.ஆ.ப., மின் உற்பத்திக் கழக மேலாண்மை இயக்குநர் (முழுக் கூடுதல் பொறுப்பு) திரு. பி. என். ஸ்ரீதர், இ.ஆ.ப., ஸ்ரீவைகுண்டம் சட்டமன்ற உறுப்பினர் திரு. கு. சரவணன், தமிழ்நாடு மின் உற்பத்திக் கழக இயக்குநர் (தொழில்நுட்பம்) திரு. ஜான் டால்டன் மற்றும் அனல் மின் நிலையத் தலைமைப் பொறியாளர் திரு. பிரபாகர் ஆகியோர் உடனிருந்தனர்.",
-    image: "/thoothukudi-thermal-1.jpg",
-    photos: [
-      "/thoothukudi-thermal-1.jpg",
-      "/thoothukudi-thermal-2.jpg",
-      "/thoothukudi-thermal-3.jpg",
-      "/thoothukudi-thermal-4.jpg"
-    ],
-    videoUrl: "/thoothukudi-thermal-plant.mp4",
-    alt: "Minister CTR Nirmal Kumar inspecting Units 1 and 2 restoration at Thoothukudi Thermal Power Station with senior officials",
-    altTamil: "தூத்துக்குடி அனல் மின் நிலையத்தில் அலகு-1 & 2 மறுசீரமைப்புப் பணிகளை ஆய்வு செய்யும் அமைச்சர் CTR நிர்மல் குமார்",
-    caption: "THERMAL POWER STATION · THOOTHUKUDI",
-    captionTamil: "அனல் மின் நிலையம் · தூத்துக்குடி"
+    id: "historic-election-victory-2026",
+    date: "04 MAY 2026",
+    dateTamil: "04 மே 2026",
+    category: "PEOPLE’S MANDATE · MADURAI CENTRAL",
+    categoryTamil: "மக்கள் தீர்ப்பு · மதுரை மத்தியம்",
+    title: "Historic People’s Mandate in Madurai Central: V.M.S. Mustafa (TVK) Wins with 63,414 Votes & 19,128-Vote Margin",
+    tamil: "மதுரை மத்திய தொகுதியில் வரலாற்றுச் சிறப்புமிக்க வெற்றி: 63,414 வாக்குகள் பெற்று 19,128 வாக்குகள் வித்தியாசத்தில் வென்றார் வி.எம்.எஸ். முஸ்தபா (TVK)",
+    summary: "In the 2026 Tamil Nadu Legislative Assembly election for Madurai Central, Tamilaga Vettri Kazhagam (TVK) candidate V.M.S. Mustafa (Madhar Badhurudeen) secured 63,414 votes (42.7%) out of 1,48,586 votes polled, winning by a decisive margin of 19,128 votes.",
+    summaryTamil: "2026 தமிழ்நாடு சட்டமன்றத் தேர்தலில் மதுரை மத்திய தொகுதியில் தமிழக வெற்றிக் கழகம் (TVK) சார்பில் போட்டியிட்ட வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்) 63,414 வாக்குகள் (42.7%) பெற்று, 19,128 வாக்குகள் வித்தியாசத்தில் மகத்தான வெற்றி பெற்றார்.",
+    image: null,
+    photos: [],
+    alt: "V.M.S. Mustafa greeting supporters and citizens of Madurai Central",
+    altTamil: "மதுரை மத்திய தொகுதி மக்களுடன் மகிழ்ச்சியைப் பகிரும் வி.எம்.எஸ். முஸ்தபா",
+    caption: "MADURAI CENTRAL · TAMIL NADU",
+    captionTamil: "மதுரை மத்தியம் · தமிழ்நாடு"
   },
   {
-    date: "31 OCT 2026",
-    dateTamil: "31 அக்டோபர் 2026",
-    category: "INFRASTRUCTURE & TRAINING · MADURAI",
-    categoryTamil: "உள்கட்டமைப்பு & பயிற்சி நிறுவனம் · மதுரை",
-    title: "Inauguration of Renovated Commercial Taxes Staff Training Institute at ₹3.10 Crore in Madurai",
-    tamil: "மதுரை வடக்கு: ரூ.3.10 கோடி மதிப்பீட்டில் புதுப்பிக்கப்பட்ட வணிகவரித் துறை பணியாளர் பயிற்சி நிறுவனக் கட்டடத்தைத் திறந்து வைத்தார் CTR. நிர்மல் குமார்",
-    summary: "Inaugurated the newly renovated and expanded Commercial Taxes Staff Training Institute building (built at ₹3.10 crore with an additional first floor) at the Commercial Taxes Joint Commissioner Office campus in Madurai North Taluk, joined by MLAs S.R. Thangapandian and A. Kallanai, District Collector Nishanth Krishna IAS, Corporation Commissioner Gaurav Kumar IAS, and key officials.",
-    summaryTamil: "மதுரை மாவட்டம், மதுரை வடக்கு வட்டம், வணிகவரித் துறை இணை ஆணையர் அலுவலக வளாகத்தில் ரூ.3.10 கோடி மதிப்பீட்டில் புதுப்பிக்கப்பட்டு, கூடுதலாக முதல் தளம் கட்டப்பட்டுள்ள வணிகவரித் துறை பணியாளர் பயிற்சி நிறுவனக் கட்டடத்தைக் குத்துவிளக்கு ஏற்றித் திறந்து வைத்துப் பார்வையிட்டார். இந்நிகழ்வில் மதுரை மேற்கு சட்டமன்ற உறுப்பினர் திரு. எஸ்.ஆர். தங்கபாண்டியன், மதுரை வடக்கு சட்டமன்ற உறுப்பினர் திரு. அ. கல்லாணை, மாநகராட்சி துணை மேயர் திரு. தி. நாகராஜன், மதுரை மாவட்ட ஆட்சித் தலைவர் திரு. நிஷாந்த் கிருஷ்ணா, இ.ஆ.ப., மாநகராட்சி ஆணையாளர் திரு. கௌரவ் குமார், இ.ஆ.ப., மாவட்ட வருவாய் அலுவலர் திரு. க. அன்பழகன் உள்ளிட்டோர் உடனிருந்தனர்.",
-    image: "/commercial-taxes-training-institute.png",
-    alt: "CTR Nirmal Kumar inaugurating Commercial Taxes Staff Training Institute in Madurai with MLAs and District Collector",
-    altTamil: "மதுரையில் வணிகவரித் துறை பணியாளர் பயிற்சி நிறுவனக் கட்டடத்தை நாடா வெட்டித் திறந்து வைக்கும் CTR. நிர்மல் குமார்",
-    caption: "COMMERCIAL TAXES INSTITUTE · MADURAI",
-    captionTamil: "வணிகவரித் துறை பயிற்சி நிறுவனம் · மதுரை"
-  },
-  {
-    date: "24 OCT 2026",
-    dateTamil: "24 அக்டோபர் 2026",
-    category: "INFRASTRUCTURE & TRANSIT · MADURAI",
-    categoryTamil: "உள்கட்டமைப்பு & போக்குவரத்து · மதுரை",
-    title: "Inauguration of New Bus Terminus Built at ₹8.50 Crore in Chekkanurani, Madurai",
-    tamil: "மதுரை செக்கானூரணியில் ₹8.50 கோடி மதிப்பீட்டில் கட்டப்பட்ட புதிய பேருந்து நிலையத்தைத் திறந்து வைத்தார் CTR. நிர்மல் குமார்",
-    summary: "Minister CTR Nirmal Kumar inaugurated the newly constructed modern transit bus terminus at Chekkanurani in Madurai district, built at a cost of ₹8.50 crore under the Integrated Assigned Revenue Scheme (SCPAR).",
-    summaryTamil: "மதுரை மாவட்டம் திருமங்கலம் ஊராட்சி ஒன்றியம், ஆ.கொக்குளம் ஊராட்சி செக்கானூரணியில் ஒப்படைக்கப்பட்ட வருவாய் திட்டத்தின் (SCPAR) கீழ் ₹8.50 கோடி மதிப்பீட்டில் புதிதாகக் கட்டப்பட்டுள்ள நவீன பேருந்து நிலையத்தை மாண்புமிகு அமைச்சர் CTR. நிர்மல் குமார் திறந்து வைத்தார்.",
-    image: "/chekkanurani-bus-terminus.jpg",
-    videoUrl: "/chekkanurani-bus-terminus.mp4",
-    alt: "CTR Nirmal Kumar inaugurating Chekkanurani bus terminus dedication stone plaque in Madurai",
-    altTamil: "மதுரை செக்கானூரணி புதிய பேருந்து நிலைய கல்வெட்டை திறந்து வைக்கும் CTR. நிர்மல் குமார்",
-    caption: "BUS TERMINUS · CHEKKANURANI",
-    captionTamil: "புதிய பேருந்து நிலையம் · செக்கானூரணி"
-  },
-  {
-    date: "18 OCT 2026",
-    dateTamil: "18 அக்டோபர் 2026",
-    category: "WELFARE & INFRASTRUCTURE · THENI",
-    categoryTamil: "மக்கள் நலம் & உள்கட்டமைப்பு · தேனி",
-    title: "Theni: 3 School Buildings Opened, Welfare Aid to 1,960 Beneficiaries & 6 Buses Launched",
-    tamil: "தேனியில் 3 பள்ளிக் கட்டடங்கள் திறப்பு, 1,960 பயனாளிகளுக்கு நலத்திட்ட உதவிகள் மற்றும் 6 புதிய பேருந்துகள் தொடக்கம்",
-    summary: "Inaugurated 3 school buildings worth ₹2.82 crore, distributed ₹26.45 crore welfare assistance to 1,960 beneficiaries, and flagged off 6 new buses under the Vettri Payanam scheme at Theni Collectorate.",
-    summaryTamil: "தேனி மாவட்ட ஆட்சியர் அலுவலகப் புதிய கூட்டரங்கில் பள்ளிக்கல்வித்துறையின் சார்பில் ரூ.2.82 கோடி மதிப்பீட்டில் 3 பள்ளிக் கட்டடங்களைத் திறந்து வைத்து, 1,960 பயனாளிகளுக்கு ரூ.26.45 கோடி நலத்திட்ட உதவிகள் வழங்கி, வெற்றிப் பயணம் திட்டத்தின் கீழ் 6 புதிய பேருந்துகளை CTR. நிர்மல் குமார் கொடியசைத்துத் தொடங்கி வைத்தார்.",
-    image: "/theni-welfare-event.jpg",
-    alt: "CTR Nirmal Kumar presenting welfare assistance to beneficiaries at Theni Collectorate",
-    altTamil: "தேனியில் பயனாளிகளுக்கு நலத்திட்ட உதவிகளை வழங்கும் CTR. நிர்மல் குமார்",
-    caption: "WELFARE & BUSES · THENI",
-    captionTamil: "நலத்திட்டம் & பேருந்துகள் · தேனி"
-  },
-  {
+    id: "civic-inspection-simmakkal-ss-colony",
     date: "OCT 2026",
     dateTamil: "அக்டோபர் 2026",
-    category: "EMPLOYMENT & YOUTH",
-    categoryTamil: "வேலைவாய்ப்பு மற்றும் இளைஞர் நலன்",
-    title: "Employment opportunities for the people of Madurai",
-    tamil: "மதுரையில் மாபெரும் தனியார்துறை வேலைவாய்ப்பு முகாம்: தேர்வானவர்களுக்கு பணி நியமன ஆணைகள் வழங்கல்",
-    summary: "Appointment orders were issued to candidates selected at a major private-sector job fair held at a Madurai college.",
-    summaryTamil: "மதுரை கல்லூரியில் நடைபெற்ற மாபெரும் தனியார்துறை வேலைவாய்ப்பு முகாமில் தேர்வு செய்யப்பட்டவர்களுக்கு பணி நியமன ஆணைகள் வழங்கப்பட்டன.",
-    image: `${media}10/ctr-nirmal-kumar-madurai-job-fair-768x512.jpg`,
-    alt: "CTR Nirmal Kumar presenting appointment orders at Madurai job fair",
-    altTamil: "மதுரை வேலைவாய்ப்பு முகாமில் பணி நியமன ஆணைகளை வழங்கும் CTR. நிர்மல் குமார்",
-    caption: "JOB FAIR · MADURAI",
-    captionTamil: "வேலைவாய்ப்பு முகாம் · மதுரை"
-  },
-  {
-    date: "OCT 2026",
-    dateTamil: "அக்டோபர் 2026",
-    category: "ENTERPRISE & HONOUR",
-    categoryTamil: "தொழில்முனைவு மற்றும் பாராட்டு",
-    title: "Celebrating the spirit of enterprise at CEDOI Awards",
-    tamil: "CEDOI விருதுகள் 2026 தொழில்முனைவோர் பாராட்டு விழாவில் பங்கேற்பு",
-    summary: "Participation in the CEDOI Awards 2026 entrepreneur recognition event at Velammal IDA Scudder Auditorium, Madurai.",
-    summaryTamil: "மதுரை வேலம்மாள் IDA ஸ்கடர் அரங்கில் நடைபெற்ற CEDOI விருதுகள் 2026 தொழில்முனைவோர் பாராட்டு நிகழ்ச்சியில் பங்கேற்பு.",
-    image: `${media}10/ctr-nirmal-kumar-cedoi-awards-2026-768x624.jpg`,
-    alt: "CTR Nirmal Kumar at CEDOI Awards 2026 in Madurai",
-    altTamil: "மதுரையில் நடைபெற்ற CEDOI விருதுகள் 2026 விழாவில் CTR. நிர்மல் குமார்",
-    caption: "CEDOI AWARDS · MADURAI",
-    captionTamil: "CEDOI விருதுகள் · மதுரை"
-  },
-  {
-    date: "OCT 2026",
-    dateTamil: "அக்டோபர் 2026",
-    category: "LEADERSHIP & SERVICE",
-    categoryTamil: "தலைமை மற்றும் சேவை",
-    title: "A meeting of commitment, service and a shared future",
-    tamil: "வெற்றி நாயகன், முதலமைச்சர் விஜய் அண்ணனை சந்தித்து வாழ்த்து தெரிவித்த போது",
-    summary: "A moment of meeting and congratulating Tamil Nadu Chief Minister Vijay.",
-    summaryTamil: "தமிழக முதலமைச்சர் விஜய் அண்ணனைச் சந்தித்து வாழ்த்து தெரிவித்த தருணம்.",
-    image: `${media}10/ctr-nirmal-kumar-cm-vijay-meeting-768x515.jpg`,
-    alt: "CTR Nirmal Kumar meeting Chief Minister Vijay",
-    altTamil: "முதலமைச்சர் விஜய்யை சந்தித்த CTR. நிர்மல் குமார்",
-    caption: "WITH CM VIJAY · CHENNAI",
-    captionTamil: "முதலமைச்சருடன் · சென்னை"
-  },
-  {
-    date: "OCT 2026",
-    dateTamil: "அக்டோபர் 2026",
-    category: "ENERGY & ENVIRONMENT",
-    categoryTamil: "எரிசக்தி மற்றும் சுற்றுச்சூழல்",
-    title: "Windergy India 2026: Addressing the international wind energy conference",
-    tamil: "Windergy India 2026 சர்வதேச காற்றாலை மின் கண்காட்சி மற்றும் மாநாட்டில் சிறப்புரை",
-    summary: "Delivered an address on behalf of Tamil Nadu’s Energy Department at the international wind energy exhibition and conference in Chennai.",
-    summaryTamil: "சென்னை நந்தம்பாக்கத்தில் நடைபெற்ற Windergy India 2026 சர்வதேச காற்றாலை மின் கண்காட்சி மற்றும் மாநாட்டில் தமிழ்நாடு எரிசக்தித் துறை சார்பாகச் சிறப்புரையாற்றினார்.",
-    image: `${media}10/ctr-nirmal-kumar-windergy-india-2026-1024x683.jpg`,
-    alt: "CTR Nirmal Kumar addressing Windergy India 2026 conference",
-    altTamil: "Windergy India 2026 மாநாட்டில் உரையாற்றும் CTR. நிர்மல் குமார்",
-    caption: "WINDERGY INDIA · CHENNAI",
-    captionTamil: "விண்டர்ஜி இந்தியா · சென்னை"
-  },
-  {
-    date: "03 OCT 2026",
-    dateTamil: "03 அக்டோபர் 2026",
-    category: "LAWYERS CONFERENCE · ERODE",
-    categoryTamil: "வழக்கறிஞர்கள் மாநாடு · ஈரோடு",
-    title: "CTR Nirmal Kumar attends lawyers’ conference and general council meeting in Erode",
-    tamil: "ஈரோட்டில் வழக்கறிஞர்கள் எழுச்சி மாநாடு மற்றும் பொதுக்குழுக் கூட்டத்தில் CTR. நிர்மல் குமார் பங்கேற்பு",
-    summary: "On 3 October 2026, CTR Nirmal Kumar attended the Lawyers’ Uprising Conference and General Council Meeting organised by the Federation of Bar Associations of Tamil Nadu and Puducherry in Erode.",
-    summaryTamil: "03.10.2026 அன்று ஈரோடு மாவட்டத்தில் தமிழ்நாடு மற்றும் புதுச்சேரி வழக்கறிஞர்கள் சங்கங்களின் கூட்டமைப்பு சார்பில் நடைபெற்ற வழக்கறிஞர்கள் எழுச்சி மாநாடு மற்றும் பொதுக்குழுக் கூட்டத்தில் CTR. நிர்மல் குமார் கலந்து கொண்டார்.",
-    image: "/erode-lawyers-conference.png",
-    alt: "CTR Nirmal Kumar at the lawyers’ conference in Erode",
-    altTamil: "ஈரோட்டில் நடைபெற்ற வழக்கறிஞர்கள் எழுச்சி மாநாட்டில் CTR. நிர்மல் குமார்",
-    caption: "LAWYERS’ CONFERENCE · ERODE",
-    captionTamil: "வழக்கறிஞர்கள் மாநாடு · ஈரோடு"
-  },
-  {
-    date: "26 SEP 2026",
-    dateTamil: "26 செப்டம்பர் 2026",
-    category: "LAW & EDUCATION",
-    categoryTamil: "சட்டம் மற்றும் கல்வி",
-    title: "CTR Nirmal Kumar awards degrees at Government Law College Madurai",
-    tamil: "மதுரை அரசு சட்டக் கல்லூரி 2ஆம் ஆண்டு பட்டமளிப்பு விழாவில் மாணவர்களுக்கு பட்டம் வழங்கிய CTR. நிர்மல் குமார்",
-    summary: "At the second graduation ceremony of Government Law College, Madurai, held at Tamukkam Ground Convention Hall, CTR Nirmal Kumar presented degrees to graduates. Justices A.D. Jagadish Chandra, C. Saravanan and B. Murugesan also attended.",
-    summaryTamil: "26.09.2026 அன்று மதுரை தமுக்கம் மைதானம் Convention Hall-ல் நடைபெற்ற அரசு சட்டக் கல்லூரியின் 2ஆம் ஆண்டு பட்டமளிப்பு விழாவில் கலந்து கொண்டு, பட்டம் பெற்ற மாணவ, மாணவியர்களுக்கு CTR. நிர்மல் குமார் பட்டங்களை வழங்கி வாழ்த்தினார். மாண்புமிகு நீதியரசர்கள் A.D. ஜெகதீஷ் சந்திரா, C. சரவணன், B. முருகேசன் உள்ளிட்ட சட்டத்துறை விருந்தினர்களும் பங்கேற்றனர்.",
-    image: "/law-college-graduation.png",
-    alt: "Graduates and guests at the Government Law College Madurai graduation ceremony",
-    altTamil: "மதுரை அரசு சட்டக் கல்லூரி பட்டமளிப்பு விழாவில் பங்கேற்ற மாணவர்கள் மற்றும் விருந்தினர்கள்",
-    caption: "GRADUATION CEREMONY · MADURAI",
-    captionTamil: "பட்டமளிப்பு விழா · மதுரை"
-  },
-  {
-    date: "SEP 2026",
-    dateTamil: "செப்டம்பர் 2026",
-    category: "MADURAI · TEMPLE VISIT",
-    categoryTamil: "மதுரை · திருக்கோயில் சந்திப்பு",
-    title: "At Madurai Meenakshi Amman Temple with Chief Minister Vijay",
-    tamil: "மதுரை மீனாட்சி அம்மன் கோயிலில் முதலமைச்சர் விஜய் அண்ணனுடன் CTR. நிர்மல் குமார்",
-    summary: "CTR Nirmal Kumar visited Arulmigu Meenakshi Sundaraswarar Temple in Madurai with Chief Minister Joseph Vijay.",
-    summaryTamil: "மதுரை அருள்மிகு மீனாட்சி சுந்தரேசுவரர் திருக்கோயிலில் மாண்புமிகு முதலமைச்சர் ஜோசப் விஜய் அண்ணனுடன் CTR. நிர்மல் குமார் சந்தித்த தருணம்.",
-    image: "/meenakshi-temple-meeting.png",
-    portrait: true,
-    alt: "CTR Nirmal Kumar with Chief Minister Joseph Vijay at Meenakshi Amman Temple, Madurai",
-    altTamil: "மதுரை மீனாட்சி அம்மன் கோயிலில் முதலமைச்சர் ஜோசப் விஜய்யுடன் CTR. நிர்மல் குமார்",
-    caption: "WITH THE CHIEF MINISTER · MADURAI",
-    captionTamil: "முதலமைச்சருடன் · மதுரை"
-  },
-  {
-    date: "03 JUL 2026",
-    dateTamil: "03 ஜூலை 2026",
-    category: "COMMUNITY & JUSTICE · MADURAI",
-    categoryTamil: "மக்கள் நீதி & சமூக நலம் · மதுரை",
-    title: "Madurai: 21-Year Temple Pathway Encroachment Cleared — Minister CTR Nirmal Kumar Fulfills Promise",
-    tamil: "மதுரை: 21 ஆண்டு கோயில் பாதை ஆக்கிரமிப்பு அகற்றம்.. அமைச்சர் நிர்மல் குமார் வாக்குறுதி நிறைவேற்றம் !",
-    summary: "Minister CTR Nirmal Kumar resolved a 21-year-old dispute by recovering and opening the temple pathway after clearing long-pending encroachments. Village residents accorded an emotional reception and honored the Minister for delivering on his commitment.",
-    summaryTamil: "21 வருட பிரச்னைக்கு தீர்வு கண்ட அமைச்சர் சிடிஆர் நிர்மல் குமார் — பிரச்னைக்குரிய பாதையை மீட்டு கொடுத்த மாண்புமிகு அமைச்சருக்கு கிராம மக்கள் உணர்ச்சி பொங்க உற்சாக வரவேற்பு அளித்து மரியாதை செலுத்தினர்.",
-    image: "/madurai-temple-pathway-clean.jpg",
-    videoUrl: "/madurai-temple-pathway.mp4",
-    alt: "CTR Nirmal Kumar with villagers celebrating the 21-year temple pathway resolution in Madurai",
-    altTamil: "மதுரையில் 21 ஆண்டு கோயில் பாதை பிரச்னைக்கு தீர்வு கண்டு மக்களுடன் இருக்கும் அமைச்சர் CTR. நிர்மல் குமார்",
-    caption: "TEMPLE PATHWAY RESTORATION · MADURAI",
-    captionTamil: "கோயில் பாதை மீட்பு · மதுரை"
+    category: "URBAN INFRASTRUCTURE · MADURAI",
+    categoryTamil: "நகர்ப்புற உள்கட்டமைப்பு · மதுரை",
+    title: "Simmakkal, SS Colony & Ellis Nagar: Civic Infrastructure Review & Grievance Redressal Camp",
+    tamil: "சிம்மக்கல், எஸ்.எஸ். காலனி & எல்லீஸ் நகர்: நகர்ப்புற உள்கட்டமைப்பு ஆய்வு மற்றும் மக்கள் குறைகேட்பு முகாம்",
+    summary: "Conducted ward-by-ward reviews across Simmakkal, Masi Streets, SS Colony, Ellis Nagar, Railway Colony, and Subramaniyapuram to prioritize road resurfacing, stormwater drainage, and safe drinking water supply.",
+    summaryTamil: "சிம்மக்கல், மாசி வீதிகள், எஸ்.எஸ். காலனி, எல்லீஸ் நகர், ரயில்வே காலனி மற்றும் சுப்பிரமணியபுரம் பகுதிகளில் சாலைப் பராமரிப்பு, மழைநீர் வடிகால் மற்றும் குடிநீர் விநியோகம் குறித்து வார்டு வாரியான ஆய்வு மேற்கொள்ளப்பட்டது.",
+    image: null,
+    photos: [],
+    alt: "Civic infrastructure review in Madurai Central heritage and commercial wards",
+    altTamil: "மதுரை மத்திய தொகுதி வார்டுகளில் உள்கட்டமைப்பு ஆய்வு",
+    caption: "URBAN RENEWAL · MADURAI CENTRAL",
+    captionTamil: "நகர மேம்பாடு · மதுரை மத்தியம்"
   }
 ];
 
@@ -383,154 +205,100 @@ const stories = sortByNewestDate(rawStories);
 
 const rawOfficialVideos = [
   {
-    id: "vid-madurai-bni-mmd-2026",
-    title: "Madurai: Minister CTR Nirmal Kumar Interacts with Entrepreneurs at MMD 2026 – BNI Business Conclave",
-    tamil: "மதுரை: MMD 2026 – BNI வணிகக் கூட்டத்தில் தொழில்முனைவோர்களுடன் அமைச்சர் CTR. நிர்மல் குமார் கலந்துரையாடல்",
-    category: "BUSINESS & ENTERPRISE · MADURAI",
-    categoryTamil: "தொழில் & வணிகம் · மதுரை",
-    date: "05 DEC 2026",
-    dateTamil: "05 டிசம்பர் 2026",
-    duration: "03:34",
-    orientation: "portrait",
-    thumbnail: "/madurai-bni-mmd-2.jpg",
-    videoUrl: "/madurai-bni-mmd-2026.mp4",
-    description: "On 05.12.2026, Hon’ble Minister for Energy & Law Thiru. CTR Nirmal Kumar attended the MMD 2026 – BNI Business Meet held at The Residency Signature Hotel (5 L), Madurai, and interacted with entrepreneurs and business leaders alongside Madurai West MLA Thiru. S.R. Thangapandi and Madurai South MLA Thiru. M.M. Gobisan.",
-    descriptionTamil: "05.12.2026 அன்று மதுரை மாவட்டம் 5 L, The Residency Signature ஹோட்டலில் நடைபெற்ற MMD 2026 – BNI வணிகக் கூட்டத்தில் கலந்துகொண்டு, தொழில்முனைவோர்கள் மற்றும் வணிகத் துறையினருடன் மாண்புமிகு எரிசக்தி மற்றும் சட்டத்துறை அமைச்சர் திரு. CTR நிர்மல் குமார் அவர்கள் கலந்துரையாடிய தருணம். இந்நிகழ்வில் மதுரை மேற்கு சட்டமன்ற உறுப்பினர் திரு. எஸ்.ஆர். தங்கப்பாண்டி மற்றும் மதுரை தெற்கு சட்டமன்ற உறுப்பினர் திரு. எம்.எம். கோபிசன் ஆகியோர் உடனிருந்தனர்."
+    id: "vid-peoples-voice-dec-2026",
+    title: "“Actions Speak Louder Than Words”: Madurai Central MLA V.M.S. Mustafa’s Official Dispatch",
+    tamil: "“பேச்சால் அல்ல... செயலால்”: மதுரை மத்திய தொகுதி MLA வி.எம்.எஸ். முஸ்தபா உரை",
+    category: "PEOPLE’S VOICE · @VMS_MUSTAFA_MLA",
+    categoryTamil: "மக்களின் குரல் · @VMS_MUSTAFA_MLA",
+    date: "12 DEC 2026",
+    dateTamil: "12 டிசம்பர் 2026",
+    instagramUrl: "https://www.instagram.com/vms_mustafa_mla/",
+    description: "Official video dispatch by MLA V.M.S. Mustafa emphasizing action-oriented governance, Tamil pride, and community accountability.",
+    descriptionTamil: "மக்கள் நல ஆட்சியின் செயல்பாடுகள் மற்றும் தொகுதி மக்களுக்கான பொறுப்புணர்வை முன்வைத்து MLA வி.எம்.எஸ். முஸ்தபா வெளியிட்ட காணொளிப் பதிவு."
   },
   {
-    id: "vid-tcoa-silver-jubilee",
-    title: "Chennai: TCOA 25th Silver Jubilee Conference — Minister CTR Nirmal Kumar’s Address & Greetings",
-    tamil: "சென்னை: தமிழக கேபிள் டிவி ஆபரேட்டர்கள் பொதுநலச் சங்க (TCOA) 25-ஆம் ஆண்டு வெள்ளி விழா மாநாடு",
-    category: "CONFERENCE · CHENNAI",
-    categoryTamil: "வெள்ளி விழா மாநாடு · சென்னை",
-    date: "02 DEC 2026",
-    dateTamil: "02 டிசம்பர் 2026",
-    duration: "02:11",
-    orientation: "portrait",
-    thumbnail: "/tcoa-silver-jubilee-2.jpg",
-    videoUrl: "/tcoa-silver-jubilee.mp4",
-    description: "Highlights from the 25th Silver Jubilee Conference of the Tamil Nadu Cable TV Operators Welfare Association (TCOA) at Nehru Indoor Stadium, Chennai, greeting Founder Thiru. Sakilan, State President Thiru. Suba Vellaichamy, General Secretary Thiru. Radhakrishnan, Treasurer Thiru. Vishnuvardhan, and operators across Tamil Nadu.",
-    descriptionTamil: "சென்னை நேரு உள்விளையாட்டு அரங்கில் நடைபெற்ற தமிழக கேபிள் டிவி ஆபரேட்டர்கள் பொதுநலச் சங்கத்தின் (TCOA) 25-ஆம் ஆண்டு வெள்ளி விழா மாநாட்டில் கலந்துகொண்டு, நிறுவனர் திரு. சகிலன், மாநிலத் தலைவர் திரு. சுபா வெள்ளைச்சாமி, பொதுச்செயலாளர் திரு. ராதாகிருஷ்ணன், பொருளாளர் திரு. விஷ்ணுவர்தன் மற்றும் தமிழகம் முழுவதும் இருந்து வந்த கேபிள் டிவி ஆபரேட்டர்களுக்குப் பாராட்டுகளையும் வாழ்த்துகளையும் தெரிவித்த நிகழ்வு."
+    id: "vid-madurai-welfare",
+    title: "Madurai Central Welfare Drive: Field Outreach in Thathaneri, Ashok Nagar & Arappalayam",
+    tamil: "மதுரை மத்தியம்: தத்தனேரி, அசோக் நகர் & ஆரப்பாளையம் மக்கள் நலப் பணிகள்",
+    category: "PUBLIC WELFARE · MADURAI CENTRAL",
+    categoryTamil: "மக்கள் நலன் · மதுரை மத்தியம்",
+    date: "NOV 2026",
+    dateTamil: "நவம்பர் 2026",
+    instagramUrl: "https://www.instagram.com/vms_mustafa_mla/",
+    description: "Field visits, resident grievance hearings, and welfare assistance drives across wards of Madurai Central.",
+    descriptionTamil: "தத்தனேரி, அசோக் நகர் மற்றும் ஆரப்பாளையம் வார்டுகளில் MLA வி.எம்.எஸ். முஸ்தபா மேற்கொண்ட நலத்திட்ட மற்றும் கள ஆய்வுப் பணிகள்."
   },
   {
-    id: "vid-law-interns-valedictory",
-    title: "Chennai Secretariat: Certificates Presented to 28 Law Interns (2025–2026) at Valedictory Ceremony",
-    tamil: "சென்னை தலைமைச் செயலகம்: 28 சட்டத் தன்னார்வப் பயிற்சியாளர்களுக்கு (Law Interns) சான்றிதழ்கள் வழங்கும் நிறைவு விழா",
-    category: "LAW & GOVERNANCE · CHENNAI",
-    categoryTamil: "சட்டத் துறை & தலைமைச் செயலகம் · சென்னை",
-    date: "30 NOV 2026",
-    dateTamil: "30 நவம்பர் 2026",
-    duration: "01:02",
-    orientation: "portrait",
-    thumbnail: "",
-    videoUrl: "/law-interns-valedictory.mp4",
-    description: "At the valedictory ceremony for the 2025–2026 Law Interns held at the Chennai Secretariat (30.11.2026), Minister CTR Nirmal Kumar presented certificates and extended warm wishes to 28 law interns in the presence of Madurai West MLA Thiru. S.R. Thangapandi, Law Secretary Tmt. P. Sumathi, and senior Law Department officials.",
-    descriptionTamil: "30.11.2026 அன்று சென்னை தலைமைச் செயலகத்தில் நடைபெற்ற 2025-2026 ஆம் ஆண்டிற்கான சட்டத் தன்னார்வப் பயிற்சியாளர்களின் (Law Interns) பயிற்சி நிறைவு விழாவில் கலந்துகொண்டு, 28 தன்னார்வப் பயிற்சியாளர்களுக்குச் சான்றிதழ்களை வழங்கி வாழ்த்திய தருணம். இந்நிகழ்வில் மதுரை மேற்கு சட்டமன்ற உறுப்பினர் திரு. எஸ்.ஆர். தங்கப்பாண்டி, சட்டத் துறைச் செயலாளர் திருமதி. ப. சுமதி மற்றும் சட்டத் துறை உயர் அலுவலர்கள் உடனிருந்தனர்."
-  },
-  {
-    id: "vid-megamalai",
-    title: "Theni: Field Inspection & Resolving Long-Pending Issues in Varusanadu & Megamalai Hill Villages",
-    tamil: "தேனி: வருசநாடு & மேகமலை மலைக்கிராமங்களில் நேரில் கள ஆய்வு — அமைச்சர் CTR. நிர்மல் குமார்",
-    category: "FIELD INSPECTION · THENI",
-    categoryTamil: "நேரடி கள ஆய்வு · தேனி",
-    date: "20 NOV 2026",
-    dateTamil: "20 நவம்பர் 2026",
-    duration: "01:28",
-    orientation: "landscape",
-    thumbnail: "/varusanadu-megamalai-1.jpg",
-    videoUrl: "/varusanadu-megamalai-inspection.mp4",
-    youtubeUrl: "https://www.instagram.com/reel/Dfzdz83zdcN/?lqvp=Mml5cG0wNWg2dXJ6",
-    instagramUrl: "https://www.instagram.com/reel/Dfzdz83zdcN/?lqvp=Mml5cG0wNWg2dXJ6",
-    description: "On the instructions of the Hon’ble Chief Minister, Minister CTR Nirmal Kumar conducted an on-ground field inspection in the remote hill villages of Varusanadu and Megamalai in Theni district, directly hearing long-standing grievances of the public and initiating rapid redressal measures.",
-    descriptionTamil: "தேனி மாவட்டம், வருசநாடு மற்றும் மேகமலை சுற்றுவட்டார மலைக்கிராமங்களில் நீண்டகாலமாக நிலவி வரும் பிரச்சினைகளுக்குத் தீர்வு காணும் வகையில், மாண்புமிகு முதலமைச்சர் அவர்களின் அறிவுறுத்தலின்படி, மாண்புமிகு அமைச்சர் திரு. சி.டி.ஆர். நிர்மல்குமார் அவர்கள் நேரில் கள ஆய்வு மேற்கொண்டு பொதுமக்களின் கோரிக்கைகளைக் கேட்டறிந்தார்."
-  },
-  {
-    id: "vid-thoothukudi-thermal",
-    title: "Thoothukudi Thermal Power Station: Unit 1 & 2 Restoration Inspection & Unit 1 Trial Run Launch",
-    tamil: "தூத்துக்குடி அனல் மின் நிலையம்: அலகு-1 & 2 மறுசீரமைப்பு ஆய்வு & சோதனை ஓட்டம் தொடக்கம்",
-    category: "ENERGY & POWER · THOOTHUKUDI",
-    categoryTamil: "எரிசக்தி & மின்வாரியம் · தூத்துக்குடி",
-    date: "17 NOV 2026",
-    dateTamil: "17 நவம்பர் 2026",
-    duration: "01:08",
-    orientation: "portrait",
-    thumbnail: "/thoothukudi-thermal-1.jpg",
-    videoUrl: "/thoothukudi-thermal-plant.mp4",
-    description: "Inspection of restoration works at fire-affected 210 MW Units 1 & 2 at Thoothukudi Thermal Power Station, launching Unit 1 trial run and planting a sapling alongside TANGEDCO Chairman Rajesh Lakhoni IAS, TNPGCL MD P.N. Sridhar IAS, MLA K. Saravanan, Director (Technical) John Dalton, and Chief Engineer Prabhakar.",
-    descriptionTamil: "தூத்துக்குடி அனல் மின் நிலையத்தில் தீ விபத்தால் பாதிக்கப்பட்ட தலா 210 மெகாவாட் திறன் கொண்ட அலகு-1 மற்றும் 2 மறுசீரமைப்புப் பணிகளை ஆய்வு செய்து, அலகு-1 சோதனை ஓட்டத்தைத் தொடங்கி வைத்து, வளாகத்தில் மரக்கன்று நட்ட நிகழ்வு."
-  },
-  {
-    id: "vid-2",
-    title: "Inauguration Ceremony: Chekkanurani Modern Transit Bus Terminus (₹8.50 Crore)",
-    tamil: "செக்கானூரணி ₹8.50 கோடி நவீன பேருந்து நிலைய தொடக்க விழா உரை",
-    category: "INFRASTRUCTURE & TRANSIT",
-    categoryTamil: "உள்கட்டமைப்பு & போக்குவரத்து",
-    date: "24 OCT 2026",
-    dateTamil: "24 அக்டோபர் 2026",
-    duration: "00:31",
-    orientation: "portrait",
-    thumbnail: "/chekkanurani-bus-terminus.jpg",
-    videoUrl: "/chekkanurani-bus-terminus.mp4",
-    description: "Inauguration speech dedicating the ₹8.50 crore modern transit bus terminus at Chekkanurani to public service, inspecting commuter passenger facilities and safety infrastructure.",
-    descriptionTamil: "செக்கானூரணியில் ₹8.50 கோடி மதிப்பீட்டில் கட்டப்பட்ட அதிநவீன புதிய பேருந்து நிலையத்தை மக்கள் பயன்பாட்டிற்கு அர்ப்பணித்து ஆற்றிய சிறப்புரை மற்றும் வசதிகள் ஆய்வு."
-  },
-  {
-    id: "vid-1",
-    title: "Press Conference: Resolving 21-Year Madurai Temple Pathway Dispute & Constituency Action Plan",
-    tamil: "செய்தியாளர் சந்திப்பு: மதுரை 21 ஆண்டு கோயில் பாதை தீர்வு & வளர்ச்சித் திட்டங்கள்",
-    category: "PRESS CONFERENCE · MADURAI",
-    categoryTamil: "பத்திரிகையாளர் சந்திப்பு · மதுரை",
-    date: "03 JUL 2026",
-    dateTamil: "03 ஜூலை 2026",
-    duration: "00:59",
-    orientation: "portrait",
-    thumbnail: "/madurai-temple-pathway-clean.jpg",
-    videoUrl: "/madurai-temple-pathway.mp4",
-    description: "Official press conference by CTR Nirmal Kumar explaining the resolution of the 21-year pending temple pathway encroachment in Madurai, hearing village grievances, and outlining ongoing constituency development work.",
-    descriptionTamil: "மதுரையில் 21 ஆண்டு கால கோயில் பாதை ஆக்கிரமிப்பை அகற்றி பொதுமக்களுக்கு மீட்டு வழங்கிய தருணம் மற்றும் திருப்பரங்குன்றம் தொகுதி வளர்ச்சிப் பணிகள் குறித்து அமைச்சர் CTR. நிர்மல் குமார் அவர்களின் விளக்கம்."
+    id: "vid-assembly-mandate",
+    title: "17th Tamil Nadu Legislative Assembly: Voice of Madurai Central",
+    tamil: "17-வது தமிழ்நாடு சட்டமன்றம்: மதுரை மத்திய தொகுதி மக்களின் குரல்",
+    category: "LEGISLATIVE ASSEMBLY",
+    categoryTamil: "சட்டமன்றப் பணிகள்",
+    date: "18 JUN 2026",
+    dateTamil: "18 ஜூன் 2026",
+    instagramUrl: "https://www.instagram.com/vms_mustafa_mla/",
+    description: "Representing the civic, drinking water, and urban infrastructure priorities of Madurai Central in the 17th Legislative Assembly.",
+    descriptionTamil: "17-வது தமிழ்நாடு சட்டமன்றக் கூட்டத்தொடரில் மதுரை மத்திய தொகுதி மக்களின் அடிப்படைத் தேவைகளை முன்வைத்த தருணம்."
   }
 ];
 
 const officialVideos = sortByNewestDate(rawOfficialVideos);
 
-const getPhotoUrl = (img) => (img.startsWith("/") || img.startsWith("http") ? img : `${media}07/${img}`);
 const gallery = [
-  "/madurai-bni-mmd-1.jpg",
-  "/madurai-bni-mmd-2.jpg",
-  "/madurai-bni-mmd-3.jpg",
-  "/tcoa-silver-jubilee-1.jpg",
-  "/tcoa-silver-jubilee-2.jpg",
-  "/tcoa-silver-jubilee-3.jpg",
-  "/law-interns-appointment-1.jpg",
-  "/law-interns-appointment-2.jpg",
-  "/law-interns-appointment-3.jpg",
-  "/varusanadu-megamalai-1.jpg",
-  "/varusanadu-megamalai-2.jpg",
-  "/varusanadu-megamalai-3.jpg",
-  "/varusanadu-megamalai-4.jpg",
-  "/varusanadu-megamalai-5.jpg",
-  "/varusanadu-megamalai-6.jpg",
-  "/thoothukudi-thermal-1.jpg",
-  "/thoothukudi-thermal-2.jpg",
-  "/thoothukudi-thermal-3.jpg",
-  "/thoothukudi-thermal-4.jpg",
-  "/madurai-temple-pathway-clean.jpg",
-  "/madurai-village-affection-baby.jpg",
-  "/commercial-taxes-training-institute.png",
-  "/chekkanurani-service-moment.png",
-  "/theni-welfare-service-moment.jpg",
-  "ctr-nirmal-kumar-tvk-1-1024x501.jpg",
-  "ctr-nirmal-kumar-tvk-2-1024x683.jpg",
-  "ctr-nirmal-kumar-tvk-3-1024x576.jpg",
-  "ctr-nirmal-kumar-tvk-5-1024x683.jpg",
-  "ctr-nirmal-kumar-tvk-6-1024x940.jpg",
-  "ctr-nirmal-kumar-tvk-7-1024x682.jpg",
-  "ctr-nirmal-kumar-tvk-8-scaled.jpg",
-  "ctr-nirmal-kumar-tvk-9.jpg",
-  "ctr-nirmal-kumar-tvk-4-1.jpg",
-  "ctr-nirmal-kumar-tvk-10.jpg",
-  "ctr-nirmal-kumar-tvk-11-scaled.jpg",
-  "ctr-nirmal-kumar-tvk-12.jpg"
+  {
+    id: "moment-01",
+    date: "04 MAY 2026",
+    dateTa: "04 மே 2026",
+    tag: "PEOPLE’S MANDATE",
+    tagTa: "மக்கள் தீர்ப்பு",
+    title: "Historic Election Victory in Madurai Central — 63,414 Votes (19,128 Margin)",
+    titleTa: "மதுரை மத்திய தொகுதியில் மகத்தான வெற்றி — 63,414 வாக்குகள் (19,128 வாக்கு வித்தியாசம்)"
+  },
+  {
+    id: "moment-02",
+    date: "MAY 2026",
+    dateTa: "மே 2026",
+    tag: "LEGISLATIVE OATH",
+    tagTa: "சட்டமன்றப் பதவியேற்பு",
+    title: "Sworn In as Member of the 17th Tamil Nadu Legislative Assembly",
+    titleTa: "17-வது தமிழ்நாடு சட்டமன்ற உறுப்பினராகப் பதவியேற்பு"
+  },
+  {
+    id: "moment-03",
+    date: "18 JUN 2026",
+    dateTa: "18 ஜூன் 2026",
+    tag: "ASSEMBLY SESSION",
+    tagTa: "சட்டமன்றக் கூட்டத்தொடர்",
+    title: "First Assembly Session Participation Representing Madurai Central",
+    titleTa: "மதுரை மத்திய தொகுதி சார்பில் முதல் சட்டமன்றக் கூட்டத்தொடரில் பங்கேற்பு"
+  },
+  {
+    id: "moment-04",
+    date: "OCT 2026",
+    dateTa: "அக்டோபர் 2026",
+    tag: "CIVIC RENEWAL",
+    tagTa: "நகர்ப்புற மேம்பாடு",
+    title: "Ward Infrastructure Reviews Across Simmakkal, SS Colony & Ellis Nagar",
+    titleTa: "சிம்மக்கல், எஸ்.எஸ். காலனி & எல்லீஸ் நகர் வார்டு உள்கட்டமைப்பு ஆய்வு"
+  },
+  {
+    id: "moment-05",
+    date: "NOV 2026",
+    dateTa: "நவம்பர் 2026",
+    tag: "WELFARE OUTREACH",
+    tagTa: "நலத்திட்டப் பணிகள்",
+    title: "Door-to-Door Welfare Drives in Thathaneri, Ashok Nagar & Arappalayam",
+    titleTa: "தத்தனேரி, அசோக் நகர் & ஆரப்பாளையம் பகுதிகளில் மக்கள் நலத்திட்ட உதவிகள்"
+  },
+  {
+    id: "moment-06",
+    date: "DEC 2026",
+    dateTa: "டிசம்பர் 2026",
+    tag: "PEOPLE’S VOICE",
+    tagTa: "மக்களின் குரல்",
+    title: "Championing Minority Rights, Harmony & Transparent Constituency Service",
+    titleTa: "சிறுபான்மையினர் உரிமை, மத நல்லிணக்கம் மற்றும் வெளிப்படையான மக்கள் சேவை"
+  }
 ];
 
 export default function PoliticalPage() {
@@ -549,7 +317,7 @@ export default function PoliticalPage() {
   const [department, setDepartment] = useState("General Administration");
   const [otherDepartmentText, setOtherDepartmentText] = useState("");
   const [details, setDetails] = useState("");
-  const [constituency, setConstituency] = useState("Thiruparankundram");
+  const [constituency, setConstituency] = useState("Madurai Central");
   const [petitionRef, setPetitionRef] = useState("");
   const [petitionResult, setPetitionResult] = useState(null);
   const [verificationToken, setVerificationToken] = useState(null);
@@ -585,14 +353,14 @@ export default function PoliticalPage() {
   // MLA Constituency Office Admin State
   const [adminToken, setAdminToken] = useState(() => {
     try {
-      return sessionStorage.getItem("ctr_admin_token") || "";
+      return sessionStorage.getItem("vms_admin_token") || "";
     } catch {
       return "";
     }
   });
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(() => {
     try {
-      return !!sessionStorage.getItem("ctr_admin_token");
+      return !!sessionStorage.getItem("vms_admin_token");
     } catch {
       return false;
     }
@@ -616,26 +384,26 @@ export default function PoliticalPage() {
   const [adminHistoryLoading, setAdminHistoryLoading] = useState(false);
   const [adminPetitionHistory, setAdminPetitionHistory] = useState([]);
   const tamil = language === "தமிழ்";
-  const credentials = tamil ? "CTR. நிர்மல் குமார், B.E., LL.B., M.A." : "CTR. Nirmal Kumar, B.E., LL.B., M.A.";
+  const credentials = tamil ? "வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்)" : "V.M.S. Mustafa (Madhar Badhurudeen)";
 
   const copy = tamil ? {
-    nav: ["முகப்பு", "அறிமுகம்", "ஆற்றல் மற்றும் சட்டம்", "செய்திகள்", "காணொளிகள்", "புகைப்படங்கள்", "எனது மனுக்கள்", "தொடர்பு"],
-    brandSubtitle: "பொதுச் சேவை · தமிழ்நாடு", homeLabel: "CTR நிர்மல் குமார் முகப்பு", navigationLabel: "முதன்மை வழிசெலுத்தல்", languageLabel: "மொழியைத் தேர்ந்தெடுக்கவும்", login: "உள்நுழைவு", getInTouch: "தொடர்புகொள்ள",
-    government: "தமிழ்நாடு அரசு", heroTop: "மக்களுக்காக.", heroBottom: "தமிழ்நாட்டிற்காக.", ministerRole: "மாண்புமிகு எரிசக்தி வளங்கள் மற்றும் சட்டத்துறை அமைச்சர்", constituencyRole: "திருப்பரங்குன்றம் சட்டமன்ற உறுப்பினர்", heroIntro: "மக்கள் நலன், பொறுப்பான நிர்வாகம் மற்றும் தமிழ்நாட்டின் முன்னேற்றத்திற்கான அர்ப்பணிப்பு.", submit: "மனு அளிக்க", track: "மனுவின் நிலை", meet: "நிர்மல் குமாரை அறிய", values: "சேவை · நேர்மை · முன்னேற்றம்", scroll: "மேலும் காண கீழே செல்லவும்", scrollAbout: "அறிமுகப் பகுதிக்குச் செல்லவும்",
-    roleGovernment: "தமிழ்நாடு அரசு", minister: "எரிசக்தி வளங்கள் மற்றும் சட்டத்துறை அமைச்சர்", legislature: "சட்டமன்றம்", constituency: "திருப்பரங்குன்றம் உறுப்பினர்", party: "தமிழக வெற்றிக் கழகம்", jointSecretary: "இணைப் பொதுச் செயலாளர்",
-    aboutIndex: "01 / அறிமுகம்", imageAlt: "சமூகத்தினரைச் சந்திக்கும் சி.டி.ஆர். நிர்மல் குமார்", peopleFirst: "மக்கள்\nமுதலில்", imageNote: "கேட்டு, சேவை செய்து, ஒன்றாக முன்னேறுவதற்கான அர்ப்பணிப்பு.", aboutEyebrow: "பொதுச் சேவையில் ஒரு பயணம்", aboutTop: "மக்களை மையமாகக் கொண்ட", aboutBottom: "தலைமை.", aboutLead: "பொறியியல், சட்டம் மற்றும் குற்றவியல் கல்வி பெற்ற சி.டி.ஆர். நிர்மல் குமார், எரிசக்தி வளங்கள் மற்றும் சட்டத்துறையில் கவனம் செலுத்தி தமிழ்நாட்டின் வளர்ச்சிக்காகப் பொதுச் சேவையில் ஈடுபட்டு வருகிறார்.", aboutBody: "அத்தியாவசிய உள்கட்டமைப்பை வலுப்படுத்துதல், நிலையான எரிசக்தி முயற்சிகளுக்கு ஆதரவு அளித்தல், திறமையான சட்டம் மற்றும் நீதித்துறைக்கு பங்களித்தல் ஆகியவற்றில் அவர் கவனம் செலுத்துகிறார். மக்களை மையமாகக் கொண்ட அணுகுமுறையுடன், பொதுமக்களின் தேவைகளையும் தமிழ்நாட்டின் நலன் மற்றும் முன்னேற்றத்தையும் முன்னிறுத்திச் செயல்படுகிறார்.", education: "கல்வி", computerScience: "கணினி அறிவியல்", lawDegree: "சட்டம்", criminology: "குற்றவியல் மற்றும் காவல் நிர்வாகம்",
-    workEyebrow: "முன்னேற்றத்திற்கான பணி", workTop: "முன்னேற்றத்திற்கு ஆற்றல்.", workBottom: "நீதியை வலுப்படுத்துதல்.", workIntro: "நம்பகமான பொதுக் கட்டமைப்புகள் மற்றும் அனைவருக்கும் சேவை செய்யும் நிறுவனங்கள் வழியாக வலுவான, நிலையான, நீதியான தமிழ்நாட்டை உருவாக்குதல்.", energy: "எரிசக்தி வளங்கள்", energyText: "புதுப்பிக்கத்தக்க எரிசக்தி, நம்பகமான மின்சாரக் கட்டமைப்பு மற்றும் தமிழ்நாட்டிற்கான நிலையான ஆற்றல் வளர்ச்சிக்கு ஆதரவு.", energyCaption: "தூய்மையான, உறுதியான எதிர்காலம்", law: "சட்டம் மற்றும் நீதி", lawText: "சட்ட நிர்வாகம், நீதித்துறை உள்கட்டமைப்பு மற்றும் திறமையான நீதி அமைப்பை அணுகும் வாய்ப்பை வலுப்படுத்துதல்.", lawCaption: "நியாயம் · அணுகல் · பொறுப்புணர்வு", quote: "ஒவ்வொருவரும் உணரக்கூடிய தாக்கத்தை ஏற்படுத்தும்போதுதான் வளர்ச்சி அர்த்தமுள்ளதாகிறது.", quoteCaption: "மக்களை மையமாகக் கொண்ட நிர்வாக அணுகுமுறை",
+    nav: ["முகப்பு", "அறிமுகம்", "தொகுதிப் பணிகள்", "செய்திகள்", "காணொளிகள்", "தருணங்கள்", "எனது மனுக்கள்", "தொடர்பு"],
+    brandSubtitle: "பொதுச் சேவை · மதுரை மத்தியம்", homeLabel: "வி.எம்.எஸ். முஸ்தபா முகப்பு", navigationLabel: "முதன்மை வழிசெலுத்தல்", languageLabel: "மொழியைத் தேர்ந்தெடுக்கவும்", login: "உள்நுழைவு", getInTouch: "தொடர்புகொள்ள",
+    government: "தமிழ்நாடு சட்டமன்றம்", heroTop: "மக்களின் குரல்.", heroBottom: "மக்களுக்கான சேவை.", ministerRole: "சட்டமன்ற உறுப்பினர் · மதுரை மத்திய தொகுதி", constituencyRole: "மாவட்டச் செயலாளர் · மதுரை மத்திய மாவட்டம் (TVK)", heroIntro: "மக்கள் நலன், வெளிப்படையான நிர்வாகம் மற்றும் மதுரை மத்திய தொகுதியின் அடிப்படை வளர்ச்சிக்கான அர்ப்பணிப்பு.", submit: "மனு அளிக்க", track: "மனுவின் நிலை", meet: "முஸ்தபாவை அறிய", values: "மக்களின் குரல் · மக்கள் சேவை · தமிழ்நாடு", scroll: "மேலும் காண கீழே செல்லவும்", scrollAbout: "அறிமுகப் பகுதிக்குச் செல்லவும்",
+    roleGovernment: "தமிழ்நாடு சட்டமன்றம்", minister: "மதுரை மத்திய தொகுதி உறுப்பினர்", legislature: "சட்டமன்றத் தொகுதி", constituency: "17-வது சட்டமன்றம் · 63,414 வாக்குகள்", party: "தமிழக வெற்றிக் கழகம்", jointSecretary: "மதுரை மத்திய மாவட்டச் செயலாளர்",
+    aboutIndex: "01 / அறிமுகம்", imageAlt: "பொதுமக்களைச் சந்திக்கும் வி.எம்.எஸ். முஸ்தபா", peopleFirst: "மக்கள்\nமுதலில்", imageNote: "கேட்டு, சேவை செய்து, ஒன்றாக முன்னேறுவதற்கான அர்ப்பணிப்பு.", aboutEyebrow: "பொதுச் சேவையில் ஒரு பயணம்", aboutTop: "மக்களை மையமாகக் கொண்ட", aboutBottom: "தலைமை.", aboutLead: "வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்), மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினராகவும் தமிழக வெற்றிக் கழகத்தின் மதுரை மத்திய மாவட்டச் செயலாளராகவும் மக்களுக்கான பொதுச் சேவையில் ஈடுபட்டு வருகிறார்.", aboutBody: "தூய பொதுவாழ்க்கை மற்றும் மக்கள் நலன் சார்ந்த அணுகுமுறையுடன், தத்தனேரி, அசோக் நகர், ஆரப்பாளையம், சிம்மக்கல், எஸ்.எஸ். காலனி மற்றும் எல்லீஸ் நகர் உள்ளிட்ட அனைத்து வார்டுகளிலும் அடிப்படை வசதிகளை வலுப்படுத்தி, பொதுமக்களின் தேவைகளை உடனுக்குடன் நிறைவேற்றுவதில் கவனம் செலுத்துகிறார்.", education: "கல்வி", computerScience: "10th Pass", lawDegree: "School", criminology: "2001",
+    workEyebrow: "தொகுதி வளர்ச்சிப் பணிகள்", workTop: "அடிப்படை வசதிகள்.", workBottom: "வளர்ச்சியை நோக்கி.", workIntro: "மதுரை மத்திய தொகுதியின் அனைத்து வார்டுகளிலும் குடிநீர், சாலை, சுகாதாரம் மற்றும் நலத்திட்டங்களை விரைந்து செயல்படுத்துதல்.", energy: "மக்கள் நலன் & அடிப்படை வசதிகள்", energyText: "தத்தனேரி, அசோக் நகர், ஆரப்பாளையம் உள்ளிட்ட பகுதிகளில் நலத்திட்ட உதவிகள், குடிநீர் மற்றும் தெருவிளக்கு வசதிகளை மேம்படுத்துதல்.", energyCaption: "மக்களைத் தேடி மக்கள் சேவை", law: "நகர்ப்புற உள்கட்டமைப்பு & வர்த்தகம்", lawText: "சிம்மக்கல், மாசி வீதிகள், எஸ்.எஸ். காலனி மற்றும் எல்லீஸ் நகர் பகுதிகளில் சாலை, வடிகால் மற்றும் வணிகப் பாதுகாப்பு வசதிகளை வலுப்படுத்துதல்.", lawCaption: "தூய்மை · பாதுகாப்பு · வளர்ச்சி", quote: "ஒவ்வொரு குடும்பத்தின் தேவையையும் உடனுக்குடன் தீர்ப்பதே உண்மையான மக்கள் சேவை.", quoteCaption: "மக்களை மையமாகக் கொண்ட தொகுதி நிர்வாகம்",
     newsEyebrow: "தொகுதியிலிருந்து", newsTitle: "செய்திகள் மற்றும்", newsBottom: "புதுப்பிப்புகள்.", publicUpdate: "பொதுச் செய்தி",
-    videosEyebrow: "அதிகாரப்பூர்வ காட்சிப் பதிவுகள்", videosTitle: "காணொளி", videosBottom: "பதிவுகள்.", videosBadge: "நேரடி வீடியோ ஆவணம்", watchVideo: "காணொளியைக் காண்க", watchOnYoutube: "YouTube-ல் காண", directHd: "நேரடி HD", closeVideo: "வீடியோவை மூடவும்",
+    videosEyebrow: "அதிகாரப்பூர்வ காணொளிகள்", videosTitle: "காணொளி", videosBottom: "பதிவுகள்.", videosBadge: "Instagram Reels & உரைகள்", watchVideo: "Instagram-ல் காண்க", watchOnYoutube: "YouTube-ல் காண", directHd: "நேரடி HD", closeVideo: "வீடியோவை மூடவும்",
     galleryEyebrow: "சமூகத்துடன்", galleryTitle: "சேவையின்", galleryBottom: "தருணங்கள்.",
-    connectEyebrow: "தொடர்பில் இருங்கள்", connectTop: "பொதுச் சேவை", connectBottom: "ஒரு உரையாடலில் தொடங்குகிறது.", connectText: "தமிழ்நாட்டை வடிவமைக்கும் பணிகள், நிகழ்வுகள் மற்றும் முயற்சிகள் குறித்த புதுப்பிப்புகளைப் பெறுங்கள்.", socialNames: ["பேஸ்புக்", "எக்ஸ் / ட்விட்டர்", "இன்ஸ்டாகிராம்"], footerRole: "எரிசக்தி வளங்கள் மற்றும் சட்டத்துறை அமைச்சர் · தமிழ்நாடு அரசு", backToTop: "மேலே செல்லவும்",
-    closePortal: "குடிமக்கள் சேவைப் பலகையை மூடவும்", portalKicker: "சி.டி.ஆர். நிர்மல் குமார் அலுவலகம்",
-    verifyTitle: "அடையாளத்தை உறுதிப்படுத்தவும்", verifyText: "குடிமக்கள் சேவையைப் பயன்படுத்த உங்கள் மின்னஞ்சலை உள்ளிடவும்.", mobileLabel: "கைபேசி எண் (விருப்பத்தேர்வு)",
+    connectEyebrow: "தொடர்பில் இருங்கள்", connectTop: "பொதுச் சேவை", connectBottom: "ஒரு உரையாடலில் தொடங்குகிறது.", connectText: "மதுரை மத்திய தொகுதி வளர்ச்சிப் பணிகள், நலத்திட்டங்கள் மற்றும் நிகழ்வுகள் குறித்த உடனடிப் புதுப்பிப்புகளைப் பெறுங்கள்.", socialNames: ["பேஸ்புக்", "இன்ஸ்டாகிராம்", "எக்ஸ் / ட்விட்டர்"], footerRole: "மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர் · தமிழக வெற்றிக் கழகம்", backToTop: "மேலே செல்லவும்",
+    closePortal: "குடிமக்கள் சேவைப் பலகையை மூடவும்", portalKicker: "வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்",
+    verifyTitle: "அடையாளத்தை உறுதிப்படுத்தவும்", verifyText: "குடிமக்கள் சேவையைப் பயன்படுத்த உங்கள் மின்னஞ்சலை உள்ளிடவும்.", mobileLabel: "கைபேசி எண்",
     emailLabel: "மின்னஞ்சல் முகவரி", emailPlaceholder: "பெயர்@gmail.com",
-    sendOtp: "மின்னஞ்சல் OTP பெறுக", gmailSmtpNote: "ironkyle007@gmail.com வழியாக உங்கள் மின்னஞ்சல் முகவரிக்கு 6 இலக்க சரிபார்ப்புக் குறியீடு (Gmail SMTP) அனுப்பப்படும்.",
+    sendOtp: "மின்னஞ்சல் OTP பெறுக", gmailSmtpNote: "உங்கள் மின்னஞ்சல் முகவரிக்கு 6 இலக்க சரிபார்ப்புக் குறியீடு (Gmail SMTP) அனுப்பப்படும்.",
     otpTitle: "சரிபார்ப்புக் குறியீட்டை உள்ளிடவும்", otpText: "இந்த மின்னஞ்சல் முகவரிக்கு அனுப்பிய 6 இலக்கக் குறியீட்டை உள்ளிடவும்: ", otpLabel: "ஒருமுறை குறியீடு (OTP)",
     verifyContinue: "உறுதிப்படுத்தி தொடரவும்",
-    petitionTitle: "மனு அளிக்க", petitionText: "உங்கள் கோரிக்கையை தொகுதி அலுவலகத்திற்கு நேரடியாகச் சமர்ப்பிக்கவும்.",
+    petitionTitle: "மனு அளிக்க", petitionText: "உங்கள் கோரிக்கையை மதுரை மத்திய தொகுதி அலுவலகத்திற்கு நேரடியாகச் சமர்ப்பிக்கவும்.",
     petitionerName: "மனுதாரர் பெயர்", namePlaceholder: "உங்கள் முழுப் பெயர்", departmentLabel: "தொடர்புடைய அரசுத் துறை",
     subject: "தலைப்பு", subjectPlaceholder: "எந்த உதவி தேவை?", details: "விவரங்கள்", detailsPlaceholder: "பிரச்சினையையும் இருப்பிடத்தையும் விரிவாக விவரிக்கவும்",
     submitPetition: "மனுவைச் சமர்ப்பிக்கவும்",
@@ -652,10 +420,10 @@ export default function PoliticalPage() {
     verifyAndTrack: "OTP சரிபார்த்து நிலையைக் காண்க",
     sendOtpToTrack: "பாதுகாப்பு OTP பெறுக",
     copyRef: "நகலெடு", copied: "நகலெடுக்கப்பட்டது!",
-    petitionSaved: "உங்கள் மனு வெற்றிகரமாகப் பதிவு செய்யப்பட்டு தொகுதி அலுவலகத்திற்கு அனுப்பப்பட்டுள்ளது. மின்னஞ்சல் உறுதிப்படுத்தல் அனுப்பப்பட்டுள்ளது.",
+    petitionSaved: "உங்கள் மனு வெற்றிகரமாகப் பதிவு செய்யப்பட்டு தொகுதி அலுவலகத்திற்கு அனுப்பப்பட்டுள்ளது.",
     petitionTimeline: "மனு நடவடிக்கை வரலாறு", submittedOn: "சமர்ப்பிக்கப்பட்ட தேதி",
     securityVerificationNote: "பாதுகாப்புக் காரணங்களுக்காக பதிவுசெய்த மின்னஞ்சல் முகவரிக்கு OTP அனுப்பப்படும்.",
-    loginTitle: "குடிமக்கள் உள்நுழைவு", loginText: "உங்கள் மின்னஞ்சலை உள்ளிட்டு Gmail SMTP சரிபார்ப்புக் குறியீடு பெற்று உள்நுழையவும்.",
+    loginTitle: "குடிமக்கள் உள்நுழைவு", loginText: "உங்கள் மின்னஞ்சலை உள்ளிட்டு சரிபார்ப்புக் குறியீடு பெற்று உள்நுழையவும்.",
     sendLoginOtp: "உள்நுழைவு OTP பெறுக", verifyAndLogin: "சரிபார்த்து உள்நுழையவும்",
     myPetitionsTitle: "பதிவுசெய்யப்பட்ட மனுக்கள்", noPetitionsYet: "இந்த மின்னஞ்சலில் இதுவரை மனுக்கள் பதிவு செய்யப்படவில்லை.",
     newPetition: "புதிய மனு அளிக்க", signOut: "வெளியேறு", verifiedCitizen: "சரிபார்க்கப்பட்ட பயனர்",
@@ -681,23 +449,23 @@ export default function PoliticalPage() {
     voicePlayNote: "குரல் மனுவை இயக்கவும்",
     voiceMaxLimit: "அதிகபட்ச பதிவு நேரம்: 5 நிமிடங்கள்"
   } : {
-    nav: ["Home", "About", "Energy & Law", "News", "Videos", "Gallery", "My Petitions", "Connect"],
-    brandSubtitle: "PUBLIC SERVICE · TAMIL NADU", homeLabel: "CTR Nirmal Kumar home", navigationLabel: "Main navigation", languageLabel: "Choose language", login: "Login", getInTouch: "Get in touch",
-    government: "GOVERNMENT OF TAMIL NADU", heroTop: "A future built", heroBottom: "around people.", ministerRole: "Hon’ble Minister for Energy Resources & Law", constituencyRole: "MLA · Thiruparankundram", heroIntro: "Committed to public service, responsible governance and the progress of Tamil Nadu.", submit: "Submit Petition", track: "Track Petition", meet: "Meet Nirmal Kumar", values: "SERVICE · INTEGRITY · PROGRESS", scroll: "SCROLL TO DISCOVER", scrollAbout: "Scroll to about",
-    roleGovernment: "GOVERNMENT OF TAMIL NADU", minister: "Minister for Energy Resources & Law", legislature: "LEGISLATIVE ASSEMBLY", constituency: "Member for Thiruparankundram", party: "TAMILAGA VETTRI KAZHAGAM", jointSecretary: "Joint General Secretary",
-    aboutIndex: "01 / ABOUT", imageAlt: "CTR Nirmal Kumar meeting with community members", peopleFirst: "PEOPLE\nFIRST", imageNote: "A commitment to listen, serve and move forward together.", aboutEyebrow: "A life in public service", aboutTop: "Leadership that", aboutBottom: "keeps people at the centre.", aboutLead: "C.T.R. Nirmal Kumar, B.E., LL.B., M.A., is committed to public service and the development of Tamil Nadu, with a focus on Energy Resources and Law.", aboutBody: "Through his public responsibilities, he works towards strengthening essential infrastructure, supporting sustainable energy initiatives and contributing to an effective legal and justice system. With a people-centric approach, he remains focused on addressing public needs and contributing to the welfare and progress of Tamil Nadu.", education: "EDUCATION", computerScience: "Computer Science", lawDegree: "Bachelor of Law", criminology: "Criminology & Police Administration",
-    workEyebrow: "The work ahead", workTop: "Powering progress.", workBottom: "Strengthening justice.", workIntro: "Building a stronger, sustainable and just Tamil Nadu through dependable public infrastructure and institutions that serve everyone.", energy: "Energy Resources", energyText: "Supporting renewable energy development, reliable power infrastructure and sustainable energy for Tamil Nadu.", energyCaption: "A CLEANER, MORE RESILIENT FUTURE", law: "Law & Justice", lawText: "Strengthening legal administration, judicial infrastructure and access to an effective justice system.", lawCaption: "FAIRNESS · ACCESS · ACCOUNTABILITY", quote: "Development matters when every person can feel its impact.", quoteCaption: "A PEOPLE-FIRST APPROACH TO GOVERNANCE",
+    nav: ["Home", "About", "Constituency Works", "News", "Videos", "Moments", "My Petitions", "Connect"],
+    brandSubtitle: "PUBLIC SERVICE · MADURAI CENTRAL", homeLabel: "V.M.S. Mustafa home", navigationLabel: "Main navigation", languageLabel: "Choose language", login: "Login", getInTouch: "Get in touch",
+    government: "TAMIL NADU LEGISLATIVE ASSEMBLY", heroTop: "People’s Voice.", heroBottom: "People’s Service.", ministerRole: "Member of the Legislative Assembly · Madurai Central", constituencyRole: "District Secretary · Madurai Central District TVK", heroIntro: "Committed to grassroots welfare, transparent governance, and civic progress across Madurai Central.", submit: "Submit Petition", track: "Track Petition", meet: "Meet V.M.S. Mustafa", values: "PEOPLE’S VOICE · PEOPLE’S SERVICE · TAMIL NADU", scroll: "SCROLL TO DISCOVER", scrollAbout: "Scroll to about",
+    roleGovernment: "TAMIL NADU LEGISLATIVE ASSEMBLY", minister: "Member for Madurai Central", legislature: "LEGISLATIVE ASSEMBLY", constituency: "17th Assembly · 63,414 Votes", party: "TAMILAGA VETTRI KAZHAGAM", jointSecretary: "District Secretary, Madurai Central",
+    aboutIndex: "01 / ABOUT", imageAlt: "V.M.S. Mustafa meeting with residents of Madurai Central", peopleFirst: "PEOPLE\nFIRST", imageNote: "A commitment to listen, serve and move forward together.", aboutEyebrow: "A life in public service", aboutTop: "Leadership that", aboutBottom: "keeps people at the centre.", aboutLead: "V.M.S. Mustafa (Madhar Badhurudeen), Member of the Legislative Assembly for Madurai Central and District Secretary for Madurai Central District TVK, is dedicated to accessible, people-first public service.", aboutBody: "Through his public responsibilities and spotless public record, he focuses on strengthening civic infrastructure, delivering welfare support, and resolving everyday grievances across Thathaneri, Ashok Nagar, Arappalayam, Simmakkal, SS Colony, and Ellis Nagar—keeping the voice and well-being of every resident at the centre of governance.", education: "EDUCATION", computerScience: "10th Pass", lawDegree: "School", criminology: "2001",
+    workEyebrow: "Constituency focus", workTop: "Serving people.", workBottom: "Strengthening wards.", workIntro: "Building cleaner neighborhoods, reliable civic amenities, and responsive constituent services across all wards of Madurai Central.", energy: "Welfare & Civic Amenities", energyText: "Distributing welfare assistance and resolving drinking water, sanitation, and street-level civic needs in Thathaneri, Ashok Nagar, and Arappalayam.", energyCaption: "REACHABLE · RESPONSIVE · FAIR", law: "Urban Renewal & Commerce", lawText: "Upgrading roads, drainage, and civic infrastructure across Simmakkal, Masi Streets, SS Colony, Ellis Nagar, and Subramaniyapuram.", lawCaption: "INFRASTRUCTURE · SAFETY · GROWTH", quote: "Public service is measured by how swiftly we reach every doorstep in need.", quoteCaption: "A PEOPLE-FIRST APPROACH TO GOVERNANCE",
     newsEyebrow: "From the constituency", newsTitle: "News &", newsBottom: "updates.", publicUpdate: "PUBLIC UPDATE",
-    videosEyebrow: "Official Media", videosTitle: "Video", videosBottom: "dispatches.", videosBadge: "Direct Video Player", watchVideo: "Watch Video", watchOnYoutube: "Watch on YouTube", directHd: "Direct HD", closeVideo: "Close Video",
+    videosEyebrow: "Official Media", videosTitle: "Video", videosBottom: "dispatches.", videosBadge: "Official Reels & Addresses", watchVideo: "Watch on Instagram", watchOnYoutube: "Watch on YouTube", directHd: "Direct HD", closeVideo: "Close Video",
     galleryEyebrow: "In the community", galleryTitle: "Moments of", galleryBottom: "service.",
-    connectEyebrow: "Stay connected", connectTop: "Public service", connectBottom: "starts with a conversation.", connectText: "Follow CTR Nirmal Kumar for updates on the work, events and initiatives shaping Tamil Nadu.", socialNames: ["Facebook", "X / Twitter", "Instagram"], footerRole: "MINISTER FOR ENERGY RESOURCES & LAW · GOVERNMENT OF TAMIL NADU", backToTop: "BACK TO TOP",
-    closePortal: "Close citizen portal", portalKicker: "OFFICE OF CTR NIRMAL KUMAR",
-    verifyTitle: "Verify identity", verifyText: "Enter your email address to access the citizen portal.", mobileLabel: "Mobile number (Optional)",
+    connectEyebrow: "Stay connected", connectTop: "Public service", connectBottom: "starts with a conversation.", connectText: "Follow V.M.S. Mustafa for updates on constituency works, welfare drives, and Assembly initiatives in Madurai Central.", socialNames: ["Facebook", "Instagram", "X / Twitter"], footerRole: "MLA, MADURAI CENTRAL · TAMILAGA VETTRI KAZHAGAM", backToTop: "BACK TO TOP",
+    closePortal: "Close citizen portal", portalKicker: "OFFICE OF V.M.S. MUSTAFA, MLA",
+    verifyTitle: "Verify identity", verifyText: "Enter your email address to access the citizen portal.", mobileLabel: "Mobile number",
     emailLabel: "Email address", emailPlaceholder: "yourname@gmail.com",
-    sendOtp: "Send Email OTP", gmailSmtpNote: "A real 6-digit verification code will be sent to your email address via Gmail SMTP (ironkyle007@gmail.com).",
+    sendOtp: "Send Email OTP", gmailSmtpNote: "A 6-digit verification code will be sent to your email address via Gmail SMTP.",
     otpTitle: "Enter verification code", otpText: "Enter the 6-digit code sent to ", otpLabel: "One-time code (OTP)",
     verifyContinue: "Verify and continue",
-    petitionTitle: "Submit a petition", petitionText: "Share an issue directly with the constituency office.",
+    petitionTitle: "Submit a petition", petitionText: "Share an issue directly with the Madurai Central constituency office.",
     petitionerName: "Petitioner name", namePlaceholder: "Enter your full name", departmentLabel: "Relevant Government Department",
     subject: "Subject", subjectPlaceholder: "What do you need help with?", details: "Details", detailsPlaceholder: "Describe the issue and location in detail",
     submitPetition: "Submit petition",
@@ -714,7 +482,7 @@ export default function PoliticalPage() {
     verifyAndTrack: "Verify & View Status",
     sendOtpToTrack: "Send OTP to Track",
     copyRef: "Copy", copied: "Copied!",
-    petitionSaved: "Your petition has been recorded in MySQL and forwarded to the constituency office. Confirmation email sent.",
+    petitionSaved: "Your petition has been recorded in PostgreSQL and forwarded to the constituency office.",
     petitionTimeline: "Status Update Timeline", submittedOn: "Submitted on",
     securityVerificationNote: "For security, a 6-digit OTP will be sent to the registered email address via Gmail SMTP before tracking details are displayed.",
     loginTitle: "Citizen Portal Login", loginText: "Enter your email address to sign in with a secure Gmail SMTP one-time verification code.",
@@ -745,14 +513,14 @@ export default function PoliticalPage() {
   };
 
   const nav = copy.nav
-    .map((label, index) => [label, ["#home", "#about", "#portfolio", "#news", "#videos", "#gallery", null, "#connect"][index]])
+    .map((label, index) => [label, ["#home", "#about", "#portfolio", "#news", officialVideos.length > 0 ? "#videos" : null, gallery.length > 0 ? "#gallery" : null, null, "#connect"][index]])
     .filter(([, href]) => href);
 
   const mainSocialCards = [
     {
       platform: "Facebook",
-      handle: "CTR Nirmal Kumar",
-      url: "https://www.facebook.com/CTR.NirmalKumar",
+      handle: "V.M.S. Mustafa MLA",
+      url: "https://www.facebook.com/p/Vms-Mustafa-Mla-61574903256002/",
       icon: (
         <svg viewBox="0 0 48 48" width="46" height="46" fill="none">
           <circle cx="24" cy="24" r="24" fill="#1877F2" />
@@ -762,8 +530,8 @@ export default function PoliticalPage() {
     },
     {
       platform: "Instagram",
-      handle: "ctr.nirmalkumar",
-      url: "https://www.instagram.com/ctr.nirmalkumar",
+      handle: "vms_mustafa_mla",
+      url: "https://www.instagram.com/vms_mustafa_mla/",
       icon: (
         <svg viewBox="0 0 48 48" width="46" height="46" fill="none">
           <defs>
@@ -783,13 +551,14 @@ export default function PoliticalPage() {
       )
     },
     {
-      platform: "X (Twitter)",
-      handle: "CTR_Nirmalkumar",
-      url: "https://x.com/CTR_Nirmalkumar",
+      platform: tamil ? "அதிகாரப்பூர்வ மின்னஞ்சல்" : "Official Email",
+      handle: "mlamaduraicentral@tn.gov.in",
+      url: "mailto:mlamaduraicentral@tn.gov.in",
       icon: (
         <svg viewBox="0 0 48 48" width="46" height="46" fill="none">
-          <rect width="48" height="48" rx="14" fill="#000000" />
-          <path d="M34.5 12H38.5L29.7 22L40 36H32L25.7 27.7L18.5 36H14.5L23.8 25.3L14 12H22.2L28 19.7L34.5 12ZM33.1 33.6H35.3L21.1 14.2H18.7L33.1 33.6Z" fill="white" />
+          <rect width="48" height="48" rx="14" fill="#631618" />
+          <rect x="10" y="14" width="28" height="20" rx="3" stroke="#eec84b" strokeWidth="2.5" />
+          <path d="M11 16L24 26L37 16" stroke="#eec84b" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )
     }
@@ -797,10 +566,10 @@ export default function PoliticalPage() {
 
   useEffect(() => {
     document.documentElement.lang = tamil ? "ta" : "en";
-    document.title = tamil ? "சி.டி.ஆர். நிர்மல் குமார் | தமிழ்நாடு அமைச்சர்" : "CTR Nirmal Kumar | Minister for Energy Resources & Law, Tamil Nadu";
+    document.title = tamil ? "வி.எம்.எஸ். முஸ்தபா | மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர்" : "V.M.S. Mustafa | MLA, Madurai Central";
     document.querySelector('meta[name="description"]')?.setAttribute("content", tamil
-      ? "தமிழ்நாடு எரிசக்தி வளங்கள் மற்றும் சட்டத்துறை அமைச்சர், திருப்பரங்குன்றம் சட்டமன்ற உறுப்பினர் சி.டி.ஆர். நிர்மல் குமாரின் அதிகாரப்பூர்வ இணையதளம்."
-      : "Official website of CTR Nirmal Kumar, Minister for Energy Resources and Law, Government of Tamil Nadu, and MLA for Thiruparankundram.");
+      ? "மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர் வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்) அவர்களின் அதிகாரப்பூர்வ இணையதளம்."
+      : "Official website of V.M.S. Mustafa (Madhar Badhurudeen), Member of the Legislative Assembly (MLA) for Madurai Central, Tamilaga Vettri Kazhagam (TVK).");
   }, [tamil]);
 
   useEffect(() => {
@@ -990,11 +759,11 @@ export default function PoliticalPage() {
   }, [portalStage, isAdminLoggedIn, adminToken]);
 
   const isValidEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((e || "").trim());
-  const isValidIndianMobile = (p) => !p || /^[6-9]\d{9}$/.test((p || "").replace(/\D/g, ""));
+  const isValidIndianMobile = (p) => /^[6-9]\d{9}$/.test((p || "").replace(/\D/g, ""));
   const sanitizeRefNo = (raw) => {
     if (!raw) return "";
     const upper = raw.trim().toUpperCase();
-    const match = upper.match(/CTR-\d{4}-\d{6}/);
+    const match = upper.match(/(?:VMS|CTR)-\d{4}-\d{6}/);
     return match ? match[0] : upper;
   };
   const isAudioAttachment = (filename, mimeType) => {
@@ -1266,7 +1035,7 @@ export default function PoliticalPage() {
       }
 
       try {
-        sessionStorage.setItem("ctr_admin_token", data.token);
+        sessionStorage.setItem("vms_admin_token", data.token);
       } catch {
         // ignore
       }
@@ -1296,7 +1065,7 @@ export default function PoliticalPage() {
       // ignore
     }
     try {
-      sessionStorage.removeItem("ctr_admin_token");
+      sessionStorage.removeItem("vms_admin_token");
     } catch {
       // ignore
     }
@@ -1625,7 +1394,7 @@ export default function PoliticalPage() {
       setErrorMessage(tamil ? "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்." : "Please enter a valid email address.");
       return;
     }
-    if (phone && !isValidIndianMobile(phone)) {
+    if (!phone.trim() || !isValidIndianMobile(phone)) {
       setErrorMessage(tamil ? "சரியான 10 இலக்க இந்திய கைபேசி எண்ணை உள்ளிடவும்." : "Please enter a valid 10-digit Indian mobile number.");
       return;
     }
@@ -1854,7 +1623,7 @@ export default function PoliticalPage() {
     <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
 
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
-      <a className="brand" href="#home" aria-label={copy.homeLabel}><img className="brand-symbol" src="/hero-thalaivar.png" alt={tamil ? "கழகத் தலைவர் சின்னம்" : "Party Leader Emblem"} /><span className="brand-name">{tamil ? "CTR. நிர்மல் குமார்" : "CTR. NIRMAL KUMAR"}<small>{copy.brandSubtitle}</small></span></a>
+      <a className="brand" href="#home" aria-label={copy.homeLabel}><img className="brand-symbol" src="/hero-thalaivar.png" alt={tamil ? "கழகத் தலைவர் சின்னம்" : "Party Leader Emblem"} /><span className="brand-name">{tamil ? "வி.எம்.எஸ். முஸ்தபா" : "V.M.S. MUSTAFA"}<small>{copy.brandSubtitle}</small></span></a>
       <nav className={menuOpen ? "navigation is-open" : "navigation"} aria-label={copy.navigationLabel}>
         <div className="nav-links">
           {nav.map(([label, href]) => href ? (
@@ -1949,7 +1718,7 @@ export default function PoliticalPage() {
         </div>
         <div className="hero-caption"><span className="caption-rule" /> {copy.values}</div>
       </div>
-      <div className="hero-portrait-wrap"><div className="portrait-halo" /><img src={`${media}07/ctr-nirmal-kumar-cm-joseph-vijay.png`} className="hero-portrait" alt={tamil ? "தமிழ்நாடு முதலமைச்சருடன் CTR. நிர்மல் குமார்" : "CTR Nirmal Kumar with the Chief Minister of Tamil Nadu"} /><div className="portrait-label"><span>{tamil ? "மாண்புமிகு அமைச்சர்" : "HON’BLE MINISTER"}</span><strong>{tamil ? "CTR. நிர்மல் குமார்" : "CTR. NIRMAL KUMAR"}</strong><small>{tamil ? <>எரிசக்தி வளங்கள் மற்றும் சட்டத்துறை அமைச்சர்<br />தமிழ்நாடு அரசு</> : <>MINISTER FOR ENERGY RESOURCES & LAW<br />GOVERNMENT OF TAMIL NADU</>}</small></div></div>
+      <div className="hero-portrait-wrap"><div className="portrait-halo" /><img src="/mustafa-hero.png" className="hero-portrait" alt={tamil ? "வி.எம்.எஸ். முஸ்தபா - மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர்" : "V.M.S. Mustafa - MLA, Madurai Central"} /><div className="portrait-label"><span>{tamil ? "சட்டமன்ற உறுப்பினர்" : "HON’BLE MLA"}</span><strong>{tamil ? "வி.எம்.எஸ். முஸ்தபா" : "V.M.S. MUSTAFA"}</strong><small>{tamil ? <>மதுரை மத்திய தொகுதி<br />தமிழக வெற்றிக் கழகம்</> : <>MADURAI CENTRAL<br />TAMILAGA VETTRI KAZHAGAM</>}</small></div></div>
     </section>
 
     <section className="mandate-strip" aria-label={tamil ? "பொது பொறுப்புகள்" : "Public roles"}>
@@ -1959,26 +1728,26 @@ export default function PoliticalPage() {
     </section>
 
     <section className="about-section section-pad" id="about">
-      <div className="section-watermark-bg" aria-hidden="true">{tamil ? "அறிமுகம்" : "ABOUT CTR"}</div>
-      <div className="about-image-column"><span className="section-index">{copy.aboutIndex}</span><div className="about-image-frame"><img src={`${media}07/ctr-nirmal-kumar-tvk-2-1024x683.jpg`} alt={copy.imageAlt.replace("சி.டி.ஆர்.", "CTR.")} loading="lazy" /><span className="image-stamp">{copy.peopleFirst}</span></div><span className="image-note">{copy.imageNote}</span></div>
-      <div className="about-copy"><span className="eyebrow">{copy.aboutEyebrow}</span><h2>{copy.aboutTop}<br /><em>{copy.aboutBottom}</em></h2><p className="lead">{copy.aboutLead.replace("சி.டி.ஆர்.", "CTR.").replace("C.T.R.", "CTR.")}</p><p>{copy.aboutBody}</p>
-        <div className="education-block"><div className="education-heading"><GraduationCap size={19} /><span>{copy.education}</span></div><div className="education-items"><div><strong>B.E.</strong><span>{tamil ? "கணினி அறிவியலில் இளங்கலைப் பட்டம்" : "Bachelor’s Degree in Computer Science"}</span></div><div><strong>LL.B.</strong><span>{tamil ? "சட்டத்தில் இளங்கலைப் பட்டம்" : "Bachelor’s Degree in Law"}</span></div><div><strong>M.A.</strong><span>{tamil ? "குற்றவியல் மற்றும் காவல் நிர்வாகம்" : "Criminology and Police Administration"}</span></div></div></div>
+      <div className="section-watermark-bg" aria-hidden="true">{tamil ? "அறிமுகம்" : "ABOUT MLA"}</div>
+      <div className="about-image-column"><span className="section-index">{copy.aboutIndex}</span><div className="about-image-frame"><img src="/mustafa-about.jpg" alt={copy.imageAlt} loading="lazy" /><span className="image-stamp">{copy.peopleFirst}</span></div><span className="image-note">{copy.imageNote}</span></div>
+      <div className="about-copy"><span className="eyebrow">{copy.aboutEyebrow}</span><h2>{copy.aboutTop}<br /><em>{copy.aboutBottom}</em></h2><p className="lead">{copy.aboutLead}</p><p>{copy.aboutBody}</p>
+        <div className="education-block"><div className="education-heading"><GraduationCap size={19} /><span>{copy.education}</span></div><div className="education-items"><div><strong>{tamil ? "10-ஆம் வகுப்பு" : "10th Pass"}</strong><span>{tamil ? "பத்தாம் வகுப்புத் தேர்ச்சி (SSLC)" : "10th Standard Pass (SSLC)"}</span></div><div><strong>{tamil ? "பள்ளி" : "School"}</strong><span>{tamil ? "முஸ்லிம் மேல்நிலைப் பள்ளி, திருவல்லிக்கேணி" : "Muslim Higher Secondary School, Thiruvallikeni"}</span></div><div><strong>2001</strong><span>{tamil ? "நிறைவு செய்த ஆண்டு (S. மதார் பதுருதீன்)" : "Year of Completion (S. Madhar Badhurudeen)"}</span></div></div></div>
       </div>
     </section>
 
     <section className="portfolio-section section-pad" id="portfolio">
-      <div className="section-watermark-bg" aria-hidden="true">{tamil ? "முக்கிய பணிகள்" : "PORTFOLIO"}</div>
-      <div className="section-heading"><div><span className="eyebrow">{tamil ? "முக்கிய பொறுப்புகள்" : "Key Responsibilities"}</span><h2>{copy.workTop}<br /><em>{copy.workBottom}</em></h2></div><p>{tamil ? "எரிசக்தி வளங்கள் மற்றும் சட்டத்துறை அமைச்சராக, தமிழ்நாட்டின் எரிசக்தித் துறையை வலுப்படுத்துதல், புதுப்பிக்கத்தக்க எரிசக்தி வளர்ச்சிக்கு ஆதரவு அளித்தல், நம்பகமான மின்சாரக் கட்டமைப்பை உறுதிசெய்தல் மற்றும் திறமையான சட்டம், நீதித்துறைக்குப் பங்களித்தல் ஆகியவற்றில் CTR. நிர்மல் குமார் உறுதியுடன் செயல்படுகிறார்." : "As Minister for Energy Resources and Law, CTR. Nirmal Kumar is committed to strengthening Tamil Nadu’s energy sector, supporting renewable energy development, ensuring reliable power infrastructure, and contributing to an effective legal and justice system."}</p></div>
+      <div className="section-watermark-bg" aria-hidden="true">{tamil ? "முக்கிய பணிகள்" : "WORK"}</div>
+      <div className="section-heading"><div><span className="eyebrow">{tamil ? "முக்கிய செயல்பாடுகள்" : "Key Initiatives"}</span><h2>{copy.workTop}<br /><em>{copy.workBottom}</em></h2></div><p>{tamil ? "மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினராக, தத்தனேரி, அசோக் நகர், ஆரப்பாளையம், சிம்மக்கல், எஸ்.எஸ். காலனி மற்றும் எல்லீஸ் நகர் உள்ளிட்ட அனைத்துப் பகுதிகளிலும் அடிப்படை வசதிகளை மேம்படுத்துவதிலும் நலத்திட்டங்களை விரைந்து செயல்படுத்துவதிலும் வி.எம்.எஸ். முஸ்தபா உறுதியுடன் செயல்படுகிறார்." : "As MLA for Madurai Central, V.M.S. Mustafa (Madhar Badhurudeen) is committed to delivering welfare assistance, resolving basic civic issues, and upgrading urban infrastructure across every ward."}</p></div>
       <div className="portfolio-grid"><article className="portfolio-card energy-card"><span className="card-number">01</span><Sun size={28} strokeWidth={1.5} /><h3>{copy.energy}</h3><p>{copy.energyText}</p><span className="card-bottom">{copy.energyCaption}</span></article>
         <article className="portfolio-card law-card"><span className="card-number">02</span><Scale size={28} strokeWidth={1.5} /><h3>{copy.law}</h3><p>{copy.lawText}</p><span className="card-bottom">{copy.lawCaption}</span></article>
         <div className="quote-card"><span className="quote-mark">“</span><blockquote>{copy.quote}</blockquote><span className="quote-credit">{copy.quoteCaption}</span></div>
-      </div><p className="portfolio-closing">{tamil ? "வலுவான, நிலையான மற்றும் நீதியான தமிழ்நாட்டை உருவாக்குதல்." : "Building a stronger, sustainable and just Tamil Nadu."}</p>
+      </div><p className="portfolio-closing">{tamil ? "வளமான, சுத்தமான மற்றும் மக்கள் நேயமிக்க மதுரை மத்திய தொகுதியை உருவாக்குதல்." : "Building a cleaner, stronger and people-first Madurai Central."}</p>
     </section>
 
-    {/* Dedicated MLA Office Showcase Section (Namma Aadhav style) */}
+    {/* Dedicated MLA Office Showcase Section */}
     <MlaOfficeSection tamil={tamil} />
 
-    {/* Full Thiruparankundram Constituency Ward Boundary & Infrastructure Map */}
+    {/* Full Madurai Central Constituency Ward Boundary & Infrastructure Map */}
     <ConstituencyMap tamil={tamil} />
 
     <section className="news-section section-pad" id="news">
@@ -2004,6 +1773,7 @@ export default function PoliticalPage() {
             }}
             aria-label={tamil ? `${item.tamil} - முழு விவரம் வாசிக்க கிளிக் செய்க` : `${item.title} - Click to read full article`}
           >
+            {item.image && (
             <div className={`news-image${item.portrait ? " news-image-portrait" : ""}`}>
               <img src={item.image} alt={tamil ? item.altTamil : item.alt} loading="lazy" decoding="async" />
               <span className="news-number">{index < 9 ? `0${index + 1}` : index + 1}</span>
@@ -2011,6 +1781,7 @@ export default function PoliticalPage() {
                 <span>{tamil ? "முழு செய்தி வாசிக்க" : "Read Article"} <ArrowUpRight size={13} /></span>
               </div>
             </div>
+            )}
             <div className="news-meta">
               <span>{tamil ? item.dateTamil : item.date}</span>
               <span>{tamil ? item.categoryTamil ?? copy.publicUpdate : item.category ?? copy.publicUpdate}</span>
@@ -2030,6 +1801,7 @@ export default function PoliticalPage() {
       })}</div>
     </section>
 
+    {officialVideos.length > 0 && (
     <section className="videos-section section-pad" id="videos">
       <div className="section-watermark-bg" aria-hidden="true">{tamil ? "காணொளிகள்" : "VIDEOS"}</div>
       <div className="section-heading videos-heading">
@@ -2040,16 +1812,26 @@ export default function PoliticalPage() {
         <span className="section-badge-pill videos-badge-pill">{copy.videosBadge}</span>
       </div>
       <div className="videos-grid">
-        {officialVideos.map((vid, idx) => (
+        {officialVideos.map((vid, idx) => {
+          const hasMedia = !!(vid.thumbnail || vid.videoUrl);
+          const handleOpenVideo = () => {
+            if (vid.videoUrl) {
+              setActiveVideo(vid);
+            } else if (vid.instagramUrl) {
+              window.open(vid.instagramUrl, "_blank", "noopener,noreferrer");
+            }
+          };
+          return (
           <article
             key={vid.id}
-            className="video-card"
-            onClick={() => setActiveVideo(vid)}
+            className={`video-card${hasMedia ? "" : " video-card-text-only"}`}
+            onClick={handleOpenVideo}
             role="button"
             tabIndex={0}
-            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActiveVideo(vid); } }}
-            aria-label={tamil ? `${vid.tamil} - காணொளியை இயக்க கிளிக் செய்க` : `${vid.title} - Click to play video`}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleOpenVideo(); } }}
+            aria-label={tamil ? `${vid.tamil} - காணொளியைக் காண கிளிக் செய்க` : `${vid.title} - Click to view`}
           >
+            {hasMedia && (
             <div className="video-card-thumb-wrap">
               {vid.thumbnail ? (
                 <img src={vid.thumbnail} alt={tamil ? vid.tamil : vid.title} loading="lazy" decoding="async" />
@@ -2067,12 +1849,13 @@ export default function PoliticalPage() {
                   <Play size={26} fill="currentColor" strokeWidth={0} />
                 </div>
               </div>
-              <span className="video-card-duration">{vid.duration}</span>
+              {vid.duration && <span className="video-card-duration">{vid.duration}</span>}
               <span className="video-card-index">0{idx + 1}</span>
             </div>
+            )}
             <div className="video-card-content">
               <div className="video-card-meta">
-                <span className="video-card-date">{tamil ? vid.dateTamil : vid.date}</span>
+                <span className="video-card-date">0{idx + 1} · {tamil ? vid.dateTamil : vid.date}</span>
                 <span className="video-card-category">{tamil ? vid.categoryTamil : vid.category}</span>
               </div>
               <h3 className="video-card-title">{tamil ? vid.tamil : vid.title}</h3>
@@ -2081,34 +1864,38 @@ export default function PoliticalPage() {
                 <span className="video-card-play-action">
                   <Play size={14} fill="currentColor" strokeWidth={0} />
                   <span>{copy.watchVideo}</span>
+                  <ArrowUpRight size={14} />
                 </span>
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </section>
+    )}
 
+    {gallery.length > 0 && (
     <section className="gallery-section" id="gallery">
       <div className="section-watermark-bg" aria-hidden="true">{tamil ? "தருணங்கள்" : "MOMENTS"}</div>
-      <div className="gallery-heading section-pad"><div><span className="eyebrow">{copy.galleryEyebrow}</span><h2>{copy.galleryTitle} <em>{copy.galleryBottom}</em></h2></div><span className="gallery-badge-pill">{tamil ? "புகைப்பட ஆவணம்" : "Visual Moments"}</span></div>
-      <div className="gallery-grid">{gallery.map((image, index) => {
-        const photoSrc = getPhotoUrl(image);
-        const photoNum = index < 9 ? `0${index + 1}` : `${index + 1}`;
-        return (
-          <button
-            type="button"
-            className="gallery-tile"
-            key={image}
-            onClick={() => setActivePhoto({ src: photoSrc, index: index + 1 })}
-            aria-label={tamil ? `புகைப்படம் ${photoNum}ஐ பெரிதாக்கிக் காணவும்` : `View photograph ${photoNum}`}
-          >
-            <img src={photoSrc} alt={tamil ? `CTR. நிர்மல் குமார், பொதுச் சேவைத் தருணம் ${photoNum}` : `CTR Nirmal Kumar, public service moment ${photoNum}`} loading="lazy" decoding="async" />
-            <span>{photoNum} <ArrowUpRight size={15} /></span>
-          </button>
-        );
-      })}</div>
+      <div className="gallery-heading section-pad"><div><span className="eyebrow">{copy.galleryEyebrow}</span><h2>{copy.galleryTitle} <em>{copy.galleryBottom}</em></h2></div><span className="gallery-badge-pill">{tamil ? "சேவை மைல்கற்கள்" : "Key Milestones"}</span></div>
+      <div className="gallery-moments-grid section-pad">
+        {gallery.map((moment, index) => {
+          const num = index < 9 ? `0${index + 1}` : `${index + 1}`;
+          return (
+            <article className="gallery-moment-card" key={moment.id}>
+              <div className="gallery-moment-top">
+                <span className="gallery-moment-num">{num}</span>
+                <span className="gallery-moment-tag">{tamil ? moment.tagTa : moment.tag}</span>
+              </div>
+              <h3 className="gallery-moment-title">{tamil ? moment.titleTa : moment.title}</h3>
+              <span className="gallery-moment-date">{tamil ? moment.dateTa : moment.date}</span>
+            </article>
+          );
+        })}
+      </div>
     </section>
+    )}
 
     <section className="connect-section section-pad" id="connect">
       <div className="section-watermark-bg" aria-hidden="true">{tamil ? "தொடர்பு" : "CONNECT"}</div>
@@ -2148,13 +1935,13 @@ export default function PoliticalPage() {
               {tamil ? "அலுவலகம் · தொடர்புக்கு" : "OFFICE CONTACT"}
             </span>
             <div className="connect-office-links">
-              <a href="tel:8015664603" className="connect-office-pill">
+              <a href="tel:+914522340193" className="connect-office-pill">
                 <Phone size={15} />
-                <span>Ph: 80156 64603</span>
+                <span>Office: Madurai Central</span>
               </a>
-              <a href="mailto:tpkmlactr@gmail.com" className="connect-office-pill">
+              <a href="mailto:mlamaduraicentral@tn.gov.in" className="connect-office-pill">
                 <Mail size={15} />
-                <span>Mail: tpkmlactr@gmail.com</span>
+                <span>Mail: mlamaduraicentral@tn.gov.in</span>
               </a>
             </div>
           </div>
@@ -2176,9 +1963,9 @@ export default function PoliticalPage() {
       <a className="footer-brand" href="#home">
         <img className="brand-symbol footer-symbol" src="/hero-thalaivar.png" alt="" />
         <span className="footer-identity">
-          <strong>{tamil ? "நிர்மல் குமார்" : "NIRMAL KUMAR"}</strong>
-          <small>B.E. · LL.B. · M.A.</small>
-          <small>{tamil ? "திருப்பரங்குன்றம் சட்டமன்ற உறுப்பினர்" : "MLA · THIRUPARANKUNDRAM"}</small>
+          <strong>{tamil ? "வி.எம்.எஸ். முஸ்தபா" : "V.M.S. MUSTAFA"}</strong>
+          <small>{tamil ? "மதார் பதுருதீன் · தமிழ்நாடு" : "MADHAR BADHURUDEEN · TAMIL NADU"}</small>
+          <small>{tamil ? "மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர்" : "MLA · MADURAI CENTRAL"}</small>
         </span>
       </a>
       <span>{copy.footerRole}</span>
@@ -2289,7 +2076,7 @@ export default function PoliticalPage() {
             placeholder={copy.emailPlaceholder}
           />
 
-          <label htmlFor="portal-phone">{copy.mobileLabel}</label>
+          <label htmlFor="portal-phone">{copy.mobileLabel} *</label>
           <div className="phone-input">
             <span className="portal-phone-prefix">+91</span>
             <input
@@ -2298,7 +2085,9 @@ export default function PoliticalPage() {
               inputMode="numeric"
               autoComplete="tel-national"
               maxLength="10"
-              placeholder="9876543210 (optional)"
+              required
+              pattern="[6-9][0-9]{9}"
+              placeholder="9876543210"
               value={phone}
               onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
             />
@@ -2580,7 +2369,7 @@ export default function PoliticalPage() {
           <button
             className="portal-submit"
             type="submit"
-            disabled={loading || !email.trim() || (!voiceNote && !attachedFile && (!issue.trim() || !details.trim()))}
+            disabled={loading || !email.trim() || phone.trim().length !== 10 || (!voiceNote && !attachedFile && (!issue.trim() || !details.trim()))}
           >
             {loading ? <><span className="portal-spinner" /> {copy.sendingOtp}</> : <><Mail size={16} /> {copy.sendOtp} <ArrowRight size={16} /></>}
           </button>
@@ -2698,7 +2487,7 @@ export default function PoliticalPage() {
             value={petitionRef}
             onChange={(e) => {
               const val = e.target.value.toUpperCase();
-              const match = val.match(/CTR-\d{4}-\d{6}/);
+              const match = val.match(/(?:VMS|CTR)-\d{4}-\d{6}/);
               if (val.length > 15 && match) {
                 setPetitionRef(match[0]);
               } else {
@@ -2707,14 +2496,14 @@ export default function PoliticalPage() {
             }}
             onPaste={(e) => {
               const pasted = e.clipboardData ? e.clipboardData.getData("text") : "";
-              const match = pasted.match(/CTR-\d{4}-\d{6}/i);
+              const match = pasted.match(/(?:VMS|CTR)-\d{4}-\d{6}/i);
               if (match) {
                 e.preventDefault();
                 setPetitionRef(match[0].toUpperCase());
               }
             }}
             required
-            placeholder="CTR-2610-123456"
+            placeholder="VMS-2612-123456"
           />
 
           <label htmlFor="portal-track-email">{copy.emailLabel} *</label>
@@ -3032,6 +2821,7 @@ export default function PoliticalPage() {
             <X size={20} />
           </button>
 
+          {(selectedNewsPhoto || activeNews.image) && (
           <div className="news-modal-image-wrapper">
             <img
               src={selectedNewsPhoto || activeNews.image}
@@ -3044,6 +2834,7 @@ export default function PoliticalPage() {
               </span>
             )}
           </div>
+          )}
 
           <div className="news-modal-body">
             <div className="news-modal-meta-row">

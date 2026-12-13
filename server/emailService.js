@@ -19,7 +19,7 @@ export const MAX_VERIFY_ATTEMPTS = 5;
  * Plain-text OTPs are NEVER stored in the database.
  */
 export function hashOtp(identifier, otp) {
-  const secret = process.env.OTP_SECRET || 'ctr-nirmal-kumar-secure-salt-2026';
+  const secret = process.env.OTP_SECRET || 'vms-mustafa-secure-salt-2026';
   const cleanId = (identifier || '').trim().toLowerCase();
   const cleanOtp = (otp || '').toString().trim();
   return crypto
@@ -196,7 +196,7 @@ export async function sendEmailViaHttpApi({ to, subject, html, text }) {
 
   if (resendKey) {
     try {
-      const fromEmail = (process.env.RESEND_FROM || 'Office of CTR Nirmal Kumar <onboarding@resend.dev>').trim();
+      const fromEmail = (process.env.RESEND_FROM || 'Office of V.M.S. Mustafa <onboarding@resend.dev>').trim();
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -232,7 +232,7 @@ export async function sendEmailViaHttpApi({ to, subject, html, text }) {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          sender: { name: 'Office of CTR Nirmal Kumar', email: senderEmail },
+          sender: { name: 'Office of V.M.S. Mustafa', email: senderEmail },
           to: [{ email: cleanTo }],
           subject,
           htmlContent: html,
@@ -314,7 +314,7 @@ export async function sendEmailOtp({ email, otp, purpose, referenceNo }) {
   }
 
   const senderUser = (process.env.SMTP_USER || 'ironkyle007@gmail.com').trim();
-  const senderFrom = process.env.SMTP_FROM || `"Office of CTR Nirmal Kumar" <${senderUser}>`;
+  const senderFrom = process.env.SMTP_FROM || `"Office of V.M.S. Mustafa" <${senderUser}>`;
 
   let purposeTitle = 'Citizen Portal Verification';
   let purposeDescription = 'Please use the 6-digit verification code below to verify your email address on the Citizen Portal.';
@@ -331,7 +331,7 @@ export async function sendEmailOtp({ email, otp, purpose, referenceNo }) {
       : 'Please use the 6-digit verification code below to access your petition status.';
   }
 
-  const subject = `Your Verification Code: ${otp} | Office of CTR Nirmal Kumar`;
+  const subject = `Your Verification Code: ${otp} | Office of V.M.S. Mustafa`;
 
   const htmlContent = `
 <!DOCTYPE html>
@@ -351,13 +351,13 @@ export async function sendEmailOtp({ email, otp, purpose, referenceNo }) {
           <tr>
             <td style="background-color:#78221e;padding:26px 32px;text-align:center;border-bottom:3px solid #e9b52f;">
               <div style="color:#f1c75b;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">
-                GOVERNMENT OF TAMIL NADU
+                TAMIL NADU LEGISLATIVE ASSEMBLY
               </div>
               <h1 style="margin:0;color:#ffffff;font-size:21px;font-weight:700;letter-spacing:0.5px;">
-                CTR. NIRMAL KUMAR
+                V.M.S. MUSTAFA
               </h1>
               <div style="color:#f6e6cf;font-size:12px;margin-top:4px;">
-                Minister for Energy Resources &amp; Law &middot; MLA Thiruparankundram
+                Madhar Badhurudeen &middot; MLA, Madurai Central
               </div>
             </td>
           </tr>
@@ -410,8 +410,8 @@ export async function sendEmailOtp({ email, otp, purpose, referenceNo }) {
           <tr>
             <td style="background-color:#f7f4ed;padding:20px 32px;border-top:1px solid #e6ded0;text-align:center;">
               <div style="color:#796e63;font-size:11px;line-height:1.6;">
-                <strong>Constituency Office of CTR Nirmal Kumar</strong><br>
-                Thiruparankundram &middot; Madurai &middot; Tamil Nadu<br>
+                <strong>Constituency Office of V.M.S. Mustafa (Madhar Badhurudeen)</strong><br>
+                Madurai Central &middot; Madurai &middot; Tamil Nadu<br>
                 Official Citizen Portal &middot; Sent via Gmail SMTP (<a href="mailto:${senderUser}" style="color:#78221e;text-decoration:none;">${senderUser}</a>)
               </div>
             </td>
@@ -426,9 +426,9 @@ export async function sendEmailOtp({ email, otp, purpose, referenceNo }) {
 `;
 
   const textContent = `
-OFFICE OF CTR NIRMAL KUMAR
-Minister for Energy Resources & Law, Government of Tamil Nadu
-MLA, Thiruparankundram Constituency
+OFFICE OF V.M.S. MUSTAFA (MADHAR BADHURUDEEN)
+Member of the Legislative Assembly (MLA), Madurai Central
+Tamilaga Vettri Kazhagam (TVK)
 
 ${purposeTitle.toUpperCase()}
 --------------------------------------------------
@@ -441,7 +441,7 @@ Security Notice:
 - Never share this code with anyone.
 - If you did not request this code, you can safely ignore this email.
 
-Constituency Office of CTR Nirmal Kumar
+Constituency Office of V.M.S. Mustafa
 Official Citizen Portal
 Sender: ${senderUser}
 `;
@@ -566,8 +566,8 @@ export async function sendPetitionConfirmationEmail({ to, name, referenceNo, sub
   if (!cleanTo || !cleanTo.includes('@')) return;
 
   const senderUser = (process.env.SMTP_USER || 'ironkyle007@gmail.com').trim();
-  const senderFrom = process.env.SMTP_FROM || `"Office of CTR Nirmal Kumar" <${senderUser}>`;
-  const emailSubject = `Petition Received: ${referenceNo} | Office of CTR Nirmal Kumar`;
+  const senderFrom = process.env.SMTP_FROM || `"Office of V.M.S. Mustafa" <${senderUser}>`;
+  const emailSubject = `Petition Received: ${referenceNo} | Office of V.M.S. Mustafa`;
 
   const html = `
 <!DOCTYPE html>
@@ -590,7 +590,7 @@ export async function sendPetitionConfirmationEmail({ to, name, referenceNo, sub
           <td style="padding:26px 28px;">
             <p style="margin:0 0 16px;color:#54493e;font-size:14px;line-height:1.6;">
               Dear <strong>${name || 'Citizen'}</strong>,<br>
-              Your petition has been officially recorded with the Constituency Office of CTR Nirmal Kumar.
+              Your petition has been officially recorded with the Constituency Office of V.M.S. Mustafa (Madurai Central).
             </p>
             <div style="background-color:#fcf9f2;border-left:4px solid #78221e;padding:14px 18px;margin:16px 0;">
               <div style="font-size:11px;color:#796e63;text-transform:uppercase;letter-spacing:1px;font-weight:700;">Petition Reference Number</div>
@@ -608,7 +608,7 @@ export async function sendPetitionConfirmationEmail({ to, name, referenceNo, sub
         </tr>
         <tr>
           <td style="background-color:#f7f4ed;padding:16px;border-top:1px solid #e6ded0;text-align:center;font-size:11px;color:#796e63;">
-            Office of CTR Nirmal Kumar &middot; Sent via Official Portal (<a href="mailto:${senderUser}" style="color:#78221e;">${senderUser}</a>)
+            Office of V.M.S. Mustafa &middot; Sent via Official Portal (<a href="mailto:${senderUser}" style="color:#78221e;">${senderUser}</a>)
           </td>
         </tr>
       </table>
@@ -675,7 +675,7 @@ export async function sendAdminPetitionNotificationEmail({
 
   const adminEmail = (process.env.ADMIN_PETITION_NOTIFICATION_EMAIL || 'ironkyle007@gmail.com').trim().toLowerCase();
   const senderUser = (process.env.SMTP_USER || 'ironkyle007@gmail.com').trim();
-  const senderFrom = process.env.SMTP_FROM || `"Office of CTR Nirmal Kumar" <${senderUser}>`;
+  const senderFrom = process.env.SMTP_FROM || `"Office of V.M.S. Mustafa" <${senderUser}>`;
 
   // Required exact subject format: "New Petition Received - [Petition ID]"
   const emailSubject = `New Petition Received - ${referenceNo}`;
@@ -697,7 +697,7 @@ export async function sendAdminPetitionNotificationEmail({
   const displayPhone = cleanPhone ? `+91 ${cleanPhone}` : 'Not provided';
   const cleanEmail = email ? email.trim() : 'Not provided';
   const cleanName = name ? name.trim() : 'Not provided';
-  const cleanConstituency = constituency ? constituency.trim() : 'Thiruparankundram';
+  const cleanConstituency = constituency ? constituency.trim() : 'Madurai Central';
   const cleanCategory = category ? category.trim() : 'Public Welfare';
   const cleanSubject = subject ? subject.trim() : 'No Subject';
   const cleanDetails = details ? details.trim() : 'No details provided.';
@@ -754,13 +754,13 @@ export async function sendAdminPetitionNotificationEmail({
           <tr>
             <td style="background:linear-gradient(135deg, #78221e 0%, #581617 100%);padding:28px 32px;text-align:center;border-bottom:3px solid #e9b52f;">
               <div style="color:#f1c75b;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">
-                GOVERNMENT OF TAMIL NADU
+                TAMIL NADU LEGISLATIVE ASSEMBLY
               </div>
               <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:700;letter-spacing:0.5px;">
-                CTR. NIRMAL KUMAR
+                V.M.S. MUSTAFA
               </h1>
               <div style="color:#f6e6cf;font-size:12.5px;margin-top:4px;">
-                Minister for Energy Resources &amp; Law &middot; MLA Thiruparankundram
+                Madhar Badhurudeen &middot; MLA, Madurai Central
               </div>
             </td>
           </tr>
@@ -885,7 +885,7 @@ ${cleanDetails}
                 <tr>
                   <td style="color:#15803d;font-size:12px;line-height:1.6;">
                     <strong>Database Storage Confirmed:</strong>
-                    This petition has been safely written to the MySQL production database (ID: ${referenceNo}) and is ready for constituency office review and action.
+                    This petition has been safely written to the PostgreSQL production database (ID: ${referenceNo}) and is ready for constituency office review and action.
                   </td>
                 </tr>
               </table>
@@ -897,9 +897,9 @@ ${cleanDetails}
           <tr>
             <td style="background-color:#f7f4ed;padding:22px 32px;border-top:1px solid #e6ded0;text-align:center;">
               <div style="color:#796e63;font-size:11.5px;line-height:1.6;">
-                <strong>Constituency Office of CTR Nirmal Kumar</strong><br>
-                Minister for Energy Resources &amp; Law &middot; Government of Tamil Nadu<br>
-                Thiruparankundram Constituency Office &middot; Madurai, Tamil Nadu<br>
+                <strong>Constituency Office of V.M.S. Mustafa (Madhar Badhurudeen)</strong><br>
+                Member of the Legislative Assembly &middot; Tamilaga Vettri Kazhagam (TVK)<br>
+                Madurai Central Constituency Office &middot; Madurai, Tamil Nadu<br>
                 Automated System Notification delivered via Gmail SMTP to <a href="mailto:${adminEmail}" style="color:#78221e;text-decoration:none;font-weight:600;">${adminEmail}</a>
               </div>
             </td>
@@ -916,9 +916,8 @@ ${cleanDetails}
   const textContent = `
 ==================================================
 ${emailSubject.toUpperCase()}
-OFFICE OF CTR NIRMAL KUMAR
-Minister for Energy Resources & Law, Government of Tamil Nadu
-MLA, Thiruparankundram Constituency
+OFFICE OF V.M.S. MUSTAFA (MADHAR BADHURUDEEN)
+MLA, Madurai Central Constituency
 ==================================================
 
 PETITION DETAILS:
@@ -942,9 +941,9 @@ ${attachmentName ? `${attachmentName} (${attachmentType || 'file'}) - Attached d
 
 DATABASE STATUS:
 --------------------------------------------------
-Safely stored in MySQL database under Reference ID: ${referenceNo}.
+Safely stored in PostgreSQL database under Reference ID: ${referenceNo}.
 
-Constituency Office of CTR Nirmal Kumar
+Constituency Office of V.M.S. Mustafa
 Delivered automatically via Gmail SMTP to ${adminEmail}.
   `;
 

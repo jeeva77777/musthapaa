@@ -92,11 +92,11 @@ function sanitizePhone(phone) {
   return digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits;
 }
 
-// Helper: sanitize and extract canonical CTR petition reference number
+// Helper: sanitize and extract canonical petition reference number
 function sanitizeReferenceNo(ref) {
   if (!ref || typeof ref !== 'string') return null;
   const trimmed = ref.trim().toUpperCase();
-  const match = trimmed.match(/CTR-\d{4}-\d{6}/i);
+  const match = trimmed.match(/(?:VMS|CTR)-\d{4}-\d{6}/i);
   return match ? match[0].toUpperCase() : trimmed;
 }
 
@@ -111,7 +111,7 @@ app.get('/api/health', (req, res) => {
   const smsInfo = getSmsProviderInfo();
   res.json({
     status: dbStatus.connected ? 'healthy' : 'degraded',
-    service: 'CTR Nirmal Kumar Citizen Portal Backend',
+    service: 'V.M.S. Mustafa Citizen Portal Backend',
     database: {
       connected: dbStatus.connected,
       host: dbStatus.host,
@@ -193,19 +193,19 @@ app.post('/api/otp/send', otpSendLimiter, async (req, res) => {
         SELECT p.id, p.reference_no, p.email, p.phone, c.email AS petitioner_email, c.phone AS petitioner_phone
         FROM petitions p
         LEFT JOIN petitioners c ON p.petitioner_id = c.id
-        WHERE LOWER(p.reference_no) = LOWER(?)
+        WHERE LOWER(p.reference_no) = LOWER($1)
       `;
       const trackParams = [cleanRef];
 
       if (cleanEmail) {
-        trackQuery += ` AND (LOWER(COALESCE(p.email, '')) = LOWER(?) OR LOWER(COALESCE(c.email, '')) = LOWER(?))`;
-        trackParams.push(cleanEmail, cleanEmail);
+        trackQuery += ` AND (LOWER(COALESCE(p.email, '')) = LOWER($2) OR LOWER(COALESCE(c.email, '')) = LOWER($2))`;
+        trackParams.push(cleanEmail);
       } else if (cleanPhone) {
-        trackQuery += ` AND (p.phone = ? OR c.phone = ?)`;
-        trackParams.push(cleanPhone, cleanPhone);
+        trackQuery += ` AND (p.phone = $2 OR c.phone = $2)`;
+        trackParams.push(cleanPhone);
       }
 
-      const [matchingPetitions] = await pool.query(trackQuery + ' LIMIT 1', trackParams);
+      const { rows: matchingPetitions } = await pool.query(trackQuery + ' LIMIT 1', trackParams);
 
       if (matchingPetitions.length === 0) {
         return res.status(404).json({
@@ -218,15 +218,15 @@ app.post('/api/otp/send', otpSendLimiter, async (req, res) => {
     }
 
     // Check for resend cooldown (60 seconds)
-    const [recentOtps] = await pool.query(
-      `SELECT id, TIMESTAMPDIFF(SECOND, created_at, NOW()) AS elapsed_seconds
+    const { rows: recentOtps } = await pool.query(
+      `SELECT id, FLOOR(EXTRACT(EPOCH FROM (NOW() - created_at)))::int AS elapsed_seconds
        FROM otp_verifications
        WHERE (
-         (? IS NOT NULL AND email = ?)
-         OR (? IS NOT NULL AND phone = ?)
-       ) AND purpose = ? AND is_verified = FALSE AND expires_at > NOW()
+         ($1::text IS NOT NULL AND email = $1::text)
+         OR ($2::text IS NOT NULL AND phone = $2::text)
+       ) AND purpose = $3 AND is_verified = FALSE AND expires_at > NOW()
        ORDER BY id DESC LIMIT 1`,
-      [cleanEmail || null, cleanEmail || null, cleanPhone || null, cleanPhone || null, purpose]
+      [cleanEmail || null, cleanPhone || null, purpose]
     );
 
     if (recentOtps.length > 0 && recentOtps[0].elapsed_seconds !== null && recentOtps[0].elapsed_seconds < RESEND_COOLDOWN_SECONDS) {
@@ -267,7 +267,7 @@ app.post('/api/otp/send', otpSendLimiter, async (req, res) => {
     // Save to database only after the message is accepted by the SMTP server
     await pool.query(
       `INSERT INTO otp_verifications (email, phone, otp_hash, purpose, reference_no, expires_at)
-       VALUES (?, ?, ?, ?, ?, NOW() + INTERVAL 5 MINUTE)`,
+       VALUES ($1, $2, $3, $4, $5, NOW() + INTERVAL '5 minutes')`,
       [
         cleanEmail || null,
         cleanPhone || null,
@@ -316,16 +316,16 @@ app.post('/api/otp/verify', otpVerifyLimiter, async (req, res) => {
     const identifier = cleanEmail || cleanPhone;
 
     // Query latest active unverified OTP for this identifier and purpose
-    const [rows] = await pool.query(
+    const { rows } = await pool.query(
       `SELECT id, otp_hash, attempts, max_attempts, reference_no, email, phone,
-              TIMESTAMPDIFF(SECOND, NOW(), expires_at) AS seconds_left
+              FLOOR(EXTRACT(EPOCH FROM (expires_at - NOW())))::int AS seconds_left
        FROM otp_verifications
        WHERE (
-         (? IS NOT NULL AND email = ?)
-         OR (? IS NOT NULL AND phone = ?)
-       ) AND purpose = ? AND is_verified = FALSE AND expires_at > NOW()
+         ($1::text IS NOT NULL AND email = $1::text)
+         OR ($2::text IS NOT NULL AND phone = $2::text)
+       ) AND purpose = $3 AND is_verified = FALSE AND expires_at > NOW()
        ORDER BY id DESC LIMIT 1`,
-      [cleanEmail || null, cleanEmail || null, cleanPhone || null, cleanPhone || null, purpose]
+      [cleanEmail || null, cleanPhone || null, purpose]
     );
 
     if (rows.length === 0) {
@@ -351,7 +351,7 @@ app.post('/api/otp/verify', otpVerifyLimiter, async (req, res) => {
 
     if (!isMatch) {
       const remainingAttempts = record.max_attempts - (record.attempts + 1);
-      await pool.query('UPDATE otp_verifications SET attempts = attempts + 1 WHERE id = ?', [record.id]);
+      await pool.query('UPDATE otp_verifications SET attempts = attempts + 1 WHERE id = $1', [record.id]);
 
       return res.status(400).json({
         success: false,
@@ -364,7 +364,7 @@ app.post('/api/otp/verify', otpVerifyLimiter, async (req, res) => {
     // Success: Generate cryptographically secure single-use verification token
     const verificationToken = generateVerificationToken();
     await pool.query(
-      'UPDATE otp_verifications SET is_verified = TRUE, verification_token = ?, attempts = attempts + 1 WHERE id = ?',
+      'UPDATE otp_verifications SET is_verified = TRUE, verification_token = $1, attempts = attempts + 1 WHERE id = $2',
       [verificationToken, record.id]
     );
 
@@ -385,7 +385,7 @@ app.post('/api/otp/verify', otpVerifyLimiter, async (req, res) => {
 });
 
 /**
- * Submit Petition: Saves petition details to MySQL only after successful OTP verification
+ * Submit Petition: Saves petition details to PostgreSQL only after successful OTP verification
  */
 app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
   try {
@@ -401,12 +401,12 @@ app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
     const cleanEmail = sanitizeEmail(email);
     const cleanPhone = sanitizePhone(phone);
 
-    if (!cleanEmail && !cleanPhone) {
-      return res.status(400).json({ success: false, message: 'Valid email address is required.' });
+    if (!cleanEmail || !isValidEmail(cleanEmail)) {
+      return res.status(400).json({ success: false, message: 'Please provide a valid email address.' });
     }
 
-    if (cleanEmail && !isValidEmail(cleanEmail)) {
-      return res.status(400).json({ success: false, message: 'Please provide a valid email address.' });
+    if (!cleanPhone || !isValidIndianMobile(cleanPhone)) {
+      return res.status(400).json({ success: false, message: 'Please provide a valid 10-digit Indian mobile number.' });
     }
 
     if (!name || name.trim().length < 2) {
@@ -424,18 +424,18 @@ app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
     const pool = await getPool();
 
     // Verify token validity (must be for submit_petition or login, verified, and under 15 minutes old)
-    const [tokenRecords] = await pool.query(
+    const { rows: tokenRecords } = await pool.query(
       `SELECT id, email, phone FROM otp_verifications
-       WHERE verification_token = ?
+       WHERE verification_token = $1
          AND (
-           (? IS NOT NULL AND email = ?)
-           OR (? IS NOT NULL AND phone = ?)
+           ($2::text IS NOT NULL AND email = $2::text)
+           OR ($3::text IS NOT NULL AND phone = $3::text)
          )
          AND purpose IN ('submit_petition', 'login')
          AND is_verified = TRUE
-         AND TIMESTAMPDIFF(MINUTE, created_at, NOW()) <= 15
+         AND EXTRACT(EPOCH FROM (NOW() - created_at)) / 60 <= 15
        LIMIT 1`,
-      [verificationToken, cleanEmail || null, cleanEmail || null, cleanPhone || null, cleanPhone || null]
+      [verificationToken, cleanEmail || null, cleanPhone || null]
     );
 
     if (tokenRecords.length === 0) {
@@ -446,19 +446,19 @@ app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
     }
 
     // Invalidate the token immediately to prevent replay submissions
-    await pool.query('UPDATE otp_verifications SET verification_token = NULL WHERE id = ?', [tokenRecords[0].id]);
+    await pool.query('UPDATE otp_verifications SET verification_token = NULL WHERE id = $1', [tokenRecords[0].id]);
 
     // Upsert petitioner
     const cleanName = name.trim();
-    const cleanConstituency = constituency ? constituency.trim() : 'Thiruparankundram';
+    const cleanConstituency = constituency ? constituency.trim() : 'Madurai Central';
 
     // Find existing petitioner by email or phone
-    const [existingPetitioner] = await pool.query(
+    const { rows: existingPetitioner } = await pool.query(
       `SELECT id FROM petitioners
-       WHERE (? IS NOT NULL AND LOWER(email) = LOWER(?))
-          OR (? IS NOT NULL AND phone = ?)
+       WHERE ($1::text IS NOT NULL AND LOWER(email) = LOWER($1::text))
+          OR ($2::text IS NOT NULL AND phone = $2::text)
        LIMIT 1`,
-      [cleanEmail || null, cleanEmail || null, cleanPhone || null, cleanPhone || null]
+      [cleanEmail || null, cleanPhone || null]
     );
 
     let petitionerId;
@@ -466,26 +466,27 @@ app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
       petitionerId = existingPetitioner[0].id;
       await pool.query(
         `UPDATE petitioners
-         SET name = ?,
-             email = COALESCE(?, email),
-             phone = COALESCE(?, phone),
-             constituency = ?
-         WHERE id = ?`,
+         SET name = $1,
+             email = COALESCE($2, email),
+             phone = COALESCE($3, phone),
+             constituency = $4,
+             updated_at = NOW()
+         WHERE id = $5`,
         [cleanName, cleanEmail || null, cleanPhone || null, cleanConstituency, petitionerId]
       );
     } else {
-      const [insertResult] = await pool.query(
-        'INSERT INTO petitioners (email, phone, name, constituency) VALUES (?, ?, ?, ?)',
+      const { rows: insertRows } = await pool.query(
+        'INSERT INTO petitioners (email, phone, name, constituency) VALUES ($1, $2, $3, $4) RETURNING id',
         [cleanEmail || null, cleanPhone || null, cleanName, cleanConstituency]
       );
-      petitionerId = insertResult.insertId;
+      petitionerId = insertRows[0].id;
     }
 
-    // Generate unique petition reference number: CTR-YYYYMM-XXXXXX
+    // Generate unique petition reference number: VMS-YYMM-XXXXXX
     const dateObj = new Date();
     const yearMonth = `${dateObj.getFullYear().toString().slice(-2)}${String(dateObj.getMonth() + 1).padStart(2, '0')}`;
     const randomSuffix = Math.floor(100000 + Math.random() * 900000);
-    const referenceNo = `CTR-${yearMonth}-${randomSuffix}`;
+    const referenceNo = `VMS-${yearMonth}-${randomSuffix}`;
 
     const cleanSubject = subject.trim();
     const cleanDetails = details.trim();
@@ -532,13 +533,14 @@ app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
     }
 
     // Insert petition
-    const [petitionResult] = await pool.query(
+    const { rows: petitionRows } = await pool.query(
       `INSERT INTO petitions (
         reference_no, petitioner_id, email, phone, subject, description,
         category, department, status,
         attachment_name, attachment_type, attachment_data,
         voice_attachment_name, voice_attachment_type, voice_attachment_data
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Received', ?, ?, ?, ?, ?, ?)`,
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'Received', $9, $10, $11, $12, $13, $14)
+      RETURNING id`,
       [
         referenceNo, petitionerId, cleanEmail || null, cleanPhone || null, cleanSubject, cleanDetails, cleanCategory, cleanDepartment,
         cleanAttachmentName, cleanAttachmentType, cleanAttachmentData,
@@ -546,12 +548,12 @@ app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
       ]
     );
 
-    const petitionId = petitionResult.insertId;
+    const petitionId = petitionRows[0].id;
 
     // Record initial status in status history
     await pool.query(
       `INSERT INTO petition_status_history (petition_id, status, comments, updated_by)
-       VALUES (?, 'Received', 'Petition registered successfully via Citizen Portal.', 'Constituency Office')`,
+       VALUES ($1, 'Received', 'Petition registered successfully via Citizen Portal.', 'Constituency Office')`,
       [petitionId]
     );
 
@@ -639,18 +641,18 @@ app.post('/api/petitions/track', petitionActionLimiter, async (req, res) => {
     const pool = await getPool();
 
     // Verify token validity for tracking
-    const [tokenRecords] = await pool.query(
+    const { rows: tokenRecords } = await pool.query(
       `SELECT id FROM otp_verifications
-       WHERE verification_token = ?
+       WHERE verification_token = $1
          AND (
-           (? IS NOT NULL AND email = ?)
-           OR (? IS NOT NULL AND phone = ?)
+           ($2::text IS NOT NULL AND email = $2::text)
+           OR ($3::text IS NOT NULL AND phone = $3::text)
          )
          AND purpose IN ('track_petition', 'login')
          AND is_verified = TRUE
-         AND TIMESTAMPDIFF(MINUTE, created_at, NOW()) <= 30
+         AND EXTRACT(EPOCH FROM (NOW() - created_at)) / 60 <= 30
        LIMIT 1`,
-      [verificationToken, cleanEmail || null, cleanEmail || null, cleanPhone || null, cleanPhone || null]
+      [verificationToken, cleanEmail || null, cleanPhone || null]
     );
 
     if (tokenRecords.length === 0) {
@@ -669,19 +671,19 @@ app.post('/api/petitions/track', petitionActionLimiter, async (req, res) => {
              c.name AS petitioner_name, c.constituency
       FROM petitions p
       JOIN petitioners c ON p.petitioner_id = c.id
-      WHERE LOWER(p.reference_no) = LOWER(?)
+      WHERE LOWER(p.reference_no) = LOWER($1)
     `;
     const matchParams = [cleanRef];
 
     if (cleanEmail) {
-      matchQuery += ` AND (LOWER(COALESCE(p.email, '')) = LOWER(?) OR LOWER(COALESCE(c.email, '')) = LOWER(?))`;
-      matchParams.push(cleanEmail, cleanEmail);
+      matchQuery += ` AND (LOWER(COALESCE(p.email, '')) = LOWER($2) OR LOWER(COALESCE(c.email, '')) = LOWER($2))`;
+      matchParams.push(cleanEmail);
     } else if (cleanPhone) {
-      matchQuery += ` AND (p.phone = ? OR c.phone = ?)`;
-      matchParams.push(cleanPhone, cleanPhone);
+      matchQuery += ` AND (p.phone = $2 OR c.phone = $2)`;
+      matchParams.push(cleanPhone);
     }
 
-    const [petitions] = await pool.query(matchQuery + ' LIMIT 1', matchParams);
+    const { rows: petitions } = await pool.query(matchQuery + ' LIMIT 1', matchParams);
 
     if (petitions.length === 0) {
       return res.status(404).json({
@@ -693,10 +695,10 @@ app.post('/api/petitions/track', petitionActionLimiter, async (req, res) => {
     const petition = petitions[0];
 
     // Query status history timeline
-    const [history] = await pool.query(
+    const { rows: history } = await pool.query(
       `SELECT id, status, comments, updated_by, created_at
        FROM petition_status_history
-       WHERE petition_id = ?
+       WHERE petition_id = $1
        ORDER BY created_at ASC`,
       [petition.id]
     );
@@ -753,11 +755,11 @@ app.post('/api/citizen/my-petitions', petitionActionLimiter, async (req, res) =>
     }
 
     const pool = await getPool();
-    const [tokenRecords] = await pool.query(
+    const { rows: tokenRecords } = await pool.query(
       `SELECT id FROM otp_verifications
-       WHERE verification_token = ? AND email = ?
+       WHERE verification_token = $1 AND email = $2
          AND is_verified = TRUE
-         AND TIMESTAMPDIFF(MINUTE, created_at, NOW()) <= 60
+         AND EXTRACT(EPOCH FROM (NOW() - created_at)) / 60 <= 60
        LIMIT 1`,
       [verificationToken, cleanEmail]
     );
@@ -766,14 +768,14 @@ app.post('/api/citizen/my-petitions', petitionActionLimiter, async (req, res) =>
       return res.status(403).json({ success: false, message: 'Session expired. Please log in again.' });
     }
 
-    const [petitions] = await pool.query(
+    const { rows: petitions } = await pool.query(
       `SELECT p.reference_no, p.subject, p.category, COALESCE(p.department, 'General Administration') AS department, p.status, p.created_at, p.attachment_name
        FROM petitions p
        LEFT JOIN petitioners c ON p.petitioner_id = c.id
-       WHERE LOWER(COALESCE(p.email, '')) = LOWER(?)
-          OR LOWER(COALESCE(c.email, '')) = LOWER(?)
+       WHERE LOWER(COALESCE(p.email, '')) = LOWER($1)
+          OR LOWER(COALESCE(c.email, '')) = LOWER($1)
        ORDER BY p.id DESC`,
-      [cleanEmail, cleanEmail]
+      [cleanEmail]
     );
 
     return res.json({
@@ -914,7 +916,7 @@ app.get('/api/admin/verify', requireAdminAuth, (req, res) => {
 app.get('/api/admin/petitions', requireAdminAuth, async (req, res) => {
   try {
     const pool = await getPool();
-    const [rows] = await pool.query(`
+    const { rows } = await pool.query(`
       SELECT 
         p.id,
         p.reference_no,
@@ -935,7 +937,7 @@ app.get('/api/admin/petitions', requireAdminAuth, async (req, res) => {
         COALESCE(c.name, 'பொதுமக்கள்') AS petitioner_name,
         COALESCE(p.phone, c.phone, '') AS petitioner_phone,
         COALESCE(p.email, c.email, '') AS petitioner_email,
-        COALESCE(c.constituency, 'திருப்பரங்குன்றம்') AS constituency
+        COALESCE(c.constituency, 'மதுரை மத்தியம்') AS constituency
       FROM petitions p
       LEFT JOIN petitioners c ON p.petitioner_id = c.id
       ORDER BY p.id DESC
@@ -1004,7 +1006,7 @@ app.get('/api/admin/petitions/:id', requireAdminAuth, async (req, res) => {
     }
 
     const pool = await getPool();
-    const [rows] = await pool.query(
+    const { rows } = await pool.query(
       `SELECT 
         p.id,
         p.reference_no,
@@ -1026,10 +1028,10 @@ app.get('/api/admin/petitions/:id', requireAdminAuth, async (req, res) => {
         COALESCE(p.phone, c.phone, '') AS petitioner_phone,
         COALESCE(p.email, c.email, '') AS petitioner_email,
         COALESCE(c.address, '') AS petitioner_address,
-        COALESCE(c.constituency, 'திருப்பரங்குன்றம்') AS constituency
+        COALESCE(c.constituency, 'மதுரை மத்தியம்') AS constituency
       FROM petitions p
       LEFT JOIN petitioners c ON p.petitioner_id = c.id
-      WHERE p.id = ?
+      WHERE p.id = $1
       LIMIT 1`,
       [petitionId]
     );
@@ -1038,8 +1040,8 @@ app.get('/api/admin/petitions/:id', requireAdminAuth, async (req, res) => {
       return res.status(404).json({ success: false, message: 'மனு காணப்படவில்லை.' });
     }
 
-    const [history] = await pool.query(
-      `SELECT status, comments, updated_by, created_at FROM petition_status_history WHERE petition_id = ? ORDER BY id ASC`,
+    const { rows: history } = await pool.query(
+      `SELECT status, comments, updated_by, created_at FROM petition_status_history WHERE petition_id = $1 ORDER BY id ASC`,
       [petitionId]
     );
 
@@ -1066,10 +1068,10 @@ app.get('/api/admin/petitions/:id/attachment', requireAdminAuth, async (req, res
   try {
     const petitionId = parseInt(req.params.id, 10);
     const pool = await getPool();
-    const [rows] = await pool.query(
+    const { rows } = await pool.query(
       `SELECT reference_no, attachment_name, attachment_type, attachment_data,
               voice_attachment_name, voice_attachment_type, voice_attachment_data
-       FROM petitions WHERE id = ? LIMIT 1`,
+       FROM petitions WHERE id = $1 LIMIT 1`,
       [petitionId]
     );
 
@@ -1136,7 +1138,7 @@ app.post('/api/admin/petitions/:id/update-status', requireAdminAuth, async (req,
     const cleanDept = (department || '').trim();
     const pool = await getPool();
 
-    const [petCheck] = await pool.query('SELECT id, reference_no, email, subject, department FROM petitions WHERE id = ? LIMIT 1', [petitionId]);
+    const { rows: petCheck } = await pool.query('SELECT id, reference_no, email, subject, department FROM petitions WHERE id = $1 LIMIT 1', [petitionId]);
     if (petCheck.length === 0) {
       return res.status(404).json({ success: false, message: 'மனு காணப்படவில்லை.' });
     }
@@ -1145,7 +1147,7 @@ app.post('/api/admin/petitions/:id/update-status', requireAdminAuth, async (req,
 
     // Update main petition status, admin notes and department
     await pool.query(
-      `UPDATE petitions SET status = ?, admin_notes = ?, department = COALESCE(?, department), updated_at = NOW() WHERE id = ?`,
+      `UPDATE petitions SET status = $1, admin_notes = $2, department = COALESCE($3, department), updated_at = NOW() WHERE id = $4`,
       [status, cleanNotes || null, cleanDept || null, petitionId]
     );
 
@@ -1156,7 +1158,7 @@ app.post('/api/admin/petitions/:id/update-status', requireAdminAuth, async (req,
     
     await pool.query(
       `INSERT INTO petition_status_history (petition_id, status, comments, updated_by)
-       VALUES (?, ?, ?, 'சி.டி.ஆர். நிர்மல் குமார் அலுவலகம்')`,
+       VALUES ($1, $2, $3, 'வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்')`,
       [petitionId, status, historyRemark]
     );
 
@@ -1169,7 +1171,7 @@ app.post('/api/admin/petitions/:id/update-status', requireAdminAuth, async (req,
       historyItem: {
         status,
         comments: historyRemark,
-        updatedBy: 'சி.டி.ஆர். நிர்மல் குமார் அலுவலகம்',
+        updatedBy: 'வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்',
         date: new Date().toISOString()
       }
     });
@@ -1185,24 +1187,24 @@ app.post('/api/admin/petitions/:id/update-status', requireAdminAuth, async (req,
 app.get('/api/admin/reports/summary', requireAdminAuth, async (req, res) => {
   try {
     const pool = await getPool();
-    const [deptCounts] = await pool.query(`
+    const { rows: deptCounts } = await pool.query(`
       SELECT 
         COALESCE(department, 'General Administration') AS department,
-        COUNT(*) AS total,
-        SUM(CASE WHEN status = 'Received' THEN 1 ELSE 0 END) AS received,
-        SUM(CASE WHEN status = 'Under Review' THEN 1 ELSE 0 END) AS underReview,
-        SUM(CASE WHEN status = 'In Progress' THEN 1 ELSE 0 END) AS inProgress,
-        SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END) AS resolved,
-        SUM(CASE WHEN status = 'Rejected' THEN 1 ELSE 0 END) AS rejected
+        COUNT(*)::int AS total,
+        COALESCE(SUM(CASE WHEN status = 'Received' THEN 1 ELSE 0 END), 0)::int AS received,
+        COALESCE(SUM(CASE WHEN status = 'Under Review' THEN 1 ELSE 0 END), 0)::int AS "underReview",
+        COALESCE(SUM(CASE WHEN status = 'In Progress' THEN 1 ELSE 0 END), 0)::int AS "inProgress",
+        COALESCE(SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END), 0)::int AS resolved,
+        COALESCE(SUM(CASE WHEN status = 'Rejected' THEN 1 ELSE 0 END), 0)::int AS rejected
       FROM petitions
       GROUP BY COALESCE(department, 'General Administration')
       ORDER BY total DESC
     `);
 
-    const [totalRows] = await pool.query(`
+    const { rows: totalRows } = await pool.query(`
       SELECT 
-        COUNT(*) AS total,
-        SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END) AS totalResolved
+        COUNT(*)::int AS total,
+        COALESCE(SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END), 0)::int AS "totalResolved"
       FROM petitions
     `);
 
@@ -1223,14 +1225,14 @@ app.get('/api/admin/reports/summary', requireAdminAuth, async (req, res) => {
 app.get('/api/admin/reports/csv', requireAdminAuth, async (req, res) => {
   try {
     const pool = await getPool();
-    const [rows] = await pool.query(`
+    const { rows } = await pool.query(`
       SELECT 
         p.reference_no,
         p.created_at,
         COALESCE(c.name, 'பொதுமக்கள்') AS petitioner_name,
         COALESCE(p.phone, c.phone, '') AS phone,
         COALESCE(p.email, c.email, '') AS email,
-        COALESCE(c.constituency, 'திருப்பரங்குன்றம்') AS constituency,
+        COALESCE(c.constituency, 'மதுரை மத்தியம்') AS constituency,
         p.subject,
         p.category,
         COALESCE(p.department, 'General Administration') AS department,
@@ -1318,7 +1320,7 @@ app.use((req, res, next) => {
 // Start server immediately on 0.0.0.0 and PORT to guarantee instant port binding on Render
 function startServer() {
   const server = app.listen(PORT, '0.0.0.0', () => {
-    console.log(`[Server] CTR Nirmal Kumar Backend API running on port ${PORT}`);
+    console.log(`[Server] V.M.S. Mustafa Backend API running on port ${PORT}`);
     const smtpStatus = getSmtpStatus();
     console.log(`[SMTP] Status: ${smtpStatus.status} (Host: ${smtpStatus.host}:${smtpStatus.port}, User: ${smtpStatus.senderEmail})`);
   });

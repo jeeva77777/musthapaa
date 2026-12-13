@@ -1,8 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* ============================================================
-   CTR NIRMAL KUMAR — OFFICIAL CITIZEN PORTAL DESIGN SYSTEM
-   Theme: High-Prestige Sovereign Ministerial & Modern Glassmorphism
+   V.M.S. MUSTAFA (MADHAR BADHURUDEEN) — OFFICIAL CITIZEN PORTAL DESIGN SYSTEM
+   Theme: High-Prestige Sovereign & Modern Glassmorphism
    ============================================================ */
 
 :root {
@@ -995,7 +995,7 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 60% 30%;
+  object-position: 50% 20%;
   border-radius: 16px;
   filter: saturate(0.92) contrast(1.02);
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s;
@@ -2565,6 +2565,11 @@ img {
   background: #211b19;
 }
 
+.video-card.video-card-text-only {
+  grid-template-columns: 1fr;
+  min-height: auto;
+}
+
 .video-card-thumb-wrap {
   position: relative;
   width: 100%;
@@ -3042,7 +3047,12 @@ img {
     grid-template-columns: 1fr;
     min-height: auto;
   }
-  .video-card-thumb-wrap {
+  .video-card.video-card-text-only {
+  grid-template-columns: 1fr;
+  min-height: auto;
+}
+
+.video-card-thumb-wrap {
     height: 230px;
     min-height: auto;
   }
@@ -3071,7 +3081,12 @@ img {
   .video-card {
     border-radius: 16px;
   }
-  .video-card-thumb-wrap {
+  .video-card.video-card-text-only {
+  grid-template-columns: 1fr;
+  min-height: auto;
+}
+
+.video-card-thumb-wrap {
     aspect-ratio: 16 / 9;
     height: auto;
     min-height: 190px;
@@ -3159,7 +3174,12 @@ img {
   .video-card {
     border-radius: 14px;
   }
-  .video-card-thumb-wrap {
+  .video-card.video-card-text-only {
+  grid-template-columns: 1fr;
+  min-height: auto;
+}
+
+.video-card-thumb-wrap {
     min-height: 170px;
   }
   .video-card-play-btn {
@@ -3255,6 +3275,87 @@ img {
   border-color: rgba(238, 200, 75, 0.35);
   color: var(--gold-300);
   background: rgba(255, 255, 255, 0.06);
+}
+
+.gallery-moments-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding-top: 0;
+  padding-bottom: 12px;
+}
+
+.gallery-moment-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(238, 200, 75, 0.22);
+  border-radius: 16px;
+  padding: 24px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.gallery-moment-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(238, 200, 75, 0.55);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.gallery-moment-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gallery-moment-num {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--gold-400);
+}
+
+.gallery-moment-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+  background: rgba(238, 200, 75, 0.12);
+  border: 1px solid rgba(238, 200, 75, 0.28);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.gallery-moment-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #ffffff;
+}
+
+.gallery-moment-date {
+  margin-top: auto;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 960px) {
+  .gallery-moments-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-moments-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .gallery-grid {

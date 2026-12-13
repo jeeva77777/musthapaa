@@ -10,64 +10,61 @@ import {
 } from "lucide-react";
 
 // ============================================================
-// THIRUPARANKUNDRAM CONSTITUENCY & WARD BOUNDARY COORDINATES
-// Assembly Constituency No. 195 - Madurai District, Tamil Nadu
+// MADURAI CENTRAL CONSTITUENCY & WARD BOUNDARY COORDINATES
+// Assembly Constituency No. 193 - Madurai District, Tamil Nadu
 // ============================================================
-const CONSTITUENCY_CENTER = [9.8735, 78.0715];
+const CONSTITUENCY_CENTER = [9.9235, 78.1115];
 
-// Precise perimeter polygon of Thiruparankundram constituency in Madurai
+// Perimeter polygon covering Madurai Central (Thathaneri, Arappalayam, Simmakkal, SS Colony,Ellis Nagar, Masi Streets)
 const WARD_BOUNDARY_POLYGON = [
-  [9.9065, 78.0835], // North: Pasumalai North & Pykara
-  [9.9015, 78.1015], // North-East: Villapuram border
-  [9.8895, 78.1175], // East: Avaniyapuram junction
-  [9.8715, 78.1215], // East-South: Airport Road junction
-  [9.8495, 78.1065], // South-East: Perungudi East
-  [9.8335, 78.0865], // South: Nilaiyur South
-  [9.8215, 78.0645], // South-West: Thoppur
-  [9.8285, 78.0375], // South-West: Kappalur Industrial Estate
-  [9.8515, 78.0315], // West: Austinpatti
-  [9.8695, 78.0415], // West-North: Thanakkankulam
-  [9.8865, 78.0475], // North-West: Harveypatti
-  [9.8995, 78.0615], // North-West: Vilacheri
-  [9.9065, 78.0835]  // Closed back to Pasumalai
+  [9.9465, 78.1045], // North: Vilangudi / Thathaneri North
+  [9.9410, 78.1225], // North-East: Vaigai North Bank / Simmakkal
+  [9.9305, 78.1305], // East: Pechiamman Padithurai / East Masi border
+  [9.9145, 78.1285], // South-East: South Chithirai / South Veli St
+  [9.9045, 78.1165], // South: Subramaniyapuram / Andalpuram
+  [9.9035, 78.0975], // South-West: Sundararajapuram / Ellis Nagar
+  [9.9135, 78.0865], // West: Ponmeni / SS Colony
+  [9.9265, 78.0855], // West-North: Kochadai / Arasaradi
+  [9.9385, 78.0925], // North-West: Arappalayam / Kanagavel Colony
+  [9.9465, 78.1045]  // Closed back to Thathaneri
 ];
 
 // Inner sectors delineating key wards/zones
 const SUB_WARD_SECTORS = [
   {
-    nameTa: "திருப்பரங்குன்றம் அருள்மிகு முருகன் கோவில் & மலை மண்டலம்",
-    nameEn: "Thiruparankundram Temple & Heritage Zone",
+    nameTa: "சிம்மக்கல், மாசி வீதிகள் & நகர மைய வணிக மண்டலம்",
+    nameEn: "Simmakkal, Masi Streets & Heritage Commercial Zone",
     coords: [
-      [9.8885, 78.0655],
-      [9.8875, 78.0825],
-      [9.8685, 78.0835],
-      [9.8695, 78.0665]
+      [9.9325, 78.1135],
+      [9.9315, 78.1265],
+      [9.9155, 78.1255],
+      [9.9165, 78.1125]
     ]
   },
   {
-    nameTa: "திருநகர் & ஹார்விபட்டி குடியிருப்பு மண்டலம்",
-    nameEn: "Tirunagar & Harveypatti Residential Zone",
+    nameTa: "தத்தனேரி, ஆரப்பாளையம் & அசோக் நகர் மண்டலம்",
+    nameEn: "Thathaneri, Arappalayam & Ashok Nagar Zone",
     coords: [
-      [9.8795, 78.0465],
-      [9.8795, 78.0645],
-      [9.8565, 78.0635],
-      [9.8575, 78.0455]
+      [9.9425, 78.0945],
+      [9.9425, 78.1115],
+      [9.9275, 78.1105],
+      [9.9275, 78.0935]
     ]
   },
   {
-    nameTa: "நிலையூர் நீர்ப்பாசனம் & கண்மாய் விவசாய மண்டலம்",
-    nameEn: "Nilaiyur Reservoir & Agricultural Belt",
+    nameTa: "எஸ்.எஸ். காலனி, எல்லீஸ் நகர் & சுப்பிரமணியபுரம் மண்டலம்",
+    nameEn: "SS Colony, Ellis Nagar & Subramaniyapuram Zone",
     coords: [
-      [9.8615, 78.0665],
-      [9.8625, 78.0945],
-      [9.8365, 78.0935],
-      [9.8375, 78.0675]
+      [9.9215, 78.0895],
+      [9.9215, 78.1115],
+      [9.9055, 78.1105],
+      [9.9065, 78.0895]
     ]
   }
 ];
 
 // ============================================================
-// VERIFIED CONSTITUENCY LOCATIONS (4 EXCLUSIVE KEY POINTS)
+// VERIFIED CONSTITUENCY LOCATIONS (MADURAI CENTRAL)
 // ============================================================
 const WARD_MARKERS = [
   {
@@ -77,14 +74,14 @@ const WARD_MARKERS = [
     categoryEn: "MLA Constituency Office",
     color: "#f59e0b", // Warm Amber
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="2" y1="21" x2="22" y2="21"/><path d="M4 10v11M8 10v11M12 10v11M16 10v11M20 10v11M12 2L2 7h20L12 2z"/></svg>`,
-    titleTa: "சி.டி.ஆர். நிர்மல் குமார் எம்.எல்.ஏ அலுவலகம் & மக்கள் மையம்",
-    titleEn: "CTR Nirmal Kumar MLA Constituency Office & Citizen Hub",
-    locationTa: "திருநகர் பிரதான சாலை (Tirunagar Main Rd), திருப்பரங்குன்றம், மதுரை",
-    locationEn: "Tirunagar Main Road, Thiruparankundram, Madurai",
+    titleTa: "வி.எம்.எஸ். முஸ்தபா எம்.எல்.ஏ அலுவலகம் & மக்கள் மையம்",
+    titleEn: "V.M.S. Mustafa MLA Constituency Office & Citizen Hub",
+    locationTa: "சிம்மக்கல் / எஸ்.எஸ். காலனி, மதுரை மத்தியம், மதுரை",
+    locationEn: "Simmakkal / SS Colony, Madurai Central, Madurai",
     descTa: "பொதுமக்கள் குறைகேட்பு, மனுக்கள் பதிவு, அரசு நலத்திட்ட உதவிகள் மற்றும் தொகுதி வளர்ச்சிப் பணிகளுக்கான தலைமை மையம்.",
     descEn: "Headquarters for citizen grievance redressal, petition registration, and constituency welfare coordination.",
-    lat: 9.8765,
-    lng: 78.0675,
+    lat: 9.9252,
+    lng: 78.1198,
     isPrimary: true
   },
   {
@@ -94,14 +91,14 @@ const WARD_MARKERS = [
     categoryEn: "Government Hospital",
     color: "#ec4899", // Rose / Pink
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5v14M5 12h14"/></svg>`,
-    titleTa: "அரசு தாலுகா தலைமை மருத்துவமனை & தாய்-சேய் நலம்",
-    titleEn: "Government Taluk Hospital & Emergency Medical Center",
-    locationTa: "இரயில்வே பீடர் ரோடு, திருப்பரங்குன்றம், மதுரை",
-    locationEn: "Railway Feeder Road, Thiruparankundram, Madurai",
-    descTa: "24 மணி நேர அவசர விபத்து சிகிச்சை, நவீன ஸ்கேன் மையம், பிரசவ வார்டு மற்றும் இலவச மருந்து வழங்கும் மையம்.",
-    descEn: "24/7 trauma & emergency services, neonatal care, digital imaging, and government subsidized pharmacy.",
-    lat: 9.8735,
-    lng: 78.0815
+    titleTa: "மதுரை நகர்ப்புற ஆரம்ப சுகாதார & மருத்துவ சேவை மையம் (ஆரப்பாளையம் / தத்தனேரி)",
+    titleEn: "Urban Primary Health & Medical Care Center (Arappalayam / Thathaneri)",
+    locationTa: "ஆரப்பாளையம் - தத்தனேரி இணைப்பு சாலை, மதுரை மத்தியம்",
+    locationEn: "Arappalayam - Thathaneri Link Road, Madurai Central",
+    descTa: "அவசர மருத்துவ உதவி, தாய்-சேய் நலப் பிரிவு, தடுப்பூசி சேவைகள் மற்றும் இலவச மருந்து வழங்கும் மையம்.",
+    descEn: "Emergency outpatient care, maternal & child wellness desk, immunization services, and government subsidized pharmacy.",
+    lat: 9.9318,
+    lng: 78.1032
   },
   {
     id: "fire-station",
@@ -110,14 +107,14 @@ const WARD_MARKERS = [
     categoryEn: "Fire & Rescue Station",
     color: "#ea580c", // Energetic Blaze Orange / Red
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
-    titleTa: "திருப்பரங்குன்றம் தீயணைப்பு & மீட்புப் பணிகள் நிலையம்",
-    titleEn: "Thiruparankundram Fire & Rescue Services Station",
-    locationTa: "மெயின் ரோடு, திருப்பரங்குன்றம், மதுரை (ஹெல்ப்லைன்: 101)",
-    locationEn: "Main Road, Thiruparankundram, Madurai (Helpline: 101)",
+    titleTa: "மதுரை மத்தியம் தீயணைப்பு & மீட்புப் பணிகள் நிலையம்",
+    titleEn: "Madurai Central Fire & Rescue Services Station",
+    locationTa: "மேல வெளி வீதி / பெரியார் பேருந்து நிலையம் அருகில், மதுரை (ஹெல்ப்லைன்: 101)",
+    locationEn: "West Veli Street / Near Periyar Bus Stand, Madurai (Helpline: 101)",
     descTa: "24/7 அவசர தீயணைப்பு, பேரிடர் மற்றும் விபத்து மீட்புப் பணிகள், நவீன அவசரகால வாகன வசதிகள் மற்றும் பாதுகாப்பு வழிகாட்டல் மையம்.",
     descEn: "24/7 emergency firefighting, disaster and accident rescue operations, modern emergency vehicles, and public safety coordination.",
-    lat: 9.8828,
-    lng: 78.0682
+    lat: 9.9142,
+    lng: 78.1112
   },
   {
     id: "eb-office",
@@ -126,14 +123,14 @@ const WARD_MARKERS = [
     categoryEn: "EB Office (TANGEDCO)",
     color: "#0284c7", // Electric Sky Blue
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-    titleTa: "திருப்பரங்குன்றம் மின்சார வாரிய அலுவலகம் (TANGEDCO / TNEB EB Office)",
-    titleEn: "Thiruparankundram TANGEDCO Electricity Board (EB) Office",
-    locationTa: "சி.எஸ். சாலை (அஞ்சலகம் அருகில்), திருப்பரங்குன்றம், மதுரை (ஹெல்ப்லைன்: 1912)",
-    locationEn: "C.S. Road (Near Post Office), Thiruparankundram, Madurai (Helpline: 1912)",
-    descTa: "புதிய மின் இணைப்பு, மின் கட்டணம் செலுத்துதல், 24/7 மின் விநியோகப் பராமரிப்பு, மின் மாற்றிகள் சீரமைப்பு மற்றும் அவசர மின்தடை புகார்கள் தீர்வு மையம் (மின்னகம்: 94987 94987 / 0452-2482443).",
-    descEn: "TANGEDCO section office for new power connections, billing, grid maintenance, transformer services, and 24/7 power outage assistance (Minnagam: 1912 / 0452-2482443).",
-    lat: 9.8752,
-    lng: 78.0734
+    titleTa: "மதுரை மத்திய மின்சார வாரிய அலுவலகம் (TANGEDCO / TNEB EB Office)",
+    titleEn: "Madurai Central TANGEDCO Electricity Board (EB) Office",
+    locationTa: "அரசரடி / எஸ்.எஸ். காலனி துணை மின்நிலையம், மதுரை (ஹெல்ப்லைன்: 1912)",
+    locationEn: "Arasaradi / SS Colony Substation, Madurai (Helpline: 1912)",
+    descTa: "புதிய மின் இணைப்பு, மின் கட்டணம் செலுத்துதல், 24/7 மின் விநியோகப் பராமரிப்பு, மின் மாற்றிகள் சீரமைப்பு மற்றும் அவசர மின்தடை புகார்கள் தீர்வு மையம் (மின்னகம்: 94987 94987).",
+    descEn: "TANGEDCO section office for new power connections, billing, grid maintenance, transformer services, and 24/7 power outage assistance (Minnagam: 1912).",
+    lat: 9.9178,
+    lng: 78.0965
   },
   {
     id: "police-safety",
@@ -142,14 +139,14 @@ const WARD_MARKERS = [
     categoryEn: "Police & Public Safety",
     color: "#7c3aed", // Imperial Purple
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
-    titleTa: "திருப்பரங்குன்றம் காவல் நிலையம் & மகளிர் பாதுகாப்பு மையம்",
-    titleEn: "Thiruparankundram Police Station & Women Safety Hub",
-    locationTa: "சன்னதி தெரு (Sannathi St), திருப்பரங்குன்றம், மதுரை",
-    locationEn: "Sannathi Street, Thiruparankundram, Madurai",
+    titleTa: "எஸ்.எஸ். காலனி & திலகர் திடல் காவல் நிலையம் / மகளிர் பாதுகாப்பு மையம்",
+    titleEn: "SS Colony & Thilagar Thidal Police Station / Women Safety Hub",
+    locationTa: "எஸ்.எஸ். காலனி / மேல மாசி வீதி, மதுரை மத்தியம்",
+    locationEn: "SS Colony / West Masi Street, Madurai Central",
     descTa: "24/7 பொதுப் பாதுகாப்பு, மகளிர் உதவி மையம், குற்றத் தடுப்பு பிரிவு மற்றும் நவீன ரோந்து கண்காணிப்பு வலையமைப்பு.",
     descEn: "24/7 public vigilance, women's safety desk, automated patrolling, and modern surveillance.",
-    lat: 9.8805,
-    lng: 78.0748
+    lat: 9.9165,
+    lng: 78.1018
   }
 ];
 
@@ -226,7 +223,19 @@ export default function ConstituencyMap({ tamil = true }) {
     boundaryLayerRef.current = boundaryLayer;
     mapInstanceRef.current = map;
 
+    const resizeTimer = setTimeout(() => {
+      map.invalidateSize();
+    }, 300);
+    const resizeObserver = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(() => map.invalidateSize())
+      : null;
+    if (resizeObserver && mapContainerRef.current) {
+      resizeObserver.observe(mapContainerRef.current);
+    }
+
     return () => {
+      clearTimeout(resizeTimer);
+      if (resizeObserver) resizeObserver.disconnect();
       map.remove();
       mapInstanceRef.current = null;
     };
@@ -243,21 +252,38 @@ export default function ConstituencyMap({ tamil = true }) {
       }
     });
 
-    let tileUrl = "https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}";
-    let attribution = '&copy; <a href="https://maps.google.com" target="_blank" rel="noreferrer">Google Maps</a>';
+    let tileUrl = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+    let attribution = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>';
+    let subdomains = "abc";
 
     if (mapType === "satellite") {
-      tileUrl = "https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}";
-      attribution = '&copy; <a href="https://maps.google.com" target="_blank" rel="noreferrer">Google Satellite</a>';
+      tileUrl = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+      attribution = '&copy; <a href="https://www.esri.com/" target="_blank" rel="noreferrer">Esri World Imagery</a>';
     } else if (mapType === "clean") {
       tileUrl = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
-      attribution = '&copy; <a href="https://carto.com/">CARTO</a>';
+      attribution = '&copy; <a href="https://carto.com/" target="_blank" rel="noreferrer">CARTO</a>';
+      subdomains = "abcd";
     }
 
-    L.tileLayer(tileUrl, {
+    const activeLayer = L.tileLayer(tileUrl, {
       maxZoom: 19,
-      attribution
-    }).addTo(map);
+      attribution,
+      subdomains
+    });
+
+    let fallbackApplied = false;
+    activeLayer.on("tileerror", () => {
+      if (fallbackApplied || !mapInstanceRef.current) return;
+      fallbackApplied = true;
+      map.removeLayer(activeLayer);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        maxZoom: 19,
+        subdomains: "abcd",
+        attribution: '&copy; <a href="https://carto.com/" target="_blank" rel="noreferrer">CARTO</a>'
+      }).addTo(map);
+    });
+
+    activeLayer.addTo(map);
   }, [mapType]);
 
   // Render Constituency Boundary Polygon
@@ -420,15 +446,15 @@ export default function ConstituencyMap({ tamil = true }) {
             {tamil ? "தொகுதி உள்கட்டமைப்பு வரைபடம்" : "Constituency Ward Boundaries"}
           </span>
           <h2>
-            {tamil ? "திருப்பரங்குன்றம் தொகுதி வரைபடம்." : "Thiruparankundram Ward Map."}
+            {tamil ? "மதுரை மத்திய தொகுதி வரைபடம்." : "Madurai Central Ward Map."}
             <br />
             <em>{tamil ? "வளர்ச்சித் திட்டங்கள் & மக்கள் சேவைகள்" : "Development Works & Public Amenities"}</em>
           </h2>
         </div>
         <p>
           {tamil
-            ? "மாண்புமிகு அமைச்சர் சி.டி.ஆர். நிர்மல் குமார் அவர்களின் திருப்பரங்குன்றம் சட்டமன்ற தொகுதிக்குட்பட்ட முக்கிய வார்டு எல்லைகள், குடிமக்கள் சேவை மையங்கள், மருத்துவமனை, தீயணைப்பு, மின்சார வாரிய அலுவலகம் (EB Office) மற்றும் காவல் நிலையங்களின் ஒருங்கிணைந்த வரைபடம். எந்தவொரு இடத்தையும் கிளிக் செய்தால் நேரடியாக Google Maps வழிகாட்டல் (Directions) திறக்கும்."
-            : "Interactive ward boundary map of Thiruparankundram Assembly Constituency, Madurai, highlighting key administrative offices, healthcare facilities, fire and rescue station, TANGEDCO EB office, and public safety centers. Click any location to open Google Maps directions directly."}
+            ? "சட்டமன்ற உறுப்பினர் வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்) அவர்களின் மதுரை மத்திய சட்டமன்ற தொகுதிக்குட்பட்ட முக்கிய வார்டு எல்லைகள், குடிமக்கள் சேவை மையங்கள், மருத்துவமனை, தீயணைப்பு, மின்சார வாரிய அலுவலகம் (EB Office) மற்றும் காவல் நிலையங்களின் ஒருங்கிணைந்த வரைபடம். எந்தவொரு இடத்தையும் கிளிக் செய்தால் நேரடியாக Google Maps வழிகாட்டல் (Directions) திறக்கும்."
+            : "Interactive ward boundary map of Madurai Central Assembly Constituency, Madurai, represented by MLA V.M.S. Mustafa (Madhar Badhurudeen), highlighting key administrative offices, healthcare facilities, fire and rescue station, TANGEDCO EB office, and public safety centers. Click any location to open Google Maps directions directly."}
         </p>
       </div>
 
@@ -500,11 +526,11 @@ export default function ConstituencyMap({ tamil = true }) {
             </button>
 
             <a
-              href="https://www.google.com/maps/dir/?api=1&destination=9.8735,78.0715"
+              href="https://www.google.com/maps/dir/?api=1&destination=9.9235,78.1115"
               target="_blank"
               rel="noopener noreferrer"
               className="toolbar-btn toolbar-btn-gold"
-              title={tamil ? "முழு தொகுதிக்கும் Google Maps வழிகாட்டல்" : "Get Directions to Thiruparankundram on Google Maps"}
+              title={tamil ? "முழு தொகுதிக்கும் Google Maps வழிகாட்டல்" : "Get Directions to Madurai Central on Google Maps"}
             >
               <Navigation size={14} />
               <span>{tamil ? "Google Maps வழிகாட்டல்" : "Open in Google Maps"}</span>
@@ -523,8 +549,8 @@ export default function ConstituencyMap({ tamil = true }) {
           {/* Quick Boundary Badge Overlay */}
           <div className="map-floating-badge">
             <span className="badge-dot"></span>
-            <strong>{tamil ? "சட்டமன்ற தொகுதி எண்: 195" : "Constituency No. 195"}</strong>
-            <small>{tamil ? "திருப்பரங்குன்றம் · மதுரை மாவட்டம்" : "Thiruparankundram · Madurai"}</small>
+            <strong>{tamil ? "சட்டமன்ற தொகுதி எண்: 193" : "Constituency No. 193"}</strong>
+            <small>{tamil ? "மதுரை மத்தியம் · மதுரை மாவட்டம்" : "Madurai Central · Madurai"}</small>
           </div>
         </div>
 
@@ -595,25 +621,25 @@ export default function ConstituencyMap({ tamil = true }) {
       <div className="ward-stats-strip">
         <div className="ward-stat-item">
           <small>{tamil ? "சட்டமன்ற தொகுதி" : "Constituency"}</small>
-          <strong>{tamil ? "195 - திருப்பரங்குன்றம்" : "195 - Thiruparankundram"}</strong>
+          <strong>{tamil ? "193 - மதுரை மத்தியம்" : "193 - Madurai Central"}</strong>
           <span>{tamil ? "மதுரை மாவட்டம் · தமிழ்நாடு" : "Madurai District · Tamil Nadu"}</span>
         </div>
         <div className="ward-stat-separator" />
         <div className="ward-stat-item">
           <small>{tamil ? "வாக்குச்சாவடிகள்" : "Polling Stations"}</small>
-          <strong>280+ {tamil ? "வாக்குச்சாவடிகள்" : "Booths"}</strong>
-          <span>{tamil ? "அனைத்து வார்டுகளிலும் மக்கள் சேவை" : "Full coverage across all wards"}</span>
+          <strong>239 {tamil ? "வாக்குச்சாவடிகள்" : "Booths"}</strong>
+          <span>{tamil ? "1.99 லட்சம்+ வாக்காளர்களுக்கு சேவை" : "Serving 1.99L+ voters across wards"}</span>
         </div>
         <div className="ward-stat-separator" />
         <div className="ward-stat-item">
           <small>{tamil ? "முக்கிய பகுதிகள்" : "Major Localities"}</small>
-          <strong>{tamil ? "திருநகர் · பசுமலை · நிலையூர்" : "Tirunagar · Pasumalai · Nilaiyur"}</strong>
-          <span>{tamil ? "ஹார்விபட்டி · தனக்கன்குளம் · தோப்பூர்" : "Harveypatti · Thanakkankulam · Thoppur"}</span>
+          <strong>{tamil ? "தத்தனேரி · ஆரப்பாளையம் · சிம்மக்கல்" : "Thathaneri · Arappalayam · Simmakkal"}</strong>
+          <span>{tamil ? "எஸ்.எஸ். காலனி · எல்லீஸ் நகர் · மாசி வீதிகள்" : "SS Colony · Ellis Nagar · Masi Streets"}</span>
         </div>
         <div className="ward-stat-separator" />
         <div className="ward-stat-item">
           <small>{tamil ? "மக்கள் நலன் & திட்டங்கள்" : "Public Mandate"}</small>
-          <strong>{tamil ? "எரிசக்தி, சட்டம் & உள்கட்டமைப்பு" : "Energy, Law & Infrastructure"}</strong>
+          <strong>{tamil ? "அடிப்படை வசதிகள் & நகர மேம்பாடு" : "Civic Amenities & Urban Renewal"}</strong>
           <span>{tamil ? "முழுமையான வளர்ச்சிப் பணிகள்" : "Comprehensive regional development"}</span>
         </div>
       </div>
