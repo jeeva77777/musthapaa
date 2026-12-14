@@ -68,235 +68,310 @@ const PETITION_DEPARTMENTS = [
 
 const WAVE_BARS = [12, 18, 28, 14, 22, 32, 18, 24, 38, 20, 26, 16, 30, 22, 14, 28, 36, 18, 24, 30, 16, 22, 28, 14];
 
-const MONTH_INDEX = {
-  JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6,
-  JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12
-};
-
-const parseEventDateValue = (dateStr = "") => {
-  const parts = String(dateStr).trim().toUpperCase().split(/\s+/);
-  if (parts.length === 3) {
-    const day = parseInt(parts[0], 10) || 0;
-    const month = MONTH_INDEX[parts[1]] || 0;
-    const year = parseInt(parts[2], 10) || 0;
-    return year * 10000 + month * 100 + day;
-  }
-  if (parts.length === 2) {
-    const month = MONTH_INDEX[parts[0]] || 0;
-    const year = parseInt(parts[1], 10) || 0;
-    return year * 10000 + month * 100;
-  }
-  return 0;
-};
-
-const sortByNewestDate = (items) =>
-  [...items].sort((a, b) => parseEventDateValue(b.date) - parseEventDateValue(a.date));
-
 const rawStories = [
   {
-    id: "dec-2026-peoples-voice-actions",
-    date: "12 DEC 2026",
-    dateTamil: "12 டிசம்பர் 2026",
-    category: "PEOPLE’S VOICE · STATEMENT",
-    categoryTamil: "மக்களின் குரல் · அறிக்கை",
-    title: "“Actions Speak Louder Than Words”: MLA V.M.S. Mustafa Highlights Tamil Pride & People-Centric Governance",
-    tamil: "“பேச்சால் அல்ல... செயலால்”: உலகத் தமிழர்களின் உணர்வும் மக்களுக்கான ஆட்சியும் — MLA வி.எம்.எஸ். முஸ்தபா",
-    summary: "Madurai Central MLA and District Secretary V.M.S. Mustafa shared statements emphasizing action-oriented governance, Tamil heritage across the globe, and the enduring public support for people-first leadership in Tamil Nadu.",
-    summaryTamil: "தமிழ்நாட்டில் மக்களின் பேராதரவுடன் நடைபெறும் மக்கள் நல ஆட்சியின் செயல்பாடுகளையும், உலகத் தமிழர்களின் உணர்வையும் முன்வைத்து “பேச்சால் அல்ல... செயலால்” என்ற தலைப்பில் மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர் வி.எம்.எஸ். முஸ்தபா கருத்து தெரிவித்தார்.",
-    image: null,
-    photos: [],
-    instagramUrl: "https://www.instagram.com/vms_mustafa_mla/",
-    alt: "MLA V.M.S. Mustafa official portrait and statement update",
-    altTamil: "மதுரை மத்திய தொகுதி MLA வி.எம்.எஸ். முஸ்தபா அறிக்கை",
-    caption: "PEOPLE’S VOICE · @VMS_MUSTAFA_MLA",
-    captionTamil: "மக்களின் குரல் · @VMS_MUSTAFA_MLA"
+    id: "dec-2026-kuwait-woman-rescue",
+    date: "01 DEC 2026",
+    dateTamil: "01 டிசம்பர் 2026",
+    category: "HUMANITARIAN ACTION · KUWAIT RESCUE",
+    categoryTamil: "மனிதாபிமான நடவடிக்கை · குவைத் மீட்பு",
+    title: "Woman Stranded in Kuwait Safely Brought Back Home Following Urgent Intervention by Madurai Central MLA V.M.S. Mustafa",
+    tamil: "குவைத்தில் சிக்கித் தவித்த பெண்ணை மீட்டுத் தாயகம் அழைத்து வர நடவடிக்கை – மதுரை மத்திய தொகுதி MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா முயற்சி வெற்றி!",
+    summary: "Sakila Begum from Tirupattur, who had travelled to Kuwait for employment, found herself stranded under unexpected circumstances. Upon learning of her plight, Madurai Central MLA Madhar Badhurudeen alias V.M.S. Mustafa immediately contacted the Indian Embassy in Kuwait and urged swift diplomatic intervention. Following his sustained follow-up, safe travel arrangements were completed and Sakila Begum arrived safely at Chennai Airport at 1:55 AM on 01.12.2026.",
+    summaryTamil: "திருப்பத்தூரைச் சேர்ந்த சகிலா பேகம் என்ற பெண்மணி வேலைக்காக குவைத் நாட்டிற்குச் சென்ற நிலையில், அங்கு எதிர்பாராத சூழ்நிலையில் சிக்கித் தவித்து வந்தார். இதனை அறிந்த மதுரை மத்திய சட்டமன்றத் தொகுதி உறுப்பினர் திரு. மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா அவர்கள், சகிலாவை மீட்டுத் தாயகம் அழைத்து வருவதற்காக குவைத்தில் உள்ள இந்தியத் தூதரகத்தைத் தொடர்புகொண்டு உரிய நடவடிக்கை எடுக்கக் கோரிக்கை விடுத்தார். இதன் தொடர்ச்சியாக, சகிலா அவர்கள் பத்திரமாக இந்தியா திரும்புவதற்கான ஏற்பாடுகள் செய்யப்பட்டு, 01.12.2026 நள்ளிரவு 1:55 AM மணியளவில் விமானம் மூலம் சென்னை வந்தடைந்தார்.",
+    image: "/moment-01-kuwait.jpg",
+    photos: ["/moment-01-kuwait.jpg"],
+    alt: "Safe return of Tirupattur woman from Kuwait following Madurai Central MLA V.M.S. Mustafa's intervention",
+    altTamil: "குவைத்தில் சிக்கித் தவித்த பெண்ணை மீட்ட MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா",
+    caption: "EMBASSY RESCUE · CHENNAI ARRIVAL",
+    captionTamil: "மனிதாபிமான மீட்பு · சென்னை வருகை"
   },
   {
-    id: "dec-2026-minority-rights-harmony",
-    date: "11 DEC 2026",
-    dateTamil: "11 டிசம்பர் 2026",
-    category: "MINORITY RIGHTS & HARMONY · MADURAI",
-    categoryTamil: "சிறுபான்மையினர் உரிமை & நல்லிணக்கம்",
-    title: "“Upholding Minority Rights & Constitutional Justice”: Madurai Central MLA V.M.S. Mustafa",
-    tamil: "“சிறுபான்மையினர் உரிமை & மத நல்லிணக்கம்”: தர்கா கொடியேற்ற உரிமை குறித்து MLA வி.எம்.எஸ். முஸ்தபா குரல்",
-    summary: "Speaking out strongly on issues affecting minority rights and religious harmony, Madurai Central MLA V.M.S. Mustafa reiterated TVK’s commitment to safeguarding equal constitutional rights and communal harmony across Tamil Nadu.",
-    summaryTamil: "சிறுபான்மையினர் உரிமைகள் மற்றும் தர்கா கொடியேற்றம் தொடர்பான வழக்கில் நீதியை நிலைநாட்ட வலியுறுத்தி, தமிழ்நாட்டில் மத நல்லிணக்கமும் சம உரிமையும் காக்கப்பட வேண்டும் என மதுரை மத்திய தொகுதி MLA வி.எம்.எஸ். முஸ்தபா வலியுறுத்தினார்.",
-    image: null,
-    photos: [],
-    instagramUrl: "https://www.instagram.com/vms_mustafa_mla/",
-    alt: "MLA V.M.S. Mustafa speaking on minority rights and communal harmony",
-    altTamil: "சிறுபான்மையினர் உரிமை குறித்து குரல் கொடுக்கும் MLA வி.எம்.எஸ். முஸ்தபா",
-    caption: "EQUAL RIGHTS · MADURAI CENTRAL",
-    captionTamil: "சம உரிமை · மதுரை மத்தியம்"
+    id: "dec-2026-periyar-bus-stand-inspection",
+    date: "14 DEC 2026",
+    dateTamil: "14 டிசம்பர் 2026",
+    category: "FIELD INSPECTION · MADURAI CENTRAL",
+    categoryTamil: "கள ஆய்வு · மதுரை மத்தியம்",
+    title: "MLA V.M.S. Mustafa Inspects Periyar Bus Stand Facilities, Reviewing New Restroom & Purified Drinking Water Works",
+    tamil: "மதுரை மத்திய தொகுதி பெரியார் பேருந்து நிலையத்தில் MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா ஆய்வு: புதிய கழிப்பறை & சுத்திகரிக்கப்பட்ட குடிநீர் வசதிகள் பார்வை!",
+    summary: "Madurai Central MLA Madhar Badhurudeen alias V.M.S. Mustafa conducted an on-site inspection at Periyar Bus Stand in Madurai Central constituency, reviewing the newly constructed public restroom facilities, purified drinking water units, and passenger amenities to ensure clean and timely public service.",
+    summaryTamil: "மதுரை மத்திய தொகுதிக்குட்பட்ட பெரியார் பேருந்து நிலையத்தில் சட்டமன்ற உறுப்பினர் மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா அவர்கள் நேரில் ஆய்வு மேற்கொண்டு, புதிதாக கட்டப்பட்டு வரும் பொதுக் கழிப்பறை வசதி, சுத்திகரிக்கப்பட்ட குடிநீர் வசதி உள்ளிட்ட பயணிகள் அடிப்படை வசதிகளைப் பார்வையிட்டு தரமான முறையில் விரைந்து முடிக்க அறிவுறுத்தினார்.",
+    image: "/moment-02-periyar.jpg",
+    photos: ["/moment-02-periyar.jpg"],
+    alt: "MLA V.M.S. Mustafa inspecting new restroom and purified drinking water facilities at Periyar Bus Stand, Madurai",
+    altTamil: "பெரியார் பேருந்து நிலையத்தில் கழிப்பறை மற்றும் குடிநீர் வசதிகளை ஆய்வு செய்யும் MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா",
+    caption: "PERIYAR BUS STAND · FIELD INSPECTION",
+    captionTamil: "பெரியார் பேருந்து நிலையம் · கள ஆய்வு"
   },
   {
-    id: "madurai-central-welfare-drives-2026",
+    id: "dec-2026-temple-kudamuzhukku-inspection",
+    date: "14 DEC 2026",
+    dateTamil: "14 டிசம்பர் 2026",
+    category: "TEMPLE PRECINCTS & ROADS · MADURAI CENTRAL",
+    categoryTamil: "திருக்கோயில் சுற்று வட்டார ஆய்வு · மதுரை மத்தியம்",
+    title: "Ahead of Thai Kudamuzhukku, MLA V.M.S. Mustafa Inspects Immaiyilum Nanmai Tharuvar Temple Surroundings & Orders Immediate Road Repairs",
+    tamil: "இம்மையிலும் நன்மை தருவார் திருக்கோயில் தை மாத குடமுழுக்கு: சுற்று வட்டாரப் பகுதிகளில் MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா ஆய்வு — சாலைகளை உடனடியாகச் சீரமைக்க உத்தரவு!",
+    summary: "With the Kudamuzhukku festival scheduled in the Tamil month of Thai at the historic Immaiyilum Nanmai Tharuvar Temple in Madurai Central constituency, MLA Madhar Badhurudeen alias V.M.S. Mustafa inspected the surrounding streets and temple precincts, instructing officials to carry out road repairs immediately for devotees and residents.",
+    summaryTamil: "மதுரை மத்திய தொகுதிக்குட்பட்ட அருள்மிகு இம்மையிலும் நன்மை தருவார் திருக்கோயிலில் தை மாதம் குடமுழுக்கு நடைபெற உள்ள நிலையில், கோயிலின் சுற்று வட்டாரப் பகுதிகளில் சட்டமன்ற உறுப்பினர் மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா அவர்கள் நேரில் ஆய்வு மேற்கொண்டார். பக்தர்கள் மற்றும் பொதுமக்களின் நலன் கருதி கோயிலைச் சுற்றியுள்ள சாலைகளை உடனடியாகச் சீரமைக்க அதிகாரிகளுக்கு உத்தரவிட்டார்.",
+    image: "/moment-03-temple.jpg",
+    photos: ["/moment-03-temple.jpg"],
+    alt: "MLA V.M.S. Mustafa inspecting roads around Immaiyilum Nanmai Tharuvar Temple ahead of Kudamuzhukku",
+    altTamil: "இம்மையிலும் நன்மை தருவார் திருக்கோயில் சுற்று வட்டார சாலைகளை ஆய்வு செய்யும் MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா",
+    caption: "TEMPLE ROADS · IMMEDIATE ACTION",
+    captionTamil: "திருக்கோயில் சாலைகள் · உடனடி நடவடிக்கை"
+  },
+  {
+    id: "nov-2026-childrens-day-celebration",
+    date: "14 NOV 2026",
+    dateTamil: "14 நவம்பர் 2026",
+    category: "CHILDREN’S DAY · MADURAI CENTRAL",
+    categoryTamil: "குழந்தைகள் தினம் · மதுரை மத்தியம்",
+    title: "Heartwarming Moments with Children: MLA V.M.S. Mustafa Extends Warm Children’s Day Wishes",
+    tamil: "மழலைகளின் மகிழ்ச்சியில் மனம் நிறைந்த தருணங்கள்! — அனைத்து குழந்தைகளுக்கும் இனிய குழந்தைகள் தின நல்வாழ்த்துகள்!",
+    summary: "Celebrating Children’s Day with young children and students in Madurai Central, MLA Madhar Badhurudeen alias V.M.S. Mustafa shared joyful moments, distributed smiles, and extended warm Children’s Day wishes to all children—our nation’s bright future.",
+    summaryTamil: "மதுரை மத்திய தொகுதியில் மழலைச் செல்வங்களுடன் மகிழ்ச்சியான தருணங்களைப் பகிர்ந்துகொண்ட சட்டமன்ற உறுப்பினர் மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா அவர்கள், அனைத்து குழந்தைகளுக்கும் இனிய குழந்தைகள் தின நல்வாழ்த்துகளைத் தெரிவித்தார்.",
+    image: "/moment-04-childrens-day.jpg",
+    photos: ["/moment-04-childrens-day.jpg"],
+    alt: "Heartwarming Children's Day celebration moments with MLA V.M.S. Mustafa in Madurai Central",
+    altTamil: "மழலைகளின் மகிழ்ச்சியில் மனம் நிறைந்த தருணங்கள் — குழந்தைகள் தின வாழ்த்துகள்",
+    caption: "CHILDREN’S DAY · JOYFUL MOMENTS",
+    captionTamil: "குழந்தைகள் தினம் · மகிழ்ச்சித் தருணங்கள்"
+  },
+  {
+    id: "dec-2026-samuthaya-valaikappu",
+    date: "14 DEC 2026",
+    dateTamil: "14 டிசம்பர் 2026",
+    category: "WOMEN & FAMILY WELFARE · MADURAI CENTRAL",
+    categoryTamil: "மகளிர் & குடும்ப நலன் · மதுரை மத்தியம்",
+    title: "Samuthaya Valaikappu Ceremony in Madurai Central: Hon’ble MLA V.M.S. Mustafa Honours Expectant Mothers & Families",
+    tamil: "சமுதாய வளைகாப்பு நிகழ்ச்சி – மதுரை மத்திய தொகுதி: மாண்புமிகு MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா பங்கேற்பு!",
+    summary: "With the gracious blessings of TVK President and Hon’ble Chief Minister Thiru. C. Joseph Vijay and the guidance of Party General Secretary and Hon’ble Minister Thiru. N. Anand, Madurai Central MLA and District Secretary Hon’ble Thiru. Madhar Badhurudeen alias V.M.S. Mustafa graced the Samuthaya Valaikappu (community baby shower) ceremony held in Madurai Central, celebrating motherhood and wishing expectant mothers and their newborns lifelong health and happiness.",
+    summaryTamil: "கழகத் தலைவர், மாண்புமிகு முதல்வர் திரு. C. ஜோசப் விஜய் அவர்களின் நல்லாசியுடனும், கழகப் பொதுச் செயலாளர், மாண்புமிகு அமைச்சர் அண்ணன் திரு. N. ஆனந்த் அவர்களின் நல்வழிகாட்டுதலுடனும், மதுரை மத்திய தொகுதியில் நடைபெற்ற சமுதாய வளைகாப்பு நிகழ்ச்சியில், மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினரும் மாவட்டச் செயலாளருமான மாண்புமிகு திரு. மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா அவர்கள் கலந்துகொண்டு நிகழ்ச்சியைச் சிறப்பித்தார். தாய்மையின் மகத்துவத்தைப் போற்றி, தாய்மார்களின் மகிழ்ச்சியிலும் குடும்பங்களின் நலனிலும் பங்கேற்று, தாய்மார்களும் அவர்களின் குழந்தைகளும் நலமுடன் வாழ மனமார்ந்த வாழ்த்துகளைத் தெரிவித்தார்.",
+    image: "/moment-05-valaikappu.jpg",
+    photos: ["/moment-05-valaikappu.jpg"],
+    alt: "MLA V.M.S. Mustafa gracing Samuthaya Valaikappu ceremony in Madurai Central",
+    altTamil: "மதுரை மத்திய தொகுதி சமுதாய வளைகாப்பு நிகழ்ச்சியில் MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா",
+    caption: "SAMUTHAYA VALAIKAPPU · MADURAI CENTRAL",
+    captionTamil: "சமுதாய வளைகாப்பு · மதுரை மத்தியம்"
+  },
+  {
+    id: "nov-2026-mecca-prayer-cm-vijay",
     date: "NOV 2026",
     dateTamil: "நவம்பர் 2026",
-    category: "PUBLIC WELFARE · MADURAI CENTRAL",
-    categoryTamil: "மக்கள் நலப் பணிகள் · மதுரை மத்தியம்",
-    title: "Madurai Central: MLA V.M.S. Mustafa Leads Welfare Aid & Civic Amenity Drives Across Thathaneri, Ashok Nagar & Arappalayam",
-    tamil: "மதுரை மத்தியம்: தத்தனேரி, அசோக் நகர் மற்றும் ஆரப்பாளையம் பகுதிகளில் நலத்திட்ட உதவிகள் & அடிப்படை வசதிகள் ஆய்வு — வி.எம்.எஸ். முஸ்தபா",
-    summary: "MLA V.M.S. Mustafa (Madhar Badhurudeen) inspected civic infrastructure and distributed public welfare assistance across Thathaneri, Ashok Nagar, Arappalayam, and surrounding Madurai Central wards, addressing drinking water, drainage, and street-level needs directly with residents.",
-    summaryTamil: "மதுரை மத்திய தொகுதிக்குட்பட்ட தத்தனேரி, அசோக் நகர், ஆரப்பாளையம் உள்ளிட்ட வார்டுகளில் சட்டமன்ற உறுப்பினர் மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா அவர்கள் நேரில் கள ஆய்வு மேற்கொண்டு, பொதுமக்களுக்கு நலத்திட்ட உதவிகளை வழங்கி அடிப்படை வசதிகளைச் சீரமைக்க நடவடிக்கை எடுத்தார்.",
-    image: null,
-    photos: [],
-    instagramUrl: "https://www.instagram.com/vms_mustafa_mla/",
-    alt: "MLA V.M.S. Mustafa meeting residents and distributing welfare aid in Madurai Central",
-    altTamil: "மதுரை மத்திய தொகுதி மக்களுக்கு நலத்திட்ட உதவிகளை வழங்கும் MLA வி.எம்.எஸ். முஸ்தபா",
-    caption: "WELFARE DRIVE · MADURAI CENTRAL",
-    captionTamil: "மக்கள் நலப் பணி · மதுரை மத்தியம்"
+    category: "MECCA PILGRIMAGE · GOOD GOVERNANCE",
+    categoryTamil: "புனித மெக்கா பயணம் · நல்லாட்சிப் பிரார்த்தனை",
+    title: "During Holy Mecca Pilgrimage, Madurai Central MLA V.M.S. Mustafa Prays for Tamil Nadu CM’s Well-Being & Good Governance",
+    tamil: "புனித நகரமான மெக்காவில் தமிழ்நாடு முதலமைச்சரின் நலனுக்காகவும், சிறப்பான ஆட்சிக்காகவும் பிரார்த்தனை செய்த மதுரை மத்திய தொகுதி MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா! 🤲✨",
+    summary: "During his sacred pilgrimage to the holy city of Mecca, Madurai Central MLA Madhar Badhurudeen alias V.M.S. Mustafa offered special prayers for the health and well-being of the Hon’ble Chief Minister of Tamil Nadu and for continued people-centric, harmonious, and prosperous governance across the state.",
+    summaryTamil: "புனித நகரமான மெக்காவில் புனிதப் பயணம் மேற்கொண்ட மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர் மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா அவர்கள், தமிழ்நாடு முதலமைச்சரின் நலனுக்காகவும் மக்களுக்கான சிறப்பான நல்லாட்சிக்காகவும் மனமுருகிப் பிரார்த்தனை செய்தார். 🤲✨",
+    image: "/moment-06-mecca.jpg",
+    photos: ["/moment-06-mecca.jpg"],
+    alt: "Madurai Central MLA V.M.S. Mustafa offering prayers in Mecca for Tamil Nadu CM and good governance",
+    altTamil: "புனித மெக்காவில் தமிழ்நாடு முதலமைச்சர் நலனுக்காகப் பிரார்த்தனை செய்யும் MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா",
+    caption: "MECCA PILGRIMAGE · PRAYER FOR TAMIL NADU",
+    captionTamil: "புனித மெக்கா · நல்லாட்சிப் பிரார்த்தனை"
   },
   {
-    id: "assembly-session-2026",
-    date: "18 JUN 2026",
-    dateTamil: "18 ஜூன் 2026",
-    category: "LEGISLATIVE ASSEMBLY · CHENNAI",
-    categoryTamil: "சட்டமன்றக் கூட்டத்தொடர் · சென்னை",
-    title: "17th Tamil Nadu Legislative Assembly: V.M.S. Mustafa Participates in Inaugural Session Representing Madurai Central",
-    tamil: "17-வது தமிழ்நாடு சட்டமன்ற முதல் கூட்டத்தொடர்: மதுரை மத்திய தொகுதி சார்பில் பங்கேற்றார் MLA வி.எம்.எஸ். முஸ்தபா",
-    summary: "After taking oath as a Member of the 17th Tamil Nadu Legislative Assembly in May 2026, Madurai Central MLA V.M.S. Mustafa (Madhar Badhurudeen) participated in the Assembly session on 18 June 2026 to voice civic, commercial, and infrastructure priorities for Madurai Central.",
-    summaryTamil: "2026 மே மாதம் 17-வது தமிழ்நாடு சட்டமன்ற உறுப்பினராகப் பதவியேற்றதைத் தொடர்ந்து, ஜூன் 18, 2026 அன்று நடைபெற்ற முதல் சட்டமன்றக் கூட்டத்தொடரில் மதுரை மத்திய தொகுதி மக்களின் குரலாக MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா பங்கேற்றார்.",
-    image: null,
-    photos: [],
-    alt: "V.M.S. Mustafa representing Madurai Central in the 17th Tamil Nadu Legislative Assembly",
-    altTamil: "தமிழ்நாடு சட்டமன்றக் கூட்டத்தொடரில் மதுரை மத்திய தொகுதி MLA வி.எம்.எஸ். முஸ்தபா",
-    caption: "17TH ASSEMBLY · CHENNAI",
-    captionTamil: "17-வது சட்டமன்றம் · சென்னை"
+    id: "dec-2026-secretariat-anand-greeting",
+    date: "MAY 2026",
+    dateTamil: "மே 2026",
+    category: "SECRETARIAT · CHENNAI",
+    categoryTamil: "தலைமைச் செயலகம் · சென்னை",
+    title: "Madurai Central MLA V.M.S. Mustafa Meets Hon’ble Minister N. Anand at the Secretariat & Extends Greetings",
+    tamil: "தலைமைச் செயலகத்தில் மாண்புமிகு அமைச்சர் திரு. என். ஆனந்த் அவர்களை நேரில் சந்தித்து வாழ்த்துத் தெரிவித்த மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர் மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா!",
+    summary: "At the Tamil Nadu Secretariat in Chennai, Madurai Central Member of the Legislative Assembly Madhar Badhurudeen alias V.M.S. Mustafa met Hon’ble Minister Thiru. N. Anand in person, presented a commemorative National Emblem memento, and extended warm greetings on behalf of the people of Madurai Central.",
+    summaryTamil: "சென்னை தலைமைச் செயலகத்தில் மாண்புமிகு அமைச்சர் திரு. என். ஆனந்த் அவர்களை மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர் திரு. மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா அவர்கள் நேரில் சந்தித்து நினைவுப் பரிசு வழங்கி வாழ்த்துத் தெரிவித்தார்.",
+    image: "/moment-07-secretariat-anand.jpg",
+    photos: ["/moment-07-secretariat-anand.jpg"],
+    alt: "MLA V.M.S. Mustafa meeting Hon'ble Minister N. Anand at the Secretariat in Chennai",
+    altTamil: "தலைமைச் செயலகத்தில் மாண்புமிகு அமைச்சர் என். ஆனந்த் அவர்களை நேரில் சந்திக்கும் MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா",
+    caption: "SECRETARIAT · COURTESY MEETING",
+    captionTamil: "தலைமைச் செயலகம் · மரியாதை நிமித்த சந்திப்பு"
   },
   {
-    id: "historic-election-victory-2026",
-    date: "04 MAY 2026",
-    dateTamil: "04 மே 2026",
-    category: "PEOPLE’S MANDATE · MADURAI CENTRAL",
-    categoryTamil: "மக்கள் தீர்ப்பு · மதுரை மத்தியம்",
-    title: "Historic People’s Mandate in Madurai Central: V.M.S. Mustafa (TVK) Wins with 63,414 Votes & 19,128-Vote Margin",
-    tamil: "மதுரை மத்திய தொகுதியில் வரலாற்றுச் சிறப்புமிக்க வெற்றி: 63,414 வாக்குகள் பெற்று 19,128 வாக்குகள் வித்தியாசத்தில் வென்றார் வி.எம்.எஸ். முஸ்தபா (TVK)",
-    summary: "In the 2026 Tamil Nadu Legislative Assembly election for Madurai Central, Tamilaga Vettri Kazhagam (TVK) candidate V.M.S. Mustafa (Madhar Badhurudeen) secured 63,414 votes (42.7%) out of 1,48,586 votes polled, winning by a decisive margin of 19,128 votes.",
-    summaryTamil: "2026 தமிழ்நாடு சட்டமன்றத் தேர்தலில் மதுரை மத்திய தொகுதியில் தமிழக வெற்றிக் கழகம் (TVK) சார்பில் போட்டியிட்ட மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா 63,414 வாக்குகள் (42.7%) பெற்று, 19,128 வாக்குகள் வித்தியாசத்தில் மகத்தான வெற்றி பெற்றார்.",
-    image: null,
-    photos: [],
-    alt: "V.M.S. Mustafa greeting supporters and citizens of Madurai Central",
-    altTamil: "மதுரை மத்திய தொகுதி மக்களுடன் மகிழ்ச்சியைப் பகிரும் வி.எம்.எஸ். முஸ்தபா",
-    caption: "MADURAI CENTRAL · TAMIL NADU",
-    captionTamil: "மதுரை மத்தியம் · தமிழ்நாடு"
-  },
-  {
-    id: "civic-inspection-simmakkal-ss-colony",
-    date: "OCT 2026",
-    dateTamil: "அக்டோபர் 2026",
-    category: "URBAN INFRASTRUCTURE · MADURAI",
-    categoryTamil: "நகர்ப்புற உள்கட்டமைப்பு · மதுரை",
-    title: "Simmakkal, SS Colony & Ellis Nagar: Civic Infrastructure Review & Grievance Redressal Camp",
-    tamil: "சிம்மக்கல், எஸ்.எஸ். காலனி & எல்லீஸ் நகர்: நகர்ப்புற உள்கட்டமைப்பு ஆய்வு மற்றும் மக்கள் குறைகேட்பு முகாம்",
-    summary: "Conducted ward-by-ward reviews across Simmakkal, Masi Streets, SS Colony, Ellis Nagar, Railway Colony, and Subramaniyapuram to prioritize road resurfacing, stormwater drainage, and safe drinking water supply.",
-    summaryTamil: "சிம்மக்கல், மாசி வீதிகள், எஸ்.எஸ். காலனி, எல்லீஸ் நகர், ரயில்வே காலனி மற்றும் சுப்பிரமணியபுரம் பகுதிகளில் சாலைப் பராமரிப்பு, மழைநீர் வடிகால் மற்றும் குடிநீர் விநியோகம் குறித்து வார்டு வாரியான ஆய்வு மேற்கொள்ளப்பட்டது.",
-    image: null,
-    photos: [],
-    alt: "Civic infrastructure review in Madurai Central heritage and commercial wards",
-    altTamil: "மதுரை மத்திய தொகுதி வார்டுகளில் உள்கட்டமைப்பு ஆய்வு",
-    caption: "URBAN RENEWAL · MADURAI CENTRAL",
-    captionTamil: "நகர மேம்பாடு · மதுரை மத்தியம்"
+    id: "oct-2026-education-stipend-ellis-nagar",
+    date: "11 OCT 2026",
+    dateTamil: "11 அக்டோபர் 2026",
+    category: "EDUCATION SUPPORT · ELLIS NAGAR",
+    categoryTamil: "கல்வி ஊக்கத் தொகை · எல்லீஸ் நகர்",
+    title: "Education Stipend Distributed to Class 10 & 12 Economically Underprivileged Students in Madurai Central",
+    tamil: "மதுரை மத்திய தொகுதி 10, 12-ஆம் வகுப்பு மாணவர்களுக்குக் கல்வி ஊக்கத் தொகை வழங்கிய MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா!",
+    summary: "Under the leadership of Madurai Central MLA Madhar Badhurudeen alias V.M.S. Mustafa, an education stipend distribution event was organized in Ellis Nagar by Area Head Aadhavan Raja and Ward Secretary Ellis Prabhu to support economically underprivileged Class 10 and Class 12 students across Madurai Central.",
+    summaryTamil: "மதுரை மத்திய தொகுதியில் 10 மற்றும் 12-ஆம் வகுப்பு படிக்கும் பொருளாதார ரீதியாக நலிவடைந்த மாணவர்களுக்கு, MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா தலைமையில் எல்லீஸ் நகர் பகுதி தலைமை ஆதவன் ராஜா, வட்டச் செயலாளர் எல்லீஸ் பிரபு சார்பில் கல்வி ஊக்கத் தொகை வழங்கும் நிகழ்ச்சி நடைபெற்றது.",
+    image: "/moment-08-education-stipend.jpg",
+    photos: ["/moment-08-education-stipend.jpg"],
+    alt: "MLA V.M.S. Mustafa distributing education stipend to Class 10 and 12 students in Ellis Nagar, Madurai Central",
+    altTamil: "மதுரை மத்திய தொகுதியில் 10, 12-ஆம் வகுப்பு மாணவர்களுக்கு கல்வி ஊக்கத் தொகை வழங்கும் MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா",
+    caption: "EDUCATION STIPEND · ELLIS NAGAR",
+    captionTamil: "கல்வி ஊக்கத் தொகை · எல்லீஸ் நகர்"
   }
 ];
 
-const stories = sortByNewestDate(rawStories);
+// Preserve exact upload sequence (first uploaded -> next -> next)
+const stories = rawStories;
 
 const rawOfficialVideos = [
   {
-    id: "vid-peoples-voice-dec-2026",
-    title: "“Actions Speak Louder Than Words”: Madurai Central MLA V.M.S. Mustafa’s Official Dispatch",
-    tamil: "“பேச்சால் அல்ல... செயலால்”: மதுரை மத்திய தொகுதி MLA வி.எம்.எஸ். முஸ்தபா உரை",
-    category: "PEOPLE’S VOICE · @VMS_MUSTAFA_MLA",
-    categoryTamil: "மக்களின் குரல் · @VMS_MUSTAFA_MLA",
-    date: "12 DEC 2026",
-    dateTamil: "12 டிசம்பர் 2026",
-    instagramUrl: "https://www.instagram.com/vms_mustafa_mla/",
-    description: "Official video dispatch by MLA V.M.S. Mustafa emphasizing action-oriented governance, Tamil pride, and community accountability.",
-    descriptionTamil: "மக்கள் நல ஆட்சியின் செயல்பாடுகள் மற்றும் தொகுதி மக்களுக்கான பொறுப்புணர்வை முன்வைத்து MLA வி.எம்.எஸ். முஸ்தபா வெளியிட்ட காணொளிப் பதிவு."
+    id: "vid-kuwait-rescue-dec-2026",
+    title: "Kuwait Rescue Mission: Sakila Begum Returns Safely Home Through MLA V.M.S. Mustafa’s Swift Intervention",
+    tamil: "குவைத்தில் சிக்கித் தவித்த பெண்ணை மீட்டுத் தாயகம் அழைத்து வந்த MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா முயற்சி வெற்றி!",
+    category: "HUMANITARIAN RESCUE · INDIAN EMBASSY",
+    categoryTamil: "மனிதாபிமான மீட்பு · இந்தியத் தூதரகம்",
+    date: "01 DEC 2026",
+    dateTamil: "01 டிசம்பர் 2026",
+    videoUrl: "/kuwait-rescue-mustafa.mp4",
+    description: "Sakila Begum of Tirupattur safely arrived at Chennai Airport at 1:55 AM on 01.12.2026 after Madurai Central MLA Madhar Badhurudeen alias V.M.S. Mustafa coordinated urgently with the Indian Embassy in Kuwait.",
+    descriptionTamil: "திருப்பத்தூரைச் சேர்ந்த சகிலா பேகம் குவைத்தில் சிக்கித் தவித்த நிலையில், MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா அவர்கள் இந்தியத் தூதரகத்துடன் தொடர்புகொண்டு எடுத்த நடவடிக்கையால் 01.12.2026 நள்ளிரவு 1:55 AM-க்கு பத்திரமாகச் சென்னை வந்தடைந்தார்."
   },
   {
-    id: "vid-madurai-welfare",
-    title: "Madurai Central Welfare Drive: Field Outreach in Thathaneri, Ashok Nagar & Arappalayam",
-    tamil: "மதுரை மத்தியம்: தத்தனேரி, அசோக் நகர் & ஆரப்பாளையம் மக்கள் நலப் பணிகள்",
-    category: "PUBLIC WELFARE · MADURAI CENTRAL",
-    categoryTamil: "மக்கள் நலன் · மதுரை மத்தியம்",
+    id: "vid-periyar-bus-stand-dec-2026",
+    title: "Periyar Bus Stand Field Inspection: Reviewing New Restroom & Purified Drinking Water Works",
+    tamil: "பெரியார் பேருந்து நிலையம் கள ஆய்வு: புதிய கழிப்பறை & சுத்திகரிக்கப்பட்ட குடிநீர் வசதி பார்வை — MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா",
+    category: "FIELD INSPECTION · PERIYAR BUS STAND",
+    categoryTamil: "கள ஆய்வு · பெரியார் பேருந்து நிலையம்",
+    date: "14 DEC 2026",
+    dateTamil: "14 டிசம்பர் 2026",
+    videoUrl: "/periyar-bus-stand-inspection.mp4",
+    description: "Madurai Central MLA Madhar Badhurudeen alias V.M.S. Mustafa inspected newly constructed public toilet facilities and purified drinking water infrastructure at Periyar Bus Stand, Madurai.",
+    descriptionTamil: "மதுரை மத்திய தொகுதி பெரியார் பேருந்து நிலையத்தில் புதிதாக கட்டப்பட்டு வரும் கழிப்பறை வசதி, சுத்திகரிக்கப்பட்ட குடிநீர் வசதி உள்ளிட்டவைகளை MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா நேரில் பார்வையிட்டார்."
+  },
+  {
+    id: "vid-temple-kudamuzhukku-dec-2026",
+    title: "Immaiyilum Nanmai Tharuvar Temple Inspection: Road Repair Orders Ahead of Thai Kudamuzhukku",
+    tamil: "இம்மையிலும் நன்மை தருவார் திருக்கோயில் குடமுழுக்கு முன்னேற்பாடு: சாலைகளை உடனடியாகச் சீரமைக்க MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா உத்தரவு",
+    category: "TEMPLE SURROUNDINGS · ROAD WORKS",
+    categoryTamil: "திருக்கோயில் ஆய்வு · சாலை சீரமைப்பு",
+    date: "14 DEC 2026",
+    dateTamil: "14 டிசம்பர் 2026",
+    videoUrl: "/temple-kudamuzhukku-inspection.mp4",
+    description: "MLA Madhar Badhurudeen alias V.M.S. Mustafa inspected the surrounding roads of Immaiyilum Nanmai Tharuvar Temple in Madurai Central ahead of the Thai Kudamuzhukku festival and directed officials to repair roads immediately.",
+    descriptionTamil: "இம்மையிலும் நன்மை தருவார் திருக்கோயிலில் தை மாதம் குடமுழுக்கு நடைபெற உள்ள நிலையில், கோயிலின் சுற்று வட்டாரப் பகுதிகளில் MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா ஆய்வு செய்து சாலைகளை உடனடியாகச் சீரமைக்க அதிகாரிகளுக்கு உத்தரவிட்டார்."
+  },
+  {
+    id: "vid-childrens-day-nov-2026",
+    title: "Heartwarming Moments with Children: Happy Children’s Day Wishes from MLA V.M.S. Mustafa",
+    tamil: "மழலைகளின் மகிழ்ச்சியில் மனம் நிறைந்த தருணங்கள்! — அனைத்து குழந்தைகளுக்கும் இனிய குழந்தைகள் தின நல்வாழ்த்துகள்!",
+    category: "CHILDREN’S DAY · COMMUNITY",
+    categoryTamil: "குழந்தைகள் தினம் · சமூக நிகழ்வு",
+    date: "14 NOV 2026",
+    dateTamil: "14 நவம்பர் 2026",
+    videoUrl: "/childrens-day-moments.mp4",
+    description: "Joyful Children’s Day celebration moments shared with children by Madurai Central MLA Madhar Badhurudeen alias V.M.S. Mustafa.",
+    descriptionTamil: "மழலைகளின் மகிழ்ச்சியில் மனம் நிறைந்த தருணங்கள்! அனைத்து குழந்தைகளுக்கும் MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா அவர்களின் இனிய குழந்தைகள் தின நல்வாழ்த்துகள்!"
+  },
+  {
+    id: "vid-samuthaya-valaikappu-dec-2026",
+    title: "Samuthaya Valaikappu Ceremony – Madurai Central: Celebrating Motherhood & Family Well-Being",
+    tamil: "சமுதாய வளைகாப்பு நிகழ்ச்சி – மதுரை மத்திய தொகுதி: MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா சிறப்பு பங்கேற்பு",
+    category: "WOMEN & FAMILY WELFARE · TVK",
+    categoryTamil: "மகளிர் & குடும்ப நலன் · TVK",
+    date: "14 DEC 2026",
+    dateTamil: "14 டிசம்பர் 2026",
+    videoUrl: "/samuthaya-valaikappu-madurai.mp4",
+    description: "With the blessings of Hon’ble CM Thiru. C. Joseph Vijay and guidance of Hon’ble Minister Thiru. N. Anand, Madurai Central MLA Madhar Badhurudeen alias V.M.S. Mustafa graced the Samuthaya Valaikappu ceremony and wished expectant mothers and babies good health.",
+    descriptionTamil: "மாண்புமிகு முதல்வர் திரு. C. ஜோசப் விஜய் அவர்களின் நல்லாசியுடனும் அமைச்சர் திரு. N. ஆனந்த் அவர்களின் வழிகாட்டுதலுடனும், மதுரை மத்திய தொகுதி சமுதாய வளைகாப்பு நிகழ்ச்சியில் MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா பங்கேற்று தாய்மார்கள் மற்றும் குழந்தைகள் நலமுடன் வாழ வாழ்த்தினார்."
+  },
+  {
+    id: "vid-mecca-prayer-nov-2026",
+    title: "Holy Mecca Pilgrimage: Prayers for Tamil Nadu CM’s Well-Being & Prosperous Governance",
+    tamil: "புனித நகரமான மெக்காவில் தமிழ்நாடு முதலமைச்சரின் நலனுக்காகவும் சிறப்பான ஆட்சிக்காகவும் பிரார்த்தனை — MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா 🤲✨",
+    category: "MECCA PILGRIMAGE · PRAYER",
+    categoryTamil: "புனித மெக்கா பயணம் · பிரார்த்தனை",
     date: "NOV 2026",
     dateTamil: "நவம்பர் 2026",
-    instagramUrl: "https://www.instagram.com/vms_mustafa_mla/",
-    description: "Field visits, resident grievance hearings, and welfare assistance drives across wards of Madurai Central.",
-    descriptionTamil: "தத்தனேரி, அசோக் நகர் மற்றும் ஆரப்பாளையம் வார்டுகளில் MLA வி.எம்.எஸ். முஸ்தபா மேற்கொண்ட நலத்திட்ட மற்றும் கள ஆய்வுப் பணிகள்."
-  },
-  {
-    id: "vid-assembly-mandate",
-    title: "17th Tamil Nadu Legislative Assembly: Voice of Madurai Central",
-    tamil: "17-வது தமிழ்நாடு சட்டமன்றம்: மதுரை மத்திய தொகுதி மக்களின் குரல்",
-    category: "LEGISLATIVE ASSEMBLY",
-    categoryTamil: "சட்டமன்றப் பணிகள்",
-    date: "18 JUN 2026",
-    dateTamil: "18 ஜூன் 2026",
-    instagramUrl: "https://www.instagram.com/vms_mustafa_mla/",
-    description: "Representing the civic, drinking water, and urban infrastructure priorities of Madurai Central in the 17th Legislative Assembly.",
-    descriptionTamil: "17-வது தமிழ்நாடு சட்டமன்றக் கூட்டத்தொடரில் மதுரை மத்திய தொகுதி மக்களின் அடிப்படைத் தேவைகளை முன்வைத்த தருணம்."
+    videoUrl: "/mecca-prayer-mustafa.mp4",
+    description: "In the holy city of Mecca, Madurai Central MLA Madhar Badhurudeen alias V.M.S. Mustafa prayed for the health of the Chief Minister of Tamil Nadu and for people-centric governance.",
+    descriptionTamil: "புனித நகரமான மெக்காவில் தமிழ்நாடு முதலமைச்சரின் நலனுக்காகவும், சிறப்பான ஆட்சிக்காகவும் மதுரை மத்திய தொகுதி MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா பிரார்த்தனை செய்தார். 🤲✨"
   }
 ];
 
-const officialVideos = sortByNewestDate(rawOfficialVideos);
+// Preserve exact upload sequence (first uploaded -> next -> next)
+const officialVideos = rawOfficialVideos;
 
 const gallery = [
   {
     id: "moment-01",
-    date: "04 MAY 2026",
-    dateTa: "04 மே 2026",
-    tag: "PEOPLE’S MANDATE",
-    tagTa: "மக்கள் தீர்ப்பு",
-    title: "Historic Election Victory in Madurai Central — 63,414 Votes (19,128 Margin)",
-    titleTa: "மதுரை மத்திய தொகுதியில் மகத்தான வெற்றி — 63,414 வாக்குகள் (19,128 வாக்கு வித்தியாசம்)"
+    date: "01 DEC 2026",
+    dateTa: "01 டிசம்பர் 2026",
+    tag: "HUMANITARIAN RESCUE",
+    tagTa: "மனிதாபிமான மீட்பு",
+    image: "/moment-01-kuwait.jpg",
+    title: "Kuwait Rescue Success: Tirupattur Woman Safely Returns to Chennai at 1:55 AM via Embassy Coordination",
+    titleTa: "குவைத்தில் சிக்கித் தவித்த திருப்பத்தூர் சகிலா பேகம் பத்திரமாக மீட்பு — 01.12.2026 சென்னை வருகை",
+    description: "Sakila Begum of Tirupattur safely returned to Chennai Airport at 1:55 AM on 01.12.2026 after urgent Indian Embassy coordination by MLA V.M.S. Mustafa.",
+    descriptionTamil: "குவைத்தில் சிக்கித் தவித்த திருப்பத்தூரைச் சேர்ந்த சகிலா பேகம் MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா அவர்களின் இந்தியத் தூதரக ஒருங்கிணைப்பால் 01.12.2026 நள்ளிரவு 1:55 AM-க்கு சென்னை வந்தடைந்தார்."
   },
   {
     id: "moment-02",
-    date: "MAY 2026",
-    dateTa: "மே 2026",
-    tag: "LEGISLATIVE OATH",
-    tagTa: "சட்டமன்றப் பதவியேற்பு",
-    title: "Sworn In as Member of the 17th Tamil Nadu Legislative Assembly",
-    titleTa: "17-வது தமிழ்நாடு சட்டமன்ற உறுப்பினராகப் பதவியேற்பு"
+    date: "14 DEC 2026",
+    dateTa: "14 டிசம்பர் 2026",
+    tag: "FIELD INSPECTION",
+    tagTa: "கள ஆய்வு",
+    image: "/moment-02-periyar.jpg",
+    title: "Periyar Bus Stand Inspection: New Restroom & Purified Drinking Water Facilities Reviewed",
+    titleTa: "பெரியார் பேருந்து நிலையம் ஆய்வு — புதிய கழிப்பறை & சுத்திகரிக்கப்பட்ட குடிநீர் வசதிகள் பார்வை",
+    description: "On-site review of newly built restroom facilities and purified drinking water units at Periyar Bus Stand in Madurai Central.",
+    descriptionTamil: "மதுரை மத்திய தொகுதி பெரியார் பேருந்து நிலையத்தில் புதிதாக கட்டப்பட்டு வரும் கழிப்பறை & சுத்திகரிக்கப்பட்ட குடிநீர் வசதிகளை நேரில் ஆய்வு செய்த தருணம்."
   },
   {
     id: "moment-03",
-    date: "18 JUN 2026",
-    dateTa: "18 ஜூன் 2026",
-    tag: "ASSEMBLY SESSION",
-    tagTa: "சட்டமன்றக் கூட்டத்தொடர்",
-    title: "First Assembly Session Participation Representing Madurai Central",
-    titleTa: "மதுரை மத்திய தொகுதி சார்பில் முதல் சட்டமன்றக் கூட்டத்தொடரில் பங்கேற்பு"
+    date: "14 DEC 2026",
+    dateTa: "14 டிசம்பர் 2026",
+    tag: "CIVIC & TEMPLE WORKS",
+    tagTa: "கோயில் & சாலைப் பணி",
+    image: "/moment-03-temple.jpg",
+    title: "Immaiyilum Nanmai Tharuvar Temple Inspection: Immediate Road Repair Orders Ahead of Thai Kudamuzhukku",
+    titleTa: "இம்மையிலும் நன்மை தருவார் திருக்கோயில் குடமுழுக்கு ஆய்வு — சாலைகளைச் சீரமைக்க உடனடி உத்தரவு",
+    description: "Inspection of temple precinct roads and immediate repair directions ahead of the Thai Kudamuzhukku festival.",
+    descriptionTamil: "தை மாதம் குடமுழுக்கு நடைபெற உள்ள இம்மையிலும் நன்மை தருவார் திருக்கோயில் சுற்று வட்டாரச் சாலைகளை உடனடியாகச் சீரமைக்க அதிகாரிகளுக்கு உத்தரவிட்ட தருணம்."
   },
   {
     id: "moment-04",
-    date: "OCT 2026",
-    dateTa: "அக்டோபர் 2026",
-    tag: "CIVIC RENEWAL",
-    tagTa: "நகர்ப்புற மேம்பாடு",
-    title: "Ward Infrastructure Reviews Across Simmakkal, SS Colony & Ellis Nagar",
-    titleTa: "சிம்மக்கல், எஸ்.எஸ். காலனி & எல்லீஸ் நகர் வார்டு உள்கட்டமைப்பு ஆய்வு"
+    date: "14 NOV 2026",
+    dateTa: "14 நவம்பர் 2026",
+    tag: "CHILDREN’S DAY",
+    tagTa: "குழந்தைகள் தினம்",
+    image: "/moment-04-childrens-day.jpg",
+    title: "Heartwarming Moments with Children — Happy Children’s Day Wishes Across Madurai Central",
+    titleTa: "மழலைகளின் மகிழ்ச்சியில் மனம் நிறைந்த தருணங்கள் — இனிய குழந்தைகள் தின நல்வாழ்த்துகள்!",
+    description: "Joyful Children’s Day celebrations and heartfelt wishes shared with young students and families in Madurai Central.",
+    descriptionTamil: "மழலைகளின் மகிழ்ச்சியில் மனம் நிறைந்த தருணங்கள் — அனைத்து குழந்தைகளுக்கும் இனிய குழந்தைகள் தின நல்வாழ்த்துகள்!"
   },
   {
-    id: "moment-05",
-    date: "NOV 2026",
-    dateTa: "நவம்பர் 2026",
-    tag: "WELFARE OUTREACH",
-    tagTa: "நலத்திட்டப் பணிகள்",
-    title: "Door-to-Door Welfare Drives in Thathaneri, Ashok Nagar & Arappalayam",
-    titleTa: "தத்தனேரி, அசோக் நகர் & ஆரப்பாளையம் பகுதிகளில் மக்கள் நலத்திட்ட உதவிகள்"
+    id: "moment-valaikappu",
+    date: "14 DEC 2026",
+    dateTa: "14 டிசம்பர் 2026",
+    tag: "FAMILY WELFARE",
+    tagTa: "மகளிர் & குடும்ப நலன்",
+    image: "/moment-05-valaikappu.jpg",
+    title: "Samuthaya Valaikappu Ceremony in Madurai Central — Honouring Motherhood & Wishing Families Well",
+    titleTa: "மதுரை மத்திய தொகுதி சமுதாய வளைகாப்பு நிகழ்ச்சி — தாய்மார்கள் & குழந்தைகள் நலமுடன் வாழ வாழ்த்து!",
+    description: "With blessings of Hon’ble CM Thiru. C. Joseph Vijay and guidance of Hon’ble Minister Thiru. N. Anand, celebrating motherhood in Madurai Central.",
+    descriptionTamil: "மாண்புமிகு முதல்வர் திரு. C. ஜோசப் விஜய் அவர்களின் நல்லாசியுடன் அமைச்சர் திரு. N. ஆனந்த் வழிகாட்டுதலில் நடைபெற்ற சமுதாய வளைகாப்பு நிகழ்ச்சி."
   },
   {
-    id: "moment-06",
-    date: "DEC 2026",
-    dateTa: "டிசம்பர் 2026",
-    tag: "PEOPLE’S VOICE",
-    tagTa: "மக்களின் குரல்",
-    title: "Championing Minority Rights, Harmony & Transparent Constituency Service",
-    titleTa: "சிறுபான்மையினர் உரிமை, மத நல்லிணக்கம் மற்றும் வெளிப்படையான மக்கள் சேவை"
+    id: "moment-secretariat-anand",
+    date: "MAY 2026",
+    dateTa: "மே 2026",
+    tag: "SECRETARIAT VISIT",
+    tagTa: "தலைமைச் செயலகம்",
+    image: "/moment-07-secretariat-anand.jpg",
+    title: "Greeting Hon’ble Minister Thiru. N. Anand in Person at the Tamil Nadu Secretariat, Chennai",
+    titleTa: "தலைமைச் செயலகத்தில் மாண்புமிகு அமைச்சர் என். ஆனந்த் அவர்களை நேரில் சந்தித்து வாழ்த்துத் தெரிவித்த தருணம்!",
+    description: "MLA Madhar Badhurudeen alias V.M.S. Mustafa met Hon’ble Minister Thiru. N. Anand at the Secretariat and extended warm greetings.",
+    descriptionTamil: "தலைமைச் செயலகத்தில் மாண்புமிகு அமைச்சர் என். ஆனந்த் அவர்களை நேரில் சந்தித்து வாழ்த்துத் தெரிவித்த மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர் மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா."
+  },
+  {
+    id: "moment-education-stipend",
+    date: "11 OCT 2026",
+    dateTa: "11 அக்டோபர் 2026",
+    tag: "EDUCATION STIPEND",
+    tagTa: "கல்வி ஊக்கத் தொகை",
+    image: "/moment-08-education-stipend.jpg",
+    title: "Education Stipend Distributed to Class 10 & 12 Students in Ellis Nagar, Madurai Central",
+    titleTa: "மதுரை மத்திய தொகுதி 10, 12-ஆம் வகுப்பு மாணவர்களுக்குக் கல்வி ஊக்கத் தொகை வழங்கும் நிகழ்ச்சி!",
+    description: "Under MLA V.M.S. Mustafa’s leadership, education financial support was distributed to Class 10 & 12 students in Ellis Nagar.",
+    descriptionTamil: "மதுரை மத்திய தொகுதியில் 10, 12-ஆம் வகுப்பு படிக்கும் நலிவடைந்த மாணவர்களுக்கு MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா தலைமையில் ஊக்கத் தொகை வழங்கப்பட்டது."
   }
 ];
 
@@ -391,7 +466,7 @@ export default function PoliticalPage() {
     government: "தமிழ்நாடு சட்டமன்றம்", heroTop: "மக்களின் குரல்.", heroBottom: "மக்களுக்கான சேவை.", ministerRole: "சட்டமன்ற உறுப்பினர் · மதுரை மத்திய தொகுதி", constituencyRole: "மாவட்டச் செயலாளர் · மதுரை மத்திய மாவட்டம் (TVK)", heroIntro: "மக்கள் நலன், வெளிப்படையான நிர்வாகம் மற்றும் மதுரை மத்திய தொகுதியின் அடிப்படை வளர்ச்சிக்கான அர்ப்பணிப்பு.", submit: "மனு அளிக்க", track: "மனுவின் நிலை", meet: "முஸ்தபாவை அறிய", values: "மக்களின் குரல் · மக்கள் சேவை · தமிழ்நாடு", scroll: "மேலும் காண கீழே செல்லவும்", scrollAbout: "அறிமுகப் பகுதிக்குச் செல்லவும்",
     roleGovernment: "தமிழ்நாடு சட்டமன்றம்", minister: "மதுரை மத்திய தொகுதி உறுப்பினர்", legislature: "சட்டமன்றத் தொகுதி", constituency: "17-வது சட்டமன்றம் · 63,414 வாக்குகள்", party: "தமிழக வெற்றிக் கழகம்", jointSecretary: "மதுரை மத்திய மாவட்டச் செயலாளர்",
     aboutIndex: "01 / அறிமுகம்", imageAlt: "பொதுமக்களைச் சந்திக்கும் மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா", peopleFirst: "மக்கள்\nமுதலில்", imageNote: "கேட்டு, சேவை செய்து, ஒன்றாக முன்னேறுவதற்கான அர்ப்பணிப்பு.", aboutEyebrow: "பொதுச் சேவையில் ஒரு பயணம்", aboutTop: "மக்களை மையமாகக் கொண்ட", aboutBottom: "தலைமை.", aboutLead: "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா, மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினராகவும் தமிழக வெற்றிக் கழகத்தின் மதுரை மத்திய மாவட்டச் செயலாளராகவும் மக்களுக்கான பொதுச் சேவையில் ஈடுபட்டு வருகிறார்.", aboutBody: "தூய பொதுவாழ்க்கை மற்றும் மக்கள் நலன் சார்ந்த அணுகுமுறையுடன், தத்தனேரி, அசோக் நகர், ஆரப்பாளையம், சிம்மக்கல், எஸ்.எஸ். காலனி மற்றும் எல்லீஸ் நகர் உள்ளிட்ட அனைத்து வார்டுகளிலும் அடிப்படை வசதிகளை வலுப்படுத்தி, பொதுமக்களின் தேவைகளை உடனுக்குடன் நிறைவேற்றுவதில் கவனம் செலுத்துகிறார்.",
-    workEyebrow: "தொகுதி வளர்ச்சிப் பணிகள்", workTop: "அடிப்படை வசதிகள்.", workBottom: "வளர்ச்சியை நோக்கி.", workIntro: "மதுரை மத்திய தொகுதியின் அனைத்து வார்டுகளிலும் குடிநீர், சாலை, சுகாதாரம் மற்றும் நலத்திட்டங்களை விரைந்து செயல்படுத்துதல்.", energy: "மக்கள் நலன் & அடிப்படை வசதிகள்", energyText: "தத்தனேரி, அசோக் நகர், ஆரப்பாளையம் உள்ளிட்ட பகுதிகளில் நலத்திட்ட உதவிகள், குடிநீர் மற்றும் தெருவிளக்கு வசதிகளை மேம்படுத்துதல்.", energyCaption: "மக்களைத் தேடி மக்கள் சேவை", law: "நகர்ப்புற உள்கட்டமைப்பு & வர்த்தகம்", lawText: "சிம்மக்கல், மாசி வீதிகள், எஸ்.எஸ். காலனி மற்றும் எல்லீஸ் நகர் பகுதிகளில் சாலை, வடிகால் மற்றும் வணிகப் பாதுகாப்பு வசதிகளை வலுப்படுத்துதல்.", lawCaption: "தூய்மை · பாதுகாப்பு · வளர்ச்சி", quote: "ஒவ்வொரு குடும்பத்தின் தேவையையும் உடனுக்குடன் தீர்ப்பதே உண்மையான மக்கள் சேவை.", quoteCaption: "மக்களை மையமாகக் கொண்ட தொகுதி நிர்வாகம்",
+    workEyebrow: "தொகுதி வளர்ச்சிப் பணிகள்", workTop: "அடிப்படை வசதிகள்.", workBottom: "வளர்ச்சியை நோக்கி.", workIntro: "மதுரை மத்திய தொகுதியின் அனைத்து வார்டுகளிலும் குடிநீர், சாலை, சுகாதாரம் மற்றும் நலத்திட்டங்களை விரைந்து செயல்படுத்துதல்.", energy: "மக்கள் நலன் & அடிப்படை வசதிகள்", energyText: "பெரியார் பேருந்து நிலைய சுத்திகரிக்கப்பட்ட குடிநீர் & கழிப்பறை வசதிகள், தத்தனேரி, அசோக் நகர், ஆரப்பாளையம் பகுதிகளில் நலத்திட்டங்கள், சமுதாய வளைகாப்பு மற்றும் அவசர மனிதாபிமான உதவிகளை விரைந்து வழங்குதல்.", energyCaption: "மக்களைத் தேடி மக்கள் சேவை", law: "நகர்ப்புற உள்கட்டமைப்பு & வர்த்தகம்", lawText: "இம்மையிலும் நன்மை தருவார் திருக்கோயில் சுற்று வட்டாரச் சாலைகள், சிம்மக்கல், மாசி வீதிகள், எஸ்.எஸ். காலனி, எல்லீஸ் நகர் மற்றும் மெஹபூப்பாளையம் பகுதிகளில் சாலை, வடிகால் & குடிமக்கள் வசதிகளை வலுப்படுத்துதல்.", lawCaption: "தூய்மை · பாதுகாப்பு · வளர்ச்சி", quote: "ஒவ்வொரு குடும்பத்தின் தேவையையும் உடனுக்குடன் தீர்ப்பதே உண்மையான மக்கள் சேவை.", quoteCaption: "மக்களை மையமாகக் கொண்ட தொகுதி நிர்வாகம்",
     newsEyebrow: "தொகுதியிலிருந்து", newsTitle: "செய்திகள் மற்றும்", newsBottom: "புதுப்பிப்புகள்.", publicUpdate: "பொதுச் செய்தி",
     videosEyebrow: "அதிகாரப்பூர்வ காணொளிகள்", videosTitle: "காணொளி", videosBottom: "பதிவுகள்.", videosBadge: "Instagram Reels & உரைகள்", watchVideo: "Instagram-ல் காண்க", watchOnYoutube: "YouTube-ல் காண", directHd: "நேரடி HD", closeVideo: "வீடியோவை மூடவும்",
     galleryEyebrow: "சமூகத்துடன்", galleryTitle: "சேவையின்", galleryBottom: "தருணங்கள்.",
@@ -453,7 +528,7 @@ export default function PoliticalPage() {
     government: "TAMIL NADU LEGISLATIVE ASSEMBLY", heroTop: "People’s Voice.", heroBottom: "People’s Service.", ministerRole: "Member of the Legislative Assembly · Madurai Central", constituencyRole: "District Secretary · Madurai Central District TVK", heroIntro: "Committed to grassroots welfare, transparent governance, and civic progress across Madurai Central.", submit: "Submit Petition", track: "Track Petition", meet: "Meet V.M.S. Mustafa", values: "PEOPLE’S VOICE · PEOPLE’S SERVICE · TAMIL NADU", scroll: "SCROLL TO DISCOVER", scrollAbout: "Scroll to about",
     roleGovernment: "TAMIL NADU LEGISLATIVE ASSEMBLY", minister: "Member for Madurai Central", legislature: "LEGISLATIVE ASSEMBLY", constituency: "17th Assembly · 63,414 Votes", party: "TAMILAGA VETTRI KAZHAGAM", jointSecretary: "District Secretary, Madurai Central",
     aboutIndex: "01 / ABOUT", imageAlt: "V.M.S. Mustafa meeting with residents of Madurai Central", peopleFirst: "PEOPLE\nFIRST", imageNote: "A commitment to listen, serve and move forward together.", aboutEyebrow: "A life in public service", aboutTop: "Leadership that", aboutBottom: "keeps people at the centre.", aboutLead: "V.M.S. Mustafa (Madhar Badhurudeen), Member of the Legislative Assembly for Madurai Central and District Secretary for Madurai Central District TVK, is dedicated to accessible, people-first public service.", aboutBody: "Through his public responsibilities and spotless public record, he focuses on strengthening civic infrastructure, delivering welfare support, and resolving everyday grievances across Thathaneri, Ashok Nagar, Arappalayam, Simmakkal, SS Colony, and Ellis Nagar—keeping the voice and well-being of every resident at the centre of governance.",
-    workEyebrow: "Constituency focus", workTop: "Serving people.", workBottom: "Strengthening wards.", workIntro: "Building cleaner neighborhoods, reliable civic amenities, and responsive constituent services across all wards of Madurai Central.", energy: "Welfare & Civic Amenities", energyText: "Distributing welfare assistance and resolving drinking water, sanitation, and street-level civic needs in Thathaneri, Ashok Nagar, and Arappalayam.", energyCaption: "REACHABLE · RESPONSIVE · FAIR", law: "Urban Renewal & Commerce", lawText: "Upgrading roads, drainage, and civic infrastructure across Simmakkal, Masi Streets, SS Colony, Ellis Nagar, and Subramaniyapuram.", lawCaption: "INFRASTRUCTURE · SAFETY · GROWTH", quote: "Public service is measured by how swiftly we reach every doorstep in need.", quoteCaption: "A PEOPLE-FIRST APPROACH TO GOVERNANCE",
+    workEyebrow: "Constituency focus", workTop: "Serving people.", workBottom: "Strengthening wards.", workIntro: "Building cleaner neighborhoods, reliable civic amenities, and responsive constituent services across all wards of Madurai Central.", energy: "Welfare & Civic Amenities", energyText: "Delivering purified drinking water and restroom upgrades at Periyar Bus Stand, community family welfare initiatives, urgent overseas humanitarian rescues, and civic support across Thathaneri, Ashok Nagar, and Arappalayam.", energyCaption: "REACHABLE · RESPONSIVE · FAIR", law: "Urban Renewal & Commerce", lawText: "Upgrading temple precinct roads, stormwater drainage, and public infrastructure across Immaiyilum Nanmai Tharuvar Temple surroundings, Simmakkal, Masi Streets, SS Colony, Ellis Nagar, and Mehaboopalayam.", lawCaption: "INFRASTRUCTURE · SAFETY · GROWTH", quote: "Public service is measured by how swiftly we reach every doorstep in need.", quoteCaption: "A PEOPLE-FIRST APPROACH TO GOVERNANCE",
     newsEyebrow: "From the constituency", newsTitle: "News &", newsBottom: "updates.", publicUpdate: "PUBLIC UPDATE",
     videosEyebrow: "Official Media", videosTitle: "Video", videosBottom: "dispatches.", videosBadge: "Official Reels & Addresses", watchVideo: "Watch on Instagram", watchOnYoutube: "Watch on YouTube", directHd: "Direct HD", closeVideo: "Close Video",
     galleryEyebrow: "In the community", galleryTitle: "Moments of", galleryBottom: "service.",
@@ -691,18 +766,33 @@ export default function PoliticalPage() {
 
     const allTargets = [...headings, ...itemElements, ...watermarks];
 
-    // Immediately activate elements in initial viewport fold
-    const windowH = window.innerHeight;
-    allTargets.forEach((target) => {
-      const rect = target.getBoundingClientRect();
-      if (rect.top < windowH * 0.75 && rect.bottom > 0) {
-        target.classList.add("is-inview");
-      }
-    });
+    const revealVisibleTargets = () => {
+      const windowH = window.innerHeight || document.documentElement.clientHeight;
+      allTargets.forEach((target) => {
+        if (target.classList.contains("is-inview")) return;
+        const rect = target.getBoundingClientRect();
+        if (rect.top < windowH * 1.15 && rect.bottom > -120) {
+          target.classList.add("is-inview");
+        }
+      });
+    };
+
+    // Immediately activate elements near or in viewport
+    revealVisibleTargets();
+    const safetyTimer = setTimeout(() => {
+      allTargets.forEach((el) => el.classList.add("is-inview"));
+    }, 900);
+
+    window.addEventListener("scroll", revealVisibleTargets, { passive: true });
+    window.addEventListener("resize", revealVisibleTargets, { passive: true });
 
     if (!("IntersectionObserver" in window)) {
       allTargets.forEach((el) => el.classList.add("is-inview"));
-      return undefined;
+      return () => {
+        clearTimeout(safetyTimer);
+        window.removeEventListener("scroll", revealVisibleTargets);
+        window.removeEventListener("resize", revealVisibleTargets);
+      };
     }
 
     const observer = new IntersectionObserver(
@@ -715,8 +805,8 @@ export default function PoliticalPage() {
         });
       },
       {
-        threshold: 0.04,
-        rootMargin: "0px 0px -40px 0px"
+        threshold: 0.01,
+        rootMargin: "150px 0px 150px 0px"
       }
     );
 
@@ -727,6 +817,9 @@ export default function PoliticalPage() {
     });
 
     return () => {
+      clearTimeout(safetyTimer);
+      window.removeEventListener("scroll", revealVisibleTargets);
+      window.removeEventListener("resize", revealVisibleTargets);
       observer.disconnect();
     };
   }, [language]);
@@ -1776,7 +1869,9 @@ export default function PoliticalPage() {
               <img src={item.image} alt={tamil ? item.altTamil : item.alt} loading="lazy" decoding="async" />
               <span className="news-number">{index < 9 ? `0${index + 1}` : index + 1}</span>
               <div className="news-image-overlay-pill">
-                <span>{tamil ? "முழு செய்தி வாசிக்க" : "Read Article"} <ArrowUpRight size={13} /></span>
+                <span>
+                  {tamil ? "முழு செய்தி வாசிக்க" : "Read Article"} <ArrowUpRight size={13} />
+                </span>
               </div>
             </div>
             )}
@@ -1785,6 +1880,9 @@ export default function PoliticalPage() {
               <span>{tamil ? item.categoryTamil ?? copy.publicUpdate : item.category ?? copy.publicUpdate}</span>
             </div>
             <h3 className="news-card-title">{tamil ? item.tamil : item.title}</h3>
+            {(item.summaryTamil || item.summary) && (
+              <p className="news-card-excerpt">{tamil ? item.summaryTamil : item.summary}</p>
+            )}
             <div className="news-card-footer">
               <span className="news-read-action">
                 <span>{tamil ? "முழு விவரம்" : "Read Full Story"}</span>
@@ -1861,7 +1959,7 @@ export default function PoliticalPage() {
               <div className="video-card-footer">
                 <span className="video-card-play-action">
                   <Play size={14} fill="currentColor" strokeWidth={0} />
-                  <span>{copy.watchVideo}</span>
+                  <span>{vid.videoUrl ? (tamil ? "காணொளியைக் காண்க" : "Watch Video") : copy.watchVideo}</span>
                   <ArrowUpRight size={14} />
                 </span>
               </div>
@@ -1876,19 +1974,26 @@ export default function PoliticalPage() {
     {gallery.length > 0 && (
     <section className="gallery-section" id="gallery">
       <div className="section-watermark-bg" aria-hidden="true">{tamil ? "தருணங்கள்" : "MOMENTS"}</div>
-      <div className="gallery-heading section-pad"><div><span className="eyebrow">{copy.galleryEyebrow}</span><h2>{copy.galleryTitle} <em>{copy.galleryBottom}</em></h2></div><span className="gallery-badge-pill">{tamil ? "சேவை மைல்கற்கள்" : "Key Milestones"}</span></div>
-      <div className="gallery-moments-grid section-pad">
+      <div className="gallery-heading section-pad"><div><span className="eyebrow">{copy.galleryEyebrow}</span><h2>{copy.galleryTitle} <em>{copy.galleryBottom}</em></h2></div><span className="gallery-badge-pill">{tamil ? "புகைப்படத் தொகுப்பு" : "Photo Gallery"}</span></div>
+      <div className="gallery-grid">
         {gallery.map((moment, index) => {
           const num = index < 9 ? `0${index + 1}` : `${index + 1}`;
           return (
-            <article className="gallery-moment-card" key={moment.id}>
-              <div className="gallery-moment-top">
-                <span className="gallery-moment-num">{num}</span>
-                <span className="gallery-moment-tag">{tamil ? moment.tagTa : moment.tag}</span>
-              </div>
-              <h3 className="gallery-moment-title">{tamil ? moment.titleTa : moment.title}</h3>
-              <span className="gallery-moment-date">{tamil ? moment.dateTa : moment.date}</span>
-            </article>
+            <button
+              type="button"
+              className="gallery-tile"
+              key={moment.id}
+              onClick={() => setActivePhoto({ src: moment.image, index: index + 1 })}
+              aria-label={tamil ? `புகைப்படம் ${num} - பெரிதாக்கிப் பார்க்க` : `View photograph ${num}`}
+            >
+              <img
+                src={moment.image}
+                alt={tamil ? moment.titleTa : moment.title}
+                loading="lazy"
+                decoding="async"
+              />
+              <span>{num}</span>
+            </button>
           );
         })}
       </div>
@@ -2823,6 +2928,12 @@ export default function PoliticalPage() {
           <div className="news-modal-image-wrapper">
             <img
               src={selectedNewsPhoto || activeNews.image}
+              alt=""
+              aria-hidden="true"
+              className="news-modal-image-bg"
+            />
+            <img
+              src={selectedNewsPhoto || activeNews.image}
               alt={tamil ? activeNews.altTamil : activeNews.alt}
               className="news-modal-image"
             />
@@ -2870,26 +2981,6 @@ export default function PoliticalPage() {
                       <img src={photo} alt="" />
                     </button>
                   ))}
-                </div>
-              </div>
-            )}
-
-            {/* If the news article has a direct inspection video */}
-            {activeNews.videoUrl && (
-              <div className="news-modal-video-section">
-                <div className="news-modal-video-heading">
-                  <Play size={13} fill="currentColor" strokeWidth={0} />
-                  <span>{tamil ? "நேரடி கள ஆய்வு வீடியோ (Official Field Video)" : "Official Field Video"}</span>
-                </div>
-                <div className="news-modal-video-player-wrap">
-                  <video
-                    src={activeNews.videoUrl}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    poster={activeNews.image}
-                    className="news-modal-video-player"
-                  />
                 </div>
               </div>
             )}

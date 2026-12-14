@@ -19,14 +19,14 @@ const MLA_OFFICE = {
   titleTa: "எம்.எல்.ஏ அலுவலகம்",
   fullTitleEn: "V.M.S. Mustafa (Madhar Badhurudeen) MLA Constituency Office & Citizen Hub",
   fullTitleTa: "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா எம்.எல்.ஏ அலுவலகம் & மக்கள் மையம்",
-  addressEn: "Madurai Central Assembly Constituency Office, Simmakkal / SS Colony, Madurai, Tamil Nadu 625001",
-  addressTa: "மதுரை மத்திய சட்டமன்றத் தொகுதி அலுவலகம், சிம்மக்கல் / எஸ்.எஸ். காலனி, மதுரை, தமிழ்நாடு 625001",
+  addressEn: "Madurai Central Assembly Constituency Office, Mehaboopalayam, Madurai, Tamil Nadu 625016",
+  addressTa: "மதுரை மத்திய சட்டமன்றத் தொகுதி அலுவலகம், மெஹபூப்பாளையம், மதுரை, தமிழ்நாடு 625016",
   email: "mlamaduraicentral@tn.gov.in",
   phone: "+91 452 234 0193",
   phoneDisplay: "Update Office Phone",
   phoneBadge: "24/7",
-  lat: 9.9252,
-  lng: 78.1198
+  lat: 9.9219,
+  lng: 78.1008
 };
 
 export default function MlaOfficeSection({ tamil = true }) {

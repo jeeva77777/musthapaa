@@ -76,12 +76,12 @@ const WARD_MARKERS = [
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="2" y1="21" x2="22" y2="21"/><path d="M4 10v11M8 10v11M12 10v11M16 10v11M20 10v11M12 2L2 7h20L12 2z"/></svg>`,
     titleTa: "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா எம்.எல்.ஏ அலுவலகம் & மக்கள் மையம்",
     titleEn: "V.M.S. Mustafa MLA Constituency Office & Citizen Hub",
-    locationTa: "சிம்மக்கல் / எஸ்.எஸ். காலனி, மதுரை மத்தியம், மதுரை",
-    locationEn: "Simmakkal / SS Colony, Madurai Central, Madurai",
+    locationTa: "மெஹபூப்பாளையம், மதுரை மத்தியம், மதுரை",
+    locationEn: "Mehaboopalayam, Madurai Central, Madurai",
     descTa: "பொதுமக்கள் குறைகேட்பு, மனுக்கள் பதிவு, அரசு நலத்திட்ட உதவிகள் மற்றும் தொகுதி வளர்ச்சிப் பணிகளுக்கான தலைமை மையம்.",
     descEn: "Headquarters for citizen grievance redressal, petition registration, and constituency welfare coordination.",
-    lat: 9.9252,
-    lng: 78.1198,
+    lat: 9.9219,
+    lng: 78.1008,
     isPrimary: true
   },
   {
