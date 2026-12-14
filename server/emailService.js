@@ -885,7 +885,7 @@ ${cleanDetails}
                 <tr>
                   <td style="color:#15803d;font-size:12px;line-height:1.6;">
                     <strong>Database Storage Confirmed:</strong>
-                    This petition has been safely written to the PostgreSQL production database (ID: ${referenceNo}) and is ready for constituency office review and action.
+                    This petition has been safely written to the Supabase database (<code>mustafa_database</code>, ID: ${referenceNo}) and is ready for constituency office review and action.
                   </td>
                 </tr>
               </table>
@@ -941,7 +941,7 @@ ${attachmentName ? `${attachmentName} (${attachmentType || 'file'}) - Attached d
 
 DATABASE STATUS:
 --------------------------------------------------
-Safely stored in PostgreSQL database under Reference ID: ${referenceNo}.
+Safely stored in Supabase database (mustafa_database) under Reference ID: ${referenceNo}.
 
 Constituency Office of V.M.S. Mustafa
 Delivered automatically via Gmail SMTP to ${adminEmail}.

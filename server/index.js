@@ -6,7 +6,7 @@ import path from 'path';
 import fs from 'fs';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
-import { initDatabase, getPool, getDbStatus } from './db.js';
+import { initDatabase, getSupabase, getDbStatus } from './db.js';
 import {
   getSmtpStatus,
   verifySmtpConnection,
@@ -113,6 +113,7 @@ app.get('/api/health', (req, res) => {
     status: dbStatus.connected ? 'healthy' : 'degraded',
     service: 'V.M.S. Mustafa Citizen Portal Backend',
     database: {
+      provider: dbStatus.provider,
       connected: dbStatus.connected,
       host: dbStatus.host,
       database: dbStatus.database,
@@ -122,6 +123,145 @@ app.get('/api/health', (req, res) => {
     sms: smsInfo
   });
 });
+
+// ---------------- SUPABASE QUERY HELPERS ---------------- //
+
+function assertNoDbError(error, context) {
+  if (error) {
+    throw new Error(`${context}: ${error.message}`);
+  }
+}
+
+async function findActiveOtpRecord(supabase, { email, phone, purpose }) {
+  const nowIso = new Date().toISOString();
+  const baseColumns = 'id, otp_hash, attempts, max_attempts, reference_no, email, phone, created_at, expires_at';
+
+  if (email) {
+    const { data, error } = await supabase
+      .from('otp_verifications')
+      .select(baseColumns)
+      .eq('email', email)
+      .eq('purpose', purpose)
+      .eq('is_verified', false)
+      .gt('expires_at', nowIso)
+      .order('id', { ascending: false })
+      .limit(1);
+    assertNoDbError(error, 'Failed to query active OTP by email');
+    if (data && data.length > 0) return data[0];
+  }
+
+  if (phone) {
+    const { data, error } = await supabase
+      .from('otp_verifications')
+      .select(baseColumns)
+      .eq('phone', phone)
+      .eq('purpose', purpose)
+      .eq('is_verified', false)
+      .gt('expires_at', nowIso)
+      .order('id', { ascending: false })
+      .limit(1);
+    assertNoDbError(error, 'Failed to query active OTP by phone');
+    if (data && data.length > 0) return data[0];
+  }
+
+  return null;
+}
+
+async function verifyOtpSessionToken(supabase, { verificationToken, email, phone, purposes, maxAgeMinutes }) {
+  const { data, error } = await supabase
+    .from('otp_verifications')
+    .select('id, email, phone, purpose, is_verified, created_at')
+    .eq('verification_token', verificationToken)
+    .eq('is_verified', true)
+    .in('purpose', purposes)
+    .order('id', { ascending: false })
+    .limit(5);
+
+  assertNoDbError(error, 'Failed to verify OTP session token');
+  const nowMs = Date.now();
+
+  return (data || []).find((record) => {
+    const matchesEmail = email && record.email && record.email.toLowerCase() === email.toLowerCase();
+    const matchesPhone = phone && record.phone && record.phone === phone;
+    if (!matchesEmail && !matchesPhone) return false;
+    const ageMinutes = (nowMs - new Date(record.created_at).getTime()) / 60000;
+    return ageMinutes <= maxAgeMinutes;
+  }) || null;
+}
+
+async function findPetitionByRefAndIdentity(supabase, { referenceNo, email, phone, selectColumns }) {
+  const { data, error } = await supabase
+    .from('petitions')
+    .select(selectColumns)
+    .ilike('reference_no', referenceNo)
+    .limit(10);
+
+  assertNoDbError(error, 'Failed to query petition by reference number');
+
+  return (data || []).find((row) => {
+    const petitioner = row.petitioners || {};
+    if (email) {
+      const target = email.toLowerCase();
+      return (row.email || '').toLowerCase() === target || (petitioner.email || '').toLowerCase() === target;
+    }
+    if (phone) {
+      return row.phone === phone || petitioner.phone === phone;
+    }
+    return true;
+  }) || null;
+}
+
+async function upsertPetitioner(supabase, { email, phone, name, constituency }) {
+  let existing = null;
+
+  if (email) {
+    const { data, error } = await supabase
+      .from('petitioners')
+      .select('id, email, phone')
+      .ilike('email', email)
+      .limit(1);
+    assertNoDbError(error, 'Failed to look up petitioner by email');
+    if (data && data.length > 0) existing = data[0];
+  }
+
+  if (!existing && phone) {
+    const { data, error } = await supabase
+      .from('petitioners')
+      .select('id, email, phone')
+      .eq('phone', phone)
+      .limit(1);
+    assertNoDbError(error, 'Failed to look up petitioner by phone');
+    if (data && data.length > 0) existing = data[0];
+  }
+
+  if (existing) {
+    const { error } = await supabase
+      .from('petitioners')
+      .update({
+        name,
+        email: email || existing.email,
+        phone: phone || existing.phone,
+        constituency,
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', existing.id);
+    assertNoDbError(error, 'Failed to update petitioner');
+    return existing.id;
+  }
+
+  const { data: inserted, error } = await supabase
+    .from('petitioners')
+    .insert({
+      email: email || null,
+      phone: phone || null,
+      name,
+      constituency
+    })
+    .select('id')
+    .single();
+  assertNoDbError(error, 'Failed to create petitioner');
+  return inserted.id;
+}
 
 /**
  * Diagnostic Endpoint: Re-initializes and tests Gmail SMTP connection and authentication
@@ -177,7 +317,7 @@ app.post('/api/otp/send', otpSendLimiter, async (req, res) => {
       });
     }
 
-    const pool = await getPool();
+    const supabase = await getSupabase();
 
     // If purpose is tracking, verify that a petition matching referenceNo and identity exists first
     const cleanRef = sanitizeReferenceNo(referenceNo);
@@ -189,25 +329,14 @@ app.post('/api/otp/send', otpSendLimiter, async (req, res) => {
         });
       }
 
-      let trackQuery = `
-        SELECT p.id, p.reference_no, p.email, p.phone, c.email AS petitioner_email, c.phone AS petitioner_phone
-        FROM petitions p
-        LEFT JOIN petitioners c ON p.petitioner_id = c.id
-        WHERE LOWER(p.reference_no) = LOWER($1)
-      `;
-      const trackParams = [cleanRef];
+      const matchingPetition = await findPetitionByRefAndIdentity(supabase, {
+        referenceNo: cleanRef,
+        email: cleanEmail,
+        phone: cleanPhone,
+        selectColumns: 'id, reference_no, email, phone, petitioners(email, phone)'
+      });
 
-      if (cleanEmail) {
-        trackQuery += ` AND (LOWER(COALESCE(p.email, '')) = LOWER($2) OR LOWER(COALESCE(c.email, '')) = LOWER($2))`;
-        trackParams.push(cleanEmail);
-      } else if (cleanPhone) {
-        trackQuery += ` AND (p.phone = $2 OR c.phone = $2)`;
-        trackParams.push(cleanPhone);
-      }
-
-      const { rows: matchingPetitions } = await pool.query(trackQuery + ' LIMIT 1', trackParams);
-
-      if (matchingPetitions.length === 0) {
+      if (!matchingPetition) {
         return res.status(404).json({
           success: false,
           message: cleanEmail
@@ -218,24 +347,22 @@ app.post('/api/otp/send', otpSendLimiter, async (req, res) => {
     }
 
     // Check for resend cooldown (60 seconds)
-    const { rows: recentOtps } = await pool.query(
-      `SELECT id, FLOOR(EXTRACT(EPOCH FROM (NOW() - created_at)))::int AS elapsed_seconds
-       FROM otp_verifications
-       WHERE (
-         ($1::text IS NOT NULL AND email = $1::text)
-         OR ($2::text IS NOT NULL AND phone = $2::text)
-       ) AND purpose = $3 AND is_verified = FALSE AND expires_at > NOW()
-       ORDER BY id DESC LIMIT 1`,
-      [cleanEmail || null, cleanPhone || null, purpose]
-    );
+    const recentOtp = await findActiveOtpRecord(supabase, {
+      email: cleanEmail,
+      phone: cleanPhone,
+      purpose
+    });
 
-    if (recentOtps.length > 0 && recentOtps[0].elapsed_seconds !== null && recentOtps[0].elapsed_seconds < RESEND_COOLDOWN_SECONDS) {
-      const waitTime = RESEND_COOLDOWN_SECONDS - recentOtps[0].elapsed_seconds;
-      return res.status(429).json({
-        success: false,
-        message: `Please wait ${waitTime} seconds before requesting a new OTP.`,
-        remainingSeconds: waitTime
-      });
+    if (recentOtp && recentOtp.created_at) {
+      const elapsedSeconds = Math.floor((Date.now() - new Date(recentOtp.created_at).getTime()) / 1000);
+      if (elapsedSeconds < RESEND_COOLDOWN_SECONDS) {
+        const waitTime = RESEND_COOLDOWN_SECONDS - elapsedSeconds;
+        return res.status(429).json({
+          success: false,
+          message: `Please wait ${waitTime} seconds before requesting a new OTP.`,
+          remainingSeconds: waitTime
+        });
+      }
     }
 
     // Generate cryptographically secure 6-digit OTP
@@ -264,18 +391,17 @@ app.post('/api/otp/send', otpSendLimiter, async (req, res) => {
       deliveryChannel = 'sms';
     }
 
-    // Save to database only after the message is accepted by the SMTP server
-    await pool.query(
-      `INSERT INTO otp_verifications (email, phone, otp_hash, purpose, reference_no, expires_at)
-       VALUES ($1, $2, $3, $4, $5, NOW() + INTERVAL '5 minutes')`,
-      [
-        cleanEmail || null,
-        cleanPhone || null,
-        otpHash,
-        purpose,
-        cleanRef
-      ]
-    );
+    // Save to Supabase database only after the message is accepted by the SMTP/SMS provider
+    const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString();
+    const { error: insertOtpError } = await supabase.from('otp_verifications').insert({
+      email: cleanEmail || null,
+      phone: cleanPhone || null,
+      otp_hash: otpHash,
+      purpose,
+      reference_no: cleanRef || null,
+      expires_at: expiresAt
+    });
+    assertNoDbError(insertOtpError, 'Failed to store OTP record');
 
     return res.json({
       success: true,
@@ -312,30 +438,22 @@ app.post('/api/otp/verify', otpVerifyLimiter, async (req, res) => {
     }
 
     const cleanOtp = otp.trim();
-    const pool = await getPool();
+    const supabase = await getSupabase();
     const identifier = cleanEmail || cleanPhone;
 
     // Query latest active unverified OTP for this identifier and purpose
-    const { rows } = await pool.query(
-      `SELECT id, otp_hash, attempts, max_attempts, reference_no, email, phone,
-              FLOOR(EXTRACT(EPOCH FROM (expires_at - NOW())))::int AS seconds_left
-       FROM otp_verifications
-       WHERE (
-         ($1::text IS NOT NULL AND email = $1::text)
-         OR ($2::text IS NOT NULL AND phone = $2::text)
-       ) AND purpose = $3 AND is_verified = FALSE AND expires_at > NOW()
-       ORDER BY id DESC LIMIT 1`,
-      [cleanEmail || null, cleanPhone || null, purpose]
-    );
+    const record = await findActiveOtpRecord(supabase, {
+      email: cleanEmail,
+      phone: cleanPhone,
+      purpose
+    });
 
-    if (rows.length === 0) {
+    if (!record) {
       return res.status(400).json({
         success: false,
         message: 'No active verification code found or code has expired (valid for 5 minutes). Please request a new OTP.'
       });
     }
-
-    const record = rows[0];
 
     // Check if maximum verification attempts reached
     if (record.attempts >= record.max_attempts) {
@@ -351,7 +469,11 @@ app.post('/api/otp/verify', otpVerifyLimiter, async (req, res) => {
 
     if (!isMatch) {
       const remainingAttempts = record.max_attempts - (record.attempts + 1);
-      await pool.query('UPDATE otp_verifications SET attempts = attempts + 1 WHERE id = $1', [record.id]);
+      const { error: attemptError } = await supabase
+        .from('otp_verifications')
+        .update({ attempts: record.attempts + 1 })
+        .eq('id', record.id);
+      assertNoDbError(attemptError, 'Failed to update OTP attempts');
 
       return res.status(400).json({
         success: false,
@@ -363,10 +485,15 @@ app.post('/api/otp/verify', otpVerifyLimiter, async (req, res) => {
 
     // Success: Generate cryptographically secure single-use verification token
     const verificationToken = generateVerificationToken();
-    await pool.query(
-      'UPDATE otp_verifications SET is_verified = TRUE, verification_token = $1, attempts = attempts + 1 WHERE id = $2',
-      [verificationToken, record.id]
-    );
+    const { error: verifyUpdateError } = await supabase
+      .from('otp_verifications')
+      .update({
+        is_verified: true,
+        verification_token: verificationToken,
+        attempts: record.attempts + 1
+      })
+      .eq('id', record.id);
+    assertNoDbError(verifyUpdateError, 'Failed to mark OTP verified');
 
     return res.json({
       success: true,
@@ -385,7 +512,7 @@ app.post('/api/otp/verify', otpVerifyLimiter, async (req, res) => {
 });
 
 /**
- * Submit Petition: Saves petition details to PostgreSQL only after successful OTP verification
+ * Submit Petition: Saves petition details to Supabase (mustafa_database) only after successful OTP verification
  */
 app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
   try {
@@ -421,24 +548,18 @@ app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
       return res.status(400).json({ success: false, message: 'Petition details must be between 10 and 2000 characters.' });
     }
 
-    const pool = await getPool();
+    const supabase = await getSupabase();
 
     // Verify token validity (must be for submit_petition or login, verified, and under 15 minutes old)
-    const { rows: tokenRecords } = await pool.query(
-      `SELECT id, email, phone FROM otp_verifications
-       WHERE verification_token = $1
-         AND (
-           ($2::text IS NOT NULL AND email = $2::text)
-           OR ($3::text IS NOT NULL AND phone = $3::text)
-         )
-         AND purpose IN ('submit_petition', 'login')
-         AND is_verified = TRUE
-         AND EXTRACT(EPOCH FROM (NOW() - created_at)) / 60 <= 15
-       LIMIT 1`,
-      [verificationToken, cleanEmail || null, cleanPhone || null]
-    );
+    const tokenRecord = await verifyOtpSessionToken(supabase, {
+      verificationToken,
+      email: cleanEmail,
+      phone: cleanPhone,
+      purposes: ['submit_petition', 'login'],
+      maxAgeMinutes: 15
+    });
 
-    if (tokenRecords.length === 0) {
+    if (!tokenRecord) {
       return res.status(403).json({
         success: false,
         message: 'Verification session expired or invalid. Please verify your email again.'
@@ -446,41 +567,21 @@ app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
     }
 
     // Invalidate the token immediately to prevent replay submissions
-    await pool.query('UPDATE otp_verifications SET verification_token = NULL WHERE id = $1', [tokenRecords[0].id]);
+    const { error: clearTokenError } = await supabase
+      .from('otp_verifications')
+      .update({ verification_token: null })
+      .eq('id', tokenRecord.id);
+    assertNoDbError(clearTokenError, 'Failed to invalidate verification token');
 
     // Upsert petitioner
     const cleanName = name.trim();
     const cleanConstituency = constituency ? constituency.trim() : 'Madurai Central';
-
-    // Find existing petitioner by email or phone
-    const { rows: existingPetitioner } = await pool.query(
-      `SELECT id FROM petitioners
-       WHERE ($1::text IS NOT NULL AND LOWER(email) = LOWER($1::text))
-          OR ($2::text IS NOT NULL AND phone = $2::text)
-       LIMIT 1`,
-      [cleanEmail || null, cleanPhone || null]
-    );
-
-    let petitionerId;
-    if (existingPetitioner.length > 0) {
-      petitionerId = existingPetitioner[0].id;
-      await pool.query(
-        `UPDATE petitioners
-         SET name = $1,
-             email = COALESCE($2, email),
-             phone = COALESCE($3, phone),
-             constituency = $4,
-             updated_at = NOW()
-         WHERE id = $5`,
-        [cleanName, cleanEmail || null, cleanPhone || null, cleanConstituency, petitionerId]
-      );
-    } else {
-      const { rows: insertRows } = await pool.query(
-        'INSERT INTO petitioners (email, phone, name, constituency) VALUES ($1, $2, $3, $4) RETURNING id',
-        [cleanEmail || null, cleanPhone || null, cleanName, cleanConstituency]
-      );
-      petitionerId = insertRows[0].id;
-    }
+    const petitionerId = await upsertPetitioner(supabase, {
+      email: cleanEmail,
+      phone: cleanPhone,
+      name: cleanName,
+      constituency: cleanConstituency
+    });
 
     // Generate unique petition reference number: VMS-YYMM-XXXXXX
     const dateObj = new Date();
@@ -532,30 +633,42 @@ app.post('/api/petitions/submit', petitionActionLimiter, async (req, res) => {
       }
     }
 
-    // Insert petition
-    const { rows: petitionRows } = await pool.query(
-      `INSERT INTO petitions (
-        reference_no, petitioner_id, email, phone, subject, description,
-        category, department, status,
-        attachment_name, attachment_type, attachment_data,
-        voice_attachment_name, voice_attachment_type, voice_attachment_data
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'Received', $9, $10, $11, $12, $13, $14)
-      RETURNING id`,
-      [
-        referenceNo, petitionerId, cleanEmail || null, cleanPhone || null, cleanSubject, cleanDetails, cleanCategory, cleanDepartment,
-        cleanAttachmentName, cleanAttachmentType, cleanAttachmentData,
-        cleanVoiceAttachmentName, cleanVoiceAttachmentType, cleanVoiceAttachmentData
-      ]
-    );
+    // Insert petition into Supabase (mustafa_database)
+    const { data: insertedPetition, error: insertPetitionError } = await supabase
+      .from('petitions')
+      .insert({
+        reference_no: referenceNo,
+        petitioner_id: petitionerId,
+        email: cleanEmail || null,
+        phone: cleanPhone || null,
+        subject: cleanSubject,
+        description: cleanDetails,
+        category: cleanCategory,
+        department: cleanDepartment,
+        status: 'Received',
+        attachment_name: cleanAttachmentName,
+        attachment_type: cleanAttachmentType,
+        attachment_data: cleanAttachmentData,
+        voice_attachment_name: cleanVoiceAttachmentName,
+        voice_attachment_type: cleanVoiceAttachmentType,
+        voice_attachment_data: cleanVoiceAttachmentData
+      })
+      .select('id')
+      .single();
+    assertNoDbError(insertPetitionError, 'Failed to save petition');
 
-    const petitionId = petitionRows[0].id;
+    const petitionId = insertedPetition.id;
 
     // Record initial status in status history
-    await pool.query(
-      `INSERT INTO petition_status_history (petition_id, status, comments, updated_by)
-       VALUES ($1, 'Received', 'Petition registered successfully via Citizen Portal.', 'Constituency Office')`,
-      [petitionId]
-    );
+    const { error: historyError } = await supabase
+      .from('petition_status_history')
+      .insert({
+        petition_id: petitionId,
+        status: 'Received',
+        comments: 'Petition registered successfully via Citizen Portal.',
+        updated_by: 'Constituency Office'
+      });
+    assertNoDbError(historyError, 'Failed to create petition history');
 
     // Automatically send full petition notification ONLY to ironkyle007@gmail.com immediately after database storage
     // Does NOT send notification to petition submitter, per requirement
@@ -638,24 +751,18 @@ app.post('/api/petitions/track', petitionActionLimiter, async (req, res) => {
     if (!cleanRef) {
       return res.status(400).json({ success: false, message: 'Valid petition reference number is required.' });
     }
-    const pool = await getPool();
+    const supabase = await getSupabase();
 
     // Verify token validity for tracking
-    const { rows: tokenRecords } = await pool.query(
-      `SELECT id FROM otp_verifications
-       WHERE verification_token = $1
-         AND (
-           ($2::text IS NOT NULL AND email = $2::text)
-           OR ($3::text IS NOT NULL AND phone = $3::text)
-         )
-         AND purpose IN ('track_petition', 'login')
-         AND is_verified = TRUE
-         AND EXTRACT(EPOCH FROM (NOW() - created_at)) / 60 <= 30
-       LIMIT 1`,
-      [verificationToken, cleanEmail || null, cleanPhone || null]
-    );
+    const tokenRecord = await verifyOtpSessionToken(supabase, {
+      verificationToken,
+      email: cleanEmail,
+      phone: cleanPhone,
+      purposes: ['track_petition', 'login'],
+      maxAgeMinutes: 30
+    });
 
-    if (tokenRecords.length === 0) {
+    if (!tokenRecord) {
       return res.status(403).json({
         success: false,
         message: 'Tracking session expired or unauthorized. Please verify your email again.'
@@ -663,45 +770,33 @@ app.post('/api/petitions/track', petitionActionLimiter, async (req, res) => {
     }
 
     // Query petition and petitioner details
-    let matchQuery = `
-      SELECT p.id, p.reference_no, p.subject, p.description, p.category, COALESCE(p.department, 'General Administration') AS department, p.status,
-             p.admin_notes, p.created_at, p.updated_at, p.email, p.phone,
-             p.attachment_name, p.attachment_type, p.attachment_data,
-             p.voice_attachment_name, p.voice_attachment_type, p.voice_attachment_data,
-             c.name AS petitioner_name, c.constituency
-      FROM petitions p
-      JOIN petitioners c ON p.petitioner_id = c.id
-      WHERE LOWER(p.reference_no) = LOWER($1)
-    `;
-    const matchParams = [cleanRef];
+    const petition = await findPetitionByRefAndIdentity(supabase, {
+      referenceNo: cleanRef,
+      email: cleanEmail,
+      phone: cleanPhone,
+      selectColumns: `
+        id, reference_no, subject, description, category, department, status,
+        admin_notes, created_at, updated_at, email, phone,
+        attachment_name, attachment_type, attachment_data,
+        voice_attachment_name, voice_attachment_type, voice_attachment_data,
+        petitioners ( name, email, phone, constituency )
+      `
+    });
 
-    if (cleanEmail) {
-      matchQuery += ` AND (LOWER(COALESCE(p.email, '')) = LOWER($2) OR LOWER(COALESCE(c.email, '')) = LOWER($2))`;
-      matchParams.push(cleanEmail);
-    } else if (cleanPhone) {
-      matchQuery += ` AND (p.phone = $2 OR c.phone = $2)`;
-      matchParams.push(cleanPhone);
-    }
-
-    const { rows: petitions } = await pool.query(matchQuery + ' LIMIT 1', matchParams);
-
-    if (petitions.length === 0) {
+    if (!petition) {
       return res.status(404).json({
         success: false,
         message: `No record found for reference number "${cleanRef}" registered to this account.`
       });
     }
 
-    const petition = petitions[0];
-
     // Query status history timeline
-    const { rows: history } = await pool.query(
-      `SELECT id, status, comments, updated_by, created_at
-       FROM petition_status_history
-       WHERE petition_id = $1
-       ORDER BY created_at ASC`,
-      [petition.id]
-    );
+    const { data: history, error: historyError } = await supabase
+      .from('petition_status_history')
+      .select('id, status, comments, updated_by, created_at')
+      .eq('petition_id', petition.id)
+      .order('created_at', { ascending: true });
+    assertNoDbError(historyError, 'Failed to query status history');
 
     return res.json({
       success: true,
@@ -715,8 +810,8 @@ app.post('/api/petitions/track', petitionActionLimiter, async (req, res) => {
         adminNotes: petition.admin_notes,
         createdAt: petition.created_at,
         updatedAt: petition.updated_at,
-        petitionerName: petition.petitioner_name,
-        constituency: petition.constituency,
+        petitionerName: petition.petitioners?.name || 'Citizen',
+        constituency: petition.petitioners?.constituency || 'Madurai Central',
         maskedEmail: petition.email ? maskEmail(petition.email) : null,
         maskedPhone: petition.phone ? `+91 ******${petition.phone.slice(-4)}` : null,
         attachmentName: petition.attachment_name || null,
@@ -725,7 +820,7 @@ app.post('/api/petitions/track', petitionActionLimiter, async (req, res) => {
         voiceAttachmentName: petition.voice_attachment_name || null,
         voiceAttachmentType: petition.voice_attachment_type || null,
         voiceAttachmentData: petition.voice_attachment_data || null,
-        history: history.map((item) => ({
+        history: (history || []).map((item) => ({
           status: item.status,
           comments: item.comments,
           updatedBy: item.updated_by,
@@ -754,29 +849,53 @@ app.post('/api/citizen/my-petitions', petitionActionLimiter, async (req, res) =>
       return res.status(401).json({ success: false, message: 'Authentication required.' });
     }
 
-    const pool = await getPool();
-    const { rows: tokenRecords } = await pool.query(
-      `SELECT id FROM otp_verifications
-       WHERE verification_token = $1 AND email = $2
-         AND is_verified = TRUE
-         AND EXTRACT(EPOCH FROM (NOW() - created_at)) / 60 <= 60
-       LIMIT 1`,
-      [verificationToken, cleanEmail]
-    );
+    const supabase = await getSupabase();
+    const tokenRecord = await verifyOtpSessionToken(supabase, {
+      verificationToken,
+      email: cleanEmail,
+      phone: null,
+      purposes: ['login', 'submit_petition', 'track_petition'],
+      maxAgeMinutes: 60
+    });
 
-    if (tokenRecords.length === 0) {
+    if (!tokenRecord) {
       return res.status(403).json({ success: false, message: 'Session expired. Please log in again.' });
     }
 
-    const { rows: petitions } = await pool.query(
-      `SELECT p.reference_no, p.subject, p.category, COALESCE(p.department, 'General Administration') AS department, p.status, p.created_at, p.attachment_name
-       FROM petitions p
-       LEFT JOIN petitioners c ON p.petitioner_id = c.id
-       WHERE LOWER(COALESCE(p.email, '')) = LOWER($1)
-          OR LOWER(COALESCE(c.email, '')) = LOWER($1)
-       ORDER BY p.id DESC`,
-      [cleanEmail]
-    );
+    const { data: petitionsByEmail, error: pEmailErr } = await supabase
+      .from('petitions')
+      .select('id, reference_no, subject, category, department, status, created_at, attachment_name')
+      .ilike('email', cleanEmail)
+      .order('id', { ascending: false });
+    assertNoDbError(pEmailErr, 'Failed to load citizen petitions by email');
+
+    const { data: matchingPetitioners, error: cEmailErr } = await supabase
+      .from('petitioners')
+      .select('id')
+      .ilike('email', cleanEmail);
+    assertNoDbError(cEmailErr, 'Failed to look up citizen profile');
+
+    let combined = [...(petitionsByEmail || [])];
+    const petitionerIds = (matchingPetitioners || []).map((c) => c.id);
+    if (petitionerIds.length > 0) {
+      const { data: petitionsByPetitioner, error: pCidErr } = await supabase
+        .from('petitions')
+        .select('id, reference_no, subject, category, department, status, created_at, attachment_name')
+        .in('petitioner_id', petitionerIds)
+        .order('id', { ascending: false });
+      assertNoDbError(pCidErr, 'Failed to load citizen petitions by profile');
+
+      const seenIds = new Set(combined.map((p) => p.id));
+      for (const row of petitionsByPetitioner || []) {
+        if (!seenIds.has(row.id)) {
+          seenIds.add(row.id);
+          combined.push(row);
+        }
+      }
+    }
+
+    combined.sort((a, b) => b.id - a.id);
+    const petitions = combined;
 
     return res.json({
       success: true,
@@ -915,33 +1034,54 @@ app.get('/api/admin/verify', requireAdminAuth, (req, res) => {
  */
 app.get('/api/admin/petitions', requireAdminAuth, async (req, res) => {
   try {
-    const pool = await getPool();
-    const { rows } = await pool.query(`
-      SELECT 
-        p.id,
-        p.reference_no,
-        p.subject,
-        p.description,
-        p.category,
-        COALESCE(p.department, 'General Administration') AS department,
-        p.status,
-        p.admin_notes,
-        p.attachment_name,
-        p.attachment_type,
-        CASE WHEN (p.attachment_data IS NOT NULL AND LENGTH(p.attachment_data) > 0) OR (p.attachment_name IS NOT NULL AND LENGTH(p.attachment_name) > 0) THEN TRUE ELSE FALSE END AS has_attachment,
-        p.voice_attachment_name,
-        p.voice_attachment_type,
-        CASE WHEN (p.voice_attachment_data IS NOT NULL AND LENGTH(p.voice_attachment_data) > 0) OR (p.voice_attachment_name IS NOT NULL AND LENGTH(p.voice_attachment_name) > 0) THEN TRUE ELSE FALSE END AS has_voice_attachment,
-        p.created_at,
-        p.updated_at,
-        COALESCE(c.name, 'பொதுமக்கள்') AS petitioner_name,
-        COALESCE(p.phone, c.phone, '') AS petitioner_phone,
-        COALESCE(p.email, c.email, '') AS petitioner_email,
-        COALESCE(c.constituency, 'மதுரை மத்தியம்') AS constituency
-      FROM petitions p
-      LEFT JOIN petitioners c ON p.petitioner_id = c.id
-      ORDER BY p.id DESC
-    `);
+    const supabase = await getSupabase();
+    const { data: petitionRows, error } = await supabase
+      .from('petitions')
+      .select(`
+        id,
+        reference_no,
+        subject,
+        description,
+        category,
+        department,
+        status,
+        admin_notes,
+        attachment_name,
+        attachment_type,
+        voice_attachment_name,
+        voice_attachment_type,
+        created_at,
+        updated_at,
+        email,
+        phone,
+        petitioners ( name, phone, email, constituency )
+      `)
+      .order('id', { ascending: false });
+
+    assertNoDbError(error, 'Failed to fetch admin petitions');
+
+    const rows = (petitionRows || []).map((p) => ({
+      id: p.id,
+      reference_no: p.reference_no,
+      subject: p.subject,
+      description: p.description,
+      category: p.category,
+      department: p.department || 'General Administration',
+      status: p.status,
+      admin_notes: p.admin_notes,
+      attachment_name: p.attachment_name,
+      attachment_type: p.attachment_type,
+      has_attachment: Boolean(p.attachment_name),
+      voice_attachment_name: p.voice_attachment_name,
+      voice_attachment_type: p.voice_attachment_type,
+      has_voice_attachment: Boolean(p.voice_attachment_name),
+      created_at: p.created_at,
+      updated_at: p.updated_at,
+      petitioner_name: p.petitioners?.name || 'பொதுமக்கள்',
+      petitioner_phone: p.phone || p.petitioners?.phone || '',
+      petitioner_email: p.email || p.petitioners?.email || '',
+      constituency: p.petitioners?.constituency || 'மதுரை மத்தியம்'
+    }));
 
     const stats = {
       total: rows.length,
@@ -1005,50 +1145,72 @@ app.get('/api/admin/petitions/:id', requireAdminAuth, async (req, res) => {
       return res.status(400).json({ success: false, message: 'செல்லுபடியாகாத மனு எண்.' });
     }
 
-    const pool = await getPool();
-    const { rows } = await pool.query(
-      `SELECT 
-        p.id,
-        p.reference_no,
-        p.subject,
-        p.description,
-        p.category,
-        COALESCE(p.department, 'General Administration') AS department,
-        p.status,
-        p.admin_notes,
-        p.attachment_name,
-        p.attachment_type,
-        CASE WHEN (p.attachment_data IS NOT NULL AND LENGTH(p.attachment_data) > 0) OR (p.attachment_name IS NOT NULL AND LENGTH(p.attachment_name) > 0) THEN TRUE ELSE FALSE END AS has_attachment,
-        p.voice_attachment_name,
-        p.voice_attachment_type,
-        CASE WHEN (p.voice_attachment_data IS NOT NULL AND LENGTH(p.voice_attachment_data) > 0) OR (p.voice_attachment_name IS NOT NULL AND LENGTH(p.voice_attachment_name) > 0) THEN TRUE ELSE FALSE END AS has_voice_attachment,
-        p.created_at,
-        p.updated_at,
-        COALESCE(c.name, 'பொதுமக்கள்') AS petitioner_name,
-        COALESCE(p.phone, c.phone, '') AS petitioner_phone,
-        COALESCE(p.email, c.email, '') AS petitioner_email,
-        COALESCE(c.address, '') AS petitioner_address,
-        COALESCE(c.constituency, 'மதுரை மத்தியம்') AS constituency
-      FROM petitions p
-      LEFT JOIN petitioners c ON p.petitioner_id = c.id
-      WHERE p.id = $1
-      LIMIT 1`,
-      [petitionId]
-    );
+    const supabase = await getSupabase();
+    const { data: p, error } = await supabase
+      .from('petitions')
+      .select(`
+        id,
+        reference_no,
+        subject,
+        description,
+        category,
+        department,
+        status,
+        admin_notes,
+        attachment_name,
+        attachment_type,
+        voice_attachment_name,
+        voice_attachment_type,
+        created_at,
+        updated_at,
+        email,
+        phone,
+        petitioners ( name, phone, email, address, constituency )
+      `)
+      .eq('id', petitionId)
+      .maybeSingle();
 
-    if (rows.length === 0) {
+    assertNoDbError(error, 'Failed to fetch petition detail');
+
+    if (!p) {
       return res.status(404).json({ success: false, message: 'மனு காணப்படவில்லை.' });
     }
 
-    const { rows: history } = await pool.query(
-      `SELECT status, comments, updated_by, created_at FROM petition_status_history WHERE petition_id = $1 ORDER BY id ASC`,
-      [petitionId]
-    );
+    const petitionDetail = {
+      id: p.id,
+      reference_no: p.reference_no,
+      subject: p.subject,
+      description: p.description,
+      category: p.category,
+      department: p.department || 'General Administration',
+      status: p.status,
+      admin_notes: p.admin_notes,
+      attachment_name: p.attachment_name,
+      attachment_type: p.attachment_type,
+      has_attachment: Boolean(p.attachment_name),
+      voice_attachment_name: p.voice_attachment_name,
+      voice_attachment_type: p.voice_attachment_type,
+      has_voice_attachment: Boolean(p.voice_attachment_name),
+      created_at: p.created_at,
+      updated_at: p.updated_at,
+      petitioner_name: p.petitioners?.name || 'பொதுமக்கள்',
+      petitioner_phone: p.phone || p.petitioners?.phone || '',
+      petitioner_email: p.email || p.petitioners?.email || '',
+      petitioner_address: p.petitioners?.address || '',
+      constituency: p.petitioners?.constituency || 'மதுரை மத்தியம்'
+    };
+
+    const { data: history, error: historyError } = await supabase
+      .from('petition_status_history')
+      .select('status, comments, updated_by, created_at')
+      .eq('petition_id', petitionId)
+      .order('id', { ascending: true });
+    assertNoDbError(historyError, 'Failed to fetch petition history');
 
     return res.json({
       success: true,
-      petition: rows[0],
-      history: history.map((h) => ({
+      petition: petitionDetail,
+      history: (history || []).map((h) => ({
         status: h.status,
         comments: h.comments,
         updatedBy: h.updated_by,
@@ -1067,19 +1229,21 @@ app.get('/api/admin/petitions/:id', requireAdminAuth, async (req, res) => {
 app.get('/api/admin/petitions/:id/attachment', requireAdminAuth, async (req, res) => {
   try {
     const petitionId = parseInt(req.params.id, 10);
-    const pool = await getPool();
-    const { rows } = await pool.query(
-      `SELECT reference_no, attachment_name, attachment_type, attachment_data,
-              voice_attachment_name, voice_attachment_type, voice_attachment_data
-       FROM petitions WHERE id = $1 LIMIT 1`,
-      [petitionId]
-    );
+    const supabase = await getSupabase();
+    const { data: attRow, error } = await supabase
+      .from('petitions')
+      .select(`
+        reference_no, attachment_name, attachment_type, attachment_data,
+        voice_attachment_name, voice_attachment_type, voice_attachment_data
+      `)
+      .eq('id', petitionId)
+      .maybeSingle();
 
-    if (rows.length === 0 || (!rows[0].attachment_data && !rows[0].voice_attachment_data && !rows[0].attachment_name && !rows[0].voice_attachment_name)) {
+    assertNoDbError(error, 'Failed to fetch petition attachment');
+
+    if (!attRow || (!attRow.attachment_data && !attRow.voice_attachment_data && !attRow.attachment_name && !attRow.voice_attachment_name)) {
       return res.status(404).json({ success: false, message: 'இணைப்பு ஆவணம் எதுவும் இல்லை.' });
     }
-
-    const attRow = rows[0];
     const payload = {
       success: true,
       referenceNo: attRow.reference_no,
@@ -1136,31 +1300,45 @@ app.post('/api/admin/petitions/:id/update-status', requireAdminAuth, async (req,
 
     const cleanNotes = (adminNotes || '').trim();
     const cleanDept = (department || '').trim();
-    const pool = await getPool();
+    const supabase = await getSupabase();
 
-    const { rows: petCheck } = await pool.query('SELECT id, reference_no, email, subject, department FROM petitions WHERE id = $1 LIMIT 1', [petitionId]);
-    if (petCheck.length === 0) {
+    const { data: petition, error: petCheckErr } = await supabase
+      .from('petitions')
+      .select('id, reference_no, email, subject, department')
+      .eq('id', petitionId)
+      .maybeSingle();
+    assertNoDbError(petCheckErr, 'Failed to look up petition');
+
+    if (!petition) {
       return res.status(404).json({ success: false, message: 'மனு காணப்படவில்லை.' });
     }
 
-    const petition = petCheck[0];
-
     // Update main petition status, admin notes and department
-    await pool.query(
-      `UPDATE petitions SET status = $1, admin_notes = $2, department = COALESCE($3, department), updated_at = NOW() WHERE id = $4`,
-      [status, cleanNotes || null, cleanDept || null, petitionId]
-    );
+    const { error: updateError } = await supabase
+      .from('petitions')
+      .update({
+        status,
+        admin_notes: cleanNotes || null,
+        department: cleanDept || petition.department,
+        updated_at: new Date().toISOString()
+      })
+      .eq('id', petitionId);
+    assertNoDbError(updateError, 'Failed to update petition status');
 
     // Record into status timeline
-    const historyRemark = cleanNotes 
+    const historyRemark = cleanNotes
       ? (cleanDept ? `[துறை: ${cleanDept}] ${cleanNotes}` : cleanNotes)
       : (cleanDept ? `மனு "${cleanDept}" துறைக்கு ஒதுக்கப்பட்டது. நிலை: "${status}".` : `மனுவின் நிலை "${status}" என மாற்றப்பட்டது.`);
-    
-    await pool.query(
-      `INSERT INTO petition_status_history (petition_id, status, comments, updated_by)
-       VALUES ($1, $2, $3, 'வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்')`,
-      [petitionId, status, historyRemark]
-    );
+
+    const { error: insertHistoryError } = await supabase
+      .from('petition_status_history')
+      .insert({
+        petition_id: petitionId,
+        status,
+        comments: historyRemark,
+        updated_by: 'வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்'
+      });
+    assertNoDbError(insertHistoryError, 'Failed to record status history');
 
     return res.json({
       success: true,
@@ -1186,32 +1364,46 @@ app.post('/api/admin/petitions/:id/update-status', requireAdminAuth, async (req,
  */
 app.get('/api/admin/reports/summary', requireAdminAuth, async (req, res) => {
   try {
-    const pool = await getPool();
-    const { rows: deptCounts } = await pool.query(`
-      SELECT 
-        COALESCE(department, 'General Administration') AS department,
-        COUNT(*)::int AS total,
-        COALESCE(SUM(CASE WHEN status = 'Received' THEN 1 ELSE 0 END), 0)::int AS received,
-        COALESCE(SUM(CASE WHEN status = 'Under Review' THEN 1 ELSE 0 END), 0)::int AS "underReview",
-        COALESCE(SUM(CASE WHEN status = 'In Progress' THEN 1 ELSE 0 END), 0)::int AS "inProgress",
-        COALESCE(SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END), 0)::int AS resolved,
-        COALESCE(SUM(CASE WHEN status = 'Rejected' THEN 1 ELSE 0 END), 0)::int AS rejected
-      FROM petitions
-      GROUP BY COALESCE(department, 'General Administration')
-      ORDER BY total DESC
-    `);
+    const supabase = await getSupabase();
+    const { data: petitions, error } = await supabase
+      .from('petitions')
+      .select('department, status');
+    assertNoDbError(error, 'Failed to fetch reports summary');
 
-    const { rows: totalRows } = await pool.query(`
-      SELECT 
-        COUNT(*)::int AS total,
-        COALESCE(SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END), 0)::int AS "totalResolved"
-      FROM petitions
-    `);
+    const deptMap = new Map();
+    let total = 0;
+    let totalResolved = 0;
+
+    for (const p of petitions || []) {
+      total++;
+      if (p.status === 'Resolved') totalResolved++;
+      const dept = p.department || 'General Administration';
+      if (!deptMap.has(dept)) {
+        deptMap.set(dept, {
+          department: dept,
+          total: 0,
+          received: 0,
+          underReview: 0,
+          inProgress: 0,
+          resolved: 0,
+          rejected: 0
+        });
+      }
+      const entry = deptMap.get(dept);
+      entry.total++;
+      if (p.status === 'Received') entry.received++;
+      else if (p.status === 'Under Review') entry.underReview++;
+      else if (p.status === 'In Progress') entry.inProgress++;
+      else if (p.status === 'Resolved') entry.resolved++;
+      else if (p.status === 'Rejected') entry.rejected++;
+    }
+
+    const deptCounts = Array.from(deptMap.values()).sort((a, b) => b.total - a.total);
 
     return res.json({
       success: true,
       departmentStats: deptCounts,
-      overall: totalRows[0] || { total: 0, totalResolved: 0 }
+      overall: { total, totalResolved }
     });
   } catch (error) {
     console.error('[Admin Reports Summary Error]:', error.message);
@@ -1224,24 +1416,37 @@ app.get('/api/admin/reports/summary', requireAdminAuth, async (req, res) => {
  */
 app.get('/api/admin/reports/csv', requireAdminAuth, async (req, res) => {
   try {
-    const pool = await getPool();
-    const { rows } = await pool.query(`
-      SELECT 
-        p.reference_no,
-        p.created_at,
-        COALESCE(c.name, 'பொதுமக்கள்') AS petitioner_name,
-        COALESCE(p.phone, c.phone, '') AS phone,
-        COALESCE(p.email, c.email, '') AS email,
-        COALESCE(c.constituency, 'மதுரை மத்தியம்') AS constituency,
-        p.subject,
-        p.category,
-        COALESCE(p.department, 'General Administration') AS department,
-        p.status,
-        COALESCE(p.admin_notes, '') AS admin_notes
-      FROM petitions p
-      LEFT JOIN petitioners c ON p.petitioner_id = c.id
-      ORDER BY p.id DESC
-    `);
+    const supabase = await getSupabase();
+    const { data: petitionRows, error } = await supabase
+      .from('petitions')
+      .select(`
+        reference_no,
+        created_at,
+        phone,
+        email,
+        subject,
+        category,
+        department,
+        status,
+        admin_notes,
+        petitioners ( name, phone, email, constituency )
+      `)
+      .order('id', { ascending: false });
+    assertNoDbError(error, 'Failed to export petitions CSV');
+
+    const rows = (petitionRows || []).map((p) => ({
+      reference_no: p.reference_no,
+      created_at: p.created_at,
+      petitioner_name: p.petitioners?.name || 'பொதுமக்கள்',
+      phone: p.phone || p.petitioners?.phone || '',
+      email: p.email || p.petitioners?.email || '',
+      constituency: p.petitioners?.constituency || 'மதுரை மத்தியம்',
+      subject: p.subject,
+      category: p.category,
+      department: p.department || 'General Administration',
+      status: p.status,
+      admin_notes: p.admin_notes || ''
+    }));
 
     const headers = ['Reference No', 'Date', 'Petitioner Name', 'Phone', 'Email', 'Constituency', 'Subject', 'Category', 'Department', 'Status', 'Admin Remarks'];
     const csvRows = [headers.join(',')];

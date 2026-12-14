@@ -482,7 +482,7 @@ export default function PoliticalPage() {
     verifyAndTrack: "Verify & View Status",
     sendOtpToTrack: "Send OTP to Track",
     copyRef: "Copy", copied: "Copied!",
-    petitionSaved: "Your petition has been recorded in PostgreSQL and forwarded to the constituency office.",
+    petitionSaved: "Your petition has been recorded in Supabase (mustafa_database) and forwarded to the constituency office.",
     petitionTimeline: "Status Update Timeline", submittedOn: "Submitted on",
     securityVerificationNote: "For security, a 6-digit OTP will be sent to the registered email address via Gmail SMTP before tracking details are displayed.",
     loginTitle: "Citizen Portal Login", loginText: "Enter your email address to sign in with a secure Gmail SMTP one-time verification code.",

@@ -10,8 +10,12 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: DATABASE_URL
+      - key: SUPABASE_URL
         sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_DB_NAME
+        value: mustafa_database
       - key: OTP_SECRET
         sync: false
       - key: SMTP_HOST

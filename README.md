@@ -13,12 +13,12 @@ Official portal of **V.M.S. Mustafa (Madhar Badhurudeen)**, Member of the Legisl
   - Gmail SMTP STARTTLS email delivery.
   - Cryptographically secure 6-digit OTPs hashed with HMAC-SHA256 (no plaintext OTPs stored).
   - 5-minute expiry, 60-second cooldown, brute-force protection (max 5 attempts), and single-use tokens.
-- **PostgreSQL Database**: Persistent storage for petitions, citizen records, and audit timelines (compatible with Supabase and Render PostgreSQL via `DATABASE_URL`).
+- **Supabase Database (`mustafa_database`)**: Cloud persistence via `@supabase/supabase-js` for petitions, citizen records, OTP verification, and audit timelines.
 
 ## Tech Stack
 - **Frontend**: React 18, Vite 5, Vanilla CSS, Lucide React icons, Leaflet
 - **Backend**: Node.js, Express 5, Nodemailer (Gmail SMTP STARTTLS on port 587)
-- **Database**: PostgreSQL (`pg`)
+- **Database**: Supabase (`mustafa_database` via `@supabase/supabase-js`)
 
 ## Running Locally
 
@@ -29,7 +29,7 @@ Official portal of **V.M.S. Mustafa (Madhar Badhurudeen)**, Member of the Legisl
 
 2. **Configure Environment Variables**:
    Copy `.env.example` to `.env` and configure:
-   - PostgreSQL connection string (`DATABASE_URL`) or individual `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
+   - Supabase credentials (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_DB_NAME=mustafa_database`) and run `supabase/schema.sql` in your Supabase SQL Editor
    - Gmail SMTP credentials (`SMTP_USER`, `SMTP_APP_PASSWORD`)
 
 3. **Start Development Environment**:
