@@ -139,7 +139,7 @@ const rawStories = [
     title: "Madurai Central: MLA V.M.S. Mustafa Leads Welfare Aid & Civic Amenity Drives Across Thathaneri, Ashok Nagar & Arappalayam",
     tamil: "மதுரை மத்தியம்: தத்தனேரி, அசோக் நகர் மற்றும் ஆரப்பாளையம் பகுதிகளில் நலத்திட்ட உதவிகள் & அடிப்படை வசதிகள் ஆய்வு — வி.எம்.எஸ். முஸ்தபா",
     summary: "MLA V.M.S. Mustafa (Madhar Badhurudeen) inspected civic infrastructure and distributed public welfare assistance across Thathaneri, Ashok Nagar, Arappalayam, and surrounding Madurai Central wards, addressing drinking water, drainage, and street-level needs directly with residents.",
-    summaryTamil: "மதுரை மத்திய தொகுதிக்குட்பட்ட தத்தனேரி, அசோக் நகர், ஆரப்பாளையம் உள்ளிட்ட வார்டுகளில் சட்டமன்ற உறுப்பினர் வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்) அவர்கள் நேரில் கள ஆய்வு மேற்கொண்டு, பொதுமக்களுக்கு நலத்திட்ட உதவிகளை வழங்கி அடிப்படை வசதிகளைச் சீரமைக்க நடவடிக்கை எடுத்தார்.",
+    summaryTamil: "மதுரை மத்திய தொகுதிக்குட்பட்ட தத்தனேரி, அசோக் நகர், ஆரப்பாளையம் உள்ளிட்ட வார்டுகளில் சட்டமன்ற உறுப்பினர் மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா அவர்கள் நேரில் கள ஆய்வு மேற்கொண்டு, பொதுமக்களுக்கு நலத்திட்ட உதவிகளை வழங்கி அடிப்படை வசதிகளைச் சீரமைக்க நடவடிக்கை எடுத்தார்.",
     image: null,
     photos: [],
     instagramUrl: "https://www.instagram.com/vms_mustafa_mla/",
@@ -157,7 +157,7 @@ const rawStories = [
     title: "17th Tamil Nadu Legislative Assembly: V.M.S. Mustafa Participates in Inaugural Session Representing Madurai Central",
     tamil: "17-வது தமிழ்நாடு சட்டமன்ற முதல் கூட்டத்தொடர்: மதுரை மத்திய தொகுதி சார்பில் பங்கேற்றார் MLA வி.எம்.எஸ். முஸ்தபா",
     summary: "After taking oath as a Member of the 17th Tamil Nadu Legislative Assembly in May 2026, Madurai Central MLA V.M.S. Mustafa (Madhar Badhurudeen) participated in the Assembly session on 18 June 2026 to voice civic, commercial, and infrastructure priorities for Madurai Central.",
-    summaryTamil: "2026 மே மாதம் 17-வது தமிழ்நாடு சட்டமன்ற உறுப்பினராகப் பதவியேற்றதைத் தொடர்ந்து, ஜூன் 18, 2026 அன்று நடைபெற்ற முதல் சட்டமன்றக் கூட்டத்தொடரில் மதுரை மத்திய தொகுதி மக்களின் குரலாக MLA வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்) பங்கேற்றார்.",
+    summaryTamil: "2026 மே மாதம் 17-வது தமிழ்நாடு சட்டமன்ற உறுப்பினராகப் பதவியேற்றதைத் தொடர்ந்து, ஜூன் 18, 2026 அன்று நடைபெற்ற முதல் சட்டமன்றக் கூட்டத்தொடரில் மதுரை மத்திய தொகுதி மக்களின் குரலாக MLA மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா பங்கேற்றார்.",
     image: null,
     photos: [],
     alt: "V.M.S. Mustafa representing Madurai Central in the 17th Tamil Nadu Legislative Assembly",
@@ -174,7 +174,7 @@ const rawStories = [
     title: "Historic People’s Mandate in Madurai Central: V.M.S. Mustafa (TVK) Wins with 63,414 Votes & 19,128-Vote Margin",
     tamil: "மதுரை மத்திய தொகுதியில் வரலாற்றுச் சிறப்புமிக்க வெற்றி: 63,414 வாக்குகள் பெற்று 19,128 வாக்குகள் வித்தியாசத்தில் வென்றார் வி.எம்.எஸ். முஸ்தபா (TVK)",
     summary: "In the 2026 Tamil Nadu Legislative Assembly election for Madurai Central, Tamilaga Vettri Kazhagam (TVK) candidate V.M.S. Mustafa (Madhar Badhurudeen) secured 63,414 votes (42.7%) out of 1,48,586 votes polled, winning by a decisive margin of 19,128 votes.",
-    summaryTamil: "2026 தமிழ்நாடு சட்டமன்றத் தேர்தலில் மதுரை மத்திய தொகுதியில் தமிழக வெற்றிக் கழகம் (TVK) சார்பில் போட்டியிட்ட வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்) 63,414 வாக்குகள் (42.7%) பெற்று, 19,128 வாக்குகள் வித்தியாசத்தில் மகத்தான வெற்றி பெற்றார்.",
+    summaryTamil: "2026 தமிழ்நாடு சட்டமன்றத் தேர்தலில் மதுரை மத்திய தொகுதியில் தமிழக வெற்றிக் கழகம் (TVK) சார்பில் போட்டியிட்ட மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா 63,414 வாக்குகள் (42.7%) பெற்று, 19,128 வாக்குகள் வித்தியாசத்தில் மகத்தான வெற்றி பெற்றார்.",
     image: null,
     photos: [],
     alt: "V.M.S. Mustafa greeting supporters and citizens of Madurai Central",
@@ -384,20 +384,20 @@ export default function PoliticalPage() {
   const [adminHistoryLoading, setAdminHistoryLoading] = useState(false);
   const [adminPetitionHistory, setAdminPetitionHistory] = useState([]);
   const tamil = language === "தமிழ்";
-  const credentials = tamil ? "வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்)" : "V.M.S. Mustafa (Madhar Badhurudeen)";
+  const credentials = tamil ? "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா" : "V.M.S. Mustafa (Madhar Badhurudeen)";
 
   const copy = tamil ? {
     nav: ["முகப்பு", "அறிமுகம்", "தொகுதிப் பணிகள்", "செய்திகள்", "காணொளிகள்", "தருணங்கள்", "எனது மனுக்கள்", "தொடர்பு"],
-    brandSubtitle: "பொதுச் சேவை · மதுரை மத்தியம்", homeLabel: "வி.எம்.எஸ். முஸ்தபா முகப்பு", navigationLabel: "முதன்மை வழிசெலுத்தல்", languageLabel: "மொழியைத் தேர்ந்தெடுக்கவும்", login: "உள்நுழைவு", getInTouch: "தொடர்புகொள்ள",
+    brandSubtitle: "பொதுச் சேவை · மதுரை மத்தியம்", homeLabel: "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா முகப்பு", navigationLabel: "முதன்மை வழிசெலுத்தல்", languageLabel: "மொழியைத் தேர்ந்தெடுக்கவும்", login: "உள்நுழைவு", getInTouch: "தொடர்புகொள்ள",
     government: "தமிழ்நாடு சட்டமன்றம்", heroTop: "மக்களின் குரல்.", heroBottom: "மக்களுக்கான சேவை.", ministerRole: "சட்டமன்ற உறுப்பினர் · மதுரை மத்திய தொகுதி", constituencyRole: "மாவட்டச் செயலாளர் · மதுரை மத்திய மாவட்டம் (TVK)", heroIntro: "மக்கள் நலன், வெளிப்படையான நிர்வாகம் மற்றும் மதுரை மத்திய தொகுதியின் அடிப்படை வளர்ச்சிக்கான அர்ப்பணிப்பு.", submit: "மனு அளிக்க", track: "மனுவின் நிலை", meet: "முஸ்தபாவை அறிய", values: "மக்களின் குரல் · மக்கள் சேவை · தமிழ்நாடு", scroll: "மேலும் காண கீழே செல்லவும்", scrollAbout: "அறிமுகப் பகுதிக்குச் செல்லவும்",
     roleGovernment: "தமிழ்நாடு சட்டமன்றம்", minister: "மதுரை மத்திய தொகுதி உறுப்பினர்", legislature: "சட்டமன்றத் தொகுதி", constituency: "17-வது சட்டமன்றம் · 63,414 வாக்குகள்", party: "தமிழக வெற்றிக் கழகம்", jointSecretary: "மதுரை மத்திய மாவட்டச் செயலாளர்",
-    aboutIndex: "01 / அறிமுகம்", imageAlt: "பொதுமக்களைச் சந்திக்கும் வி.எம்.எஸ். முஸ்தபா", peopleFirst: "மக்கள்\nமுதலில்", imageNote: "கேட்டு, சேவை செய்து, ஒன்றாக முன்னேறுவதற்கான அர்ப்பணிப்பு.", aboutEyebrow: "பொதுச் சேவையில் ஒரு பயணம்", aboutTop: "மக்களை மையமாகக் கொண்ட", aboutBottom: "தலைமை.", aboutLead: "வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்), மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினராகவும் தமிழக வெற்றிக் கழகத்தின் மதுரை மத்திய மாவட்டச் செயலாளராகவும் மக்களுக்கான பொதுச் சேவையில் ஈடுபட்டு வருகிறார்.", aboutBody: "தூய பொதுவாழ்க்கை மற்றும் மக்கள் நலன் சார்ந்த அணுகுமுறையுடன், தத்தனேரி, அசோக் நகர், ஆரப்பாளையம், சிம்மக்கல், எஸ்.எஸ். காலனி மற்றும் எல்லீஸ் நகர் உள்ளிட்ட அனைத்து வார்டுகளிலும் அடிப்படை வசதிகளை வலுப்படுத்தி, பொதுமக்களின் தேவைகளை உடனுக்குடன் நிறைவேற்றுவதில் கவனம் செலுத்துகிறார்.", education: "கல்வி", computerScience: "10th Pass", lawDegree: "School", criminology: "2001",
+    aboutIndex: "01 / அறிமுகம்", imageAlt: "பொதுமக்களைச் சந்திக்கும் மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா", peopleFirst: "மக்கள்\nமுதலில்", imageNote: "கேட்டு, சேவை செய்து, ஒன்றாக முன்னேறுவதற்கான அர்ப்பணிப்பு.", aboutEyebrow: "பொதுச் சேவையில் ஒரு பயணம்", aboutTop: "மக்களை மையமாகக் கொண்ட", aboutBottom: "தலைமை.", aboutLead: "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா, மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினராகவும் தமிழக வெற்றிக் கழகத்தின் மதுரை மத்திய மாவட்டச் செயலாளராகவும் மக்களுக்கான பொதுச் சேவையில் ஈடுபட்டு வருகிறார்.", aboutBody: "தூய பொதுவாழ்க்கை மற்றும் மக்கள் நலன் சார்ந்த அணுகுமுறையுடன், தத்தனேரி, அசோக் நகர், ஆரப்பாளையம், சிம்மக்கல், எஸ்.எஸ். காலனி மற்றும் எல்லீஸ் நகர் உள்ளிட்ட அனைத்து வார்டுகளிலும் அடிப்படை வசதிகளை வலுப்படுத்தி, பொதுமக்களின் தேவைகளை உடனுக்குடன் நிறைவேற்றுவதில் கவனம் செலுத்துகிறார்.", education: "கல்வி", computerScience: "10th Pass", lawDegree: "School", criminology: "2001",
     workEyebrow: "தொகுதி வளர்ச்சிப் பணிகள்", workTop: "அடிப்படை வசதிகள்.", workBottom: "வளர்ச்சியை நோக்கி.", workIntro: "மதுரை மத்திய தொகுதியின் அனைத்து வார்டுகளிலும் குடிநீர், சாலை, சுகாதாரம் மற்றும் நலத்திட்டங்களை விரைந்து செயல்படுத்துதல்.", energy: "மக்கள் நலன் & அடிப்படை வசதிகள்", energyText: "தத்தனேரி, அசோக் நகர், ஆரப்பாளையம் உள்ளிட்ட பகுதிகளில் நலத்திட்ட உதவிகள், குடிநீர் மற்றும் தெருவிளக்கு வசதிகளை மேம்படுத்துதல்.", energyCaption: "மக்களைத் தேடி மக்கள் சேவை", law: "நகர்ப்புற உள்கட்டமைப்பு & வர்த்தகம்", lawText: "சிம்மக்கல், மாசி வீதிகள், எஸ்.எஸ். காலனி மற்றும் எல்லீஸ் நகர் பகுதிகளில் சாலை, வடிகால் மற்றும் வணிகப் பாதுகாப்பு வசதிகளை வலுப்படுத்துதல்.", lawCaption: "தூய்மை · பாதுகாப்பு · வளர்ச்சி", quote: "ஒவ்வொரு குடும்பத்தின் தேவையையும் உடனுக்குடன் தீர்ப்பதே உண்மையான மக்கள் சேவை.", quoteCaption: "மக்களை மையமாகக் கொண்ட தொகுதி நிர்வாகம்",
     newsEyebrow: "தொகுதியிலிருந்து", newsTitle: "செய்திகள் மற்றும்", newsBottom: "புதுப்பிப்புகள்.", publicUpdate: "பொதுச் செய்தி",
     videosEyebrow: "அதிகாரப்பூர்வ காணொளிகள்", videosTitle: "காணொளி", videosBottom: "பதிவுகள்.", videosBadge: "Instagram Reels & உரைகள்", watchVideo: "Instagram-ல் காண்க", watchOnYoutube: "YouTube-ல் காண", directHd: "நேரடி HD", closeVideo: "வீடியோவை மூடவும்",
     galleryEyebrow: "சமூகத்துடன்", galleryTitle: "சேவையின்", galleryBottom: "தருணங்கள்.",
     connectEyebrow: "தொடர்பில் இருங்கள்", connectTop: "பொதுச் சேவை", connectBottom: "ஒரு உரையாடலில் தொடங்குகிறது.", connectText: "மதுரை மத்திய தொகுதி வளர்ச்சிப் பணிகள், நலத்திட்டங்கள் மற்றும் நிகழ்வுகள் குறித்த உடனடிப் புதுப்பிப்புகளைப் பெறுங்கள்.", socialNames: ["பேஸ்புக்", "இன்ஸ்டாகிராம்", "எக்ஸ் / ட்விட்டர்"], footerRole: "மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர் · தமிழக வெற்றிக் கழகம்", backToTop: "மேலே செல்லவும்",
-    closePortal: "குடிமக்கள் சேவைப் பலகையை மூடவும்", portalKicker: "வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்",
+    closePortal: "குடிமக்கள் சேவைப் பலகையை மூடவும்", portalKicker: "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்",
     verifyTitle: "அடையாளத்தை உறுதிப்படுத்தவும்", verifyText: "குடிமக்கள் சேவையைப் பயன்படுத்த உங்கள் மின்னஞ்சலை உள்ளிடவும்.", mobileLabel: "கைபேசி எண்",
     emailLabel: "மின்னஞ்சல் முகவரி", emailPlaceholder: "பெயர்@gmail.com",
     sendOtp: "மின்னஞ்சல் OTP பெறுக", gmailSmtpNote: "உங்கள் மின்னஞ்சல் முகவரிக்கு 6 இலக்க சரிபார்ப்புக் குறியீடு (Gmail SMTP) அனுப்பப்படும்.",
@@ -566,9 +566,9 @@ export default function PoliticalPage() {
 
   useEffect(() => {
     document.documentElement.lang = tamil ? "ta" : "en";
-    document.title = tamil ? "வி.எம்.எஸ். முஸ்தபா | மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர்" : "V.M.S. Mustafa | MLA, Madurai Central";
+    document.title = tamil ? "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா | மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர்" : "V.M.S. Mustafa | MLA, Madurai Central";
     document.querySelector('meta[name="description"]')?.setAttribute("content", tamil
-      ? "மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர் வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்) அவர்களின் அதிகாரப்பூர்வ இணையதளம்."
+      ? "மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர் மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா அவர்களின் அதிகாரப்பூர்வ இணையதளம்."
       : "Official website of V.M.S. Mustafa (Madhar Badhurudeen), Member of the Legislative Assembly (MLA) for Madurai Central, Tamilaga Vettri Kazhagam (TVK).");
   }, [tamil]);
 
@@ -1623,7 +1623,7 @@ export default function PoliticalPage() {
     <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
 
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
-      <a className="brand" href="#home" aria-label={copy.homeLabel}><img className="brand-symbol" src="/hero-thalaivar.png" alt={tamil ? "கழகத் தலைவர் சின்னம்" : "Party Leader Emblem"} /><span className="brand-name">{tamil ? "வி.எம்.எஸ். முஸ்தபா" : "V.M.S. MUSTAFA"}<small>{copy.brandSubtitle}</small></span></a>
+      <a className="brand" href="#home" aria-label={copy.homeLabel}><img className="brand-symbol" src="/hero-thalaivar.png" alt={tamil ? "கழகத் தலைவர் சின்னம்" : "Party Leader Emblem"} /><span className="brand-name">{tamil ? "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா" : "V.M.S. MUSTAFA"}<small>{copy.brandSubtitle}</small></span></a>
       <nav className={menuOpen ? "navigation is-open" : "navigation"} aria-label={copy.navigationLabel}>
         <div className="nav-links">
           {nav.map(([label, href]) => href ? (
@@ -1718,7 +1718,7 @@ export default function PoliticalPage() {
         </div>
         <div className="hero-caption"><span className="caption-rule" /> {copy.values}</div>
       </div>
-      <div className="hero-portrait-wrap"><div className="portrait-halo" /><img src="/mustafa-hero.png" className="hero-portrait" alt={tamil ? "வி.எம்.எஸ். முஸ்தபா - மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர்" : "V.M.S. Mustafa - MLA, Madurai Central"} /><div className="portrait-label"><span>{tamil ? "சட்டமன்ற உறுப்பினர்" : "HON’BLE MLA"}</span><strong>{tamil ? "வி.எம்.எஸ். முஸ்தபா" : "V.M.S. MUSTAFA"}</strong><small>{tamil ? <>மதுரை மத்திய தொகுதி<br />தமிழக வெற்றிக் கழகம்</> : <>MADURAI CENTRAL<br />TAMILAGA VETTRI KAZHAGAM</>}</small></div></div>
+      <div className="hero-portrait-wrap"><div className="portrait-halo" /><img src="/mustafa-hero.png" className="hero-portrait" alt={tamil ? "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா - மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர்" : "V.M.S. Mustafa - MLA, Madurai Central"} /><div className="portrait-label"><span>{tamil ? "சட்டமன்ற உறுப்பினர்" : "HON’BLE MLA"}</span><strong>{tamil ? "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா" : "V.M.S. MUSTAFA"}</strong><small>{tamil ? <>மதுரை மத்திய தொகுதி<br />தமிழக வெற்றிக் கழகம்</> : <>MADURAI CENTRAL<br />TAMILAGA VETTRI KAZHAGAM</>}</small></div></div>
     </section>
 
     <section className="mandate-strip" aria-label={tamil ? "பொது பொறுப்புகள்" : "Public roles"}>
@@ -1731,13 +1731,13 @@ export default function PoliticalPage() {
       <div className="section-watermark-bg" aria-hidden="true">{tamil ? "அறிமுகம்" : "ABOUT MLA"}</div>
       <div className="about-image-column"><span className="section-index">{copy.aboutIndex}</span><div className="about-image-frame"><img src="/mustafa-about.jpg" alt={copy.imageAlt} loading="lazy" /><span className="image-stamp">{copy.peopleFirst}</span></div><span className="image-note">{copy.imageNote}</span></div>
       <div className="about-copy"><span className="eyebrow">{copy.aboutEyebrow}</span><h2>{copy.aboutTop}<br /><em>{copy.aboutBottom}</em></h2><p className="lead">{copy.aboutLead}</p><p>{copy.aboutBody}</p>
-        <div className="education-block"><div className="education-heading"><GraduationCap size={19} /><span>{copy.education}</span></div><div className="education-items"><div><strong>{tamil ? "10-ஆம் வகுப்பு" : "10th Pass"}</strong><span>{tamil ? "பத்தாம் வகுப்புத் தேர்ச்சி (SSLC)" : "10th Standard Pass (SSLC)"}</span></div><div><strong>{tamil ? "பள்ளி" : "School"}</strong><span>{tamil ? "முஸ்லிம் மேல்நிலைப் பள்ளி, திருவல்லிக்கேணி" : "Muslim Higher Secondary School, Thiruvallikeni"}</span></div><div><strong>2001</strong><span>{tamil ? "நிறைவு செய்த ஆண்டு (S. மதார் பதுருதீன்)" : "Year of Completion (S. Madhar Badhurudeen)"}</span></div></div></div>
+        <div className="education-block"><div className="education-heading"><GraduationCap size={19} /><span>{copy.education}</span></div><div className="education-items"><div><strong>{tamil ? "10-ஆம் வகுப்பு" : "10th Pass"}</strong><span>{tamil ? "பத்தாம் வகுப்புத் தேர்ச்சி (SSLC)" : "10th Standard Pass (SSLC)"}</span></div><div><strong>{tamil ? "பள்ளி" : "School"}</strong><span>{tamil ? "முஸ்லிம் மேல்நிலைப் பள்ளி, திருவல்லிக்கேணி" : "Muslim Higher Secondary School, Thiruvallikeni"}</span></div><div><strong>2001</strong><span>{tamil ? "நிறைவு செய்த ஆண்டு (S. மதார் பதூருதீன்)" : "Year of Completion (S. Madhar Badhurudeen)"}</span></div></div></div>
       </div>
     </section>
 
     <section className="portfolio-section section-pad" id="portfolio">
       <div className="section-watermark-bg" aria-hidden="true">{tamil ? "முக்கிய பணிகள்" : "WORK"}</div>
-      <div className="section-heading"><div><span className="eyebrow">{tamil ? "முக்கிய செயல்பாடுகள்" : "Key Initiatives"}</span><h2>{copy.workTop}<br /><em>{copy.workBottom}</em></h2></div><p>{tamil ? "மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினராக, தத்தனேரி, அசோக் நகர், ஆரப்பாளையம், சிம்மக்கல், எஸ்.எஸ். காலனி மற்றும் எல்லீஸ் நகர் உள்ளிட்ட அனைத்துப் பகுதிகளிலும் அடிப்படை வசதிகளை மேம்படுத்துவதிலும் நலத்திட்டங்களை விரைந்து செயல்படுத்துவதிலும் வி.எம்.எஸ். முஸ்தபா உறுதியுடன் செயல்படுகிறார்." : "As MLA for Madurai Central, V.M.S. Mustafa (Madhar Badhurudeen) is committed to delivering welfare assistance, resolving basic civic issues, and upgrading urban infrastructure across every ward."}</p></div>
+      <div className="section-heading"><div><span className="eyebrow">{tamil ? "முக்கிய செயல்பாடுகள்" : "Key Initiatives"}</span><h2>{copy.workTop}<br /><em>{copy.workBottom}</em></h2></div><p>{tamil ? "மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினராக, தத்தனேரி, அசோக் நகர், ஆரப்பாளையம், சிம்மக்கல், எஸ்.எஸ். காலனி மற்றும் எல்லீஸ் நகர் உள்ளிட்ட அனைத்துப் பகுதிகளிலும் அடிப்படை வசதிகளை மேம்படுத்துவதிலும் நலத்திட்டங்களை விரைந்து செயல்படுத்துவதிலும் மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா உறுதியுடன் செயல்படுகிறார்." : "As MLA for Madurai Central, V.M.S. Mustafa (Madhar Badhurudeen) is committed to delivering welfare assistance, resolving basic civic issues, and upgrading urban infrastructure across every ward."}</p></div>
       <div className="portfolio-grid"><article className="portfolio-card energy-card"><span className="card-number">01</span><Sun size={28} strokeWidth={1.5} /><h3>{copy.energy}</h3><p>{copy.energyText}</p><span className="card-bottom">{copy.energyCaption}</span></article>
         <article className="portfolio-card law-card"><span className="card-number">02</span><Scale size={28} strokeWidth={1.5} /><h3>{copy.law}</h3><p>{copy.lawText}</p><span className="card-bottom">{copy.lawCaption}</span></article>
         <div className="quote-card"><span className="quote-mark">“</span><blockquote>{copy.quote}</blockquote><span className="quote-credit">{copy.quoteCaption}</span></div>
@@ -1963,8 +1963,8 @@ export default function PoliticalPage() {
       <a className="footer-brand" href="#home">
         <img className="brand-symbol footer-symbol" src="/hero-thalaivar.png" alt="" />
         <span className="footer-identity">
-          <strong>{tamil ? "வி.எம்.எஸ். முஸ்தபா" : "V.M.S. MUSTAFA"}</strong>
-          <small>{tamil ? "மதார் பதுருதீன் · தமிழ்நாடு" : "MADHAR BADHURUDEEN · TAMIL NADU"}</small>
+          <strong>{tamil ? "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா" : "V.M.S. MUSTAFA"}</strong>
+          <small>{tamil ? "மதுரை மத்தியம் · தமிழ்நாடு" : "MADHAR BADHURUDEEN · TAMIL NADU"}</small>
           <small>{tamil ? "மதுரை மத்திய தொகுதி சட்டமன்ற உறுப்பினர்" : "MLA · MADURAI CENTRAL"}</small>
         </span>
       </a>

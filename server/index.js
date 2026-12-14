@@ -1336,7 +1336,7 @@ app.post('/api/admin/petitions/:id/update-status', requireAdminAuth, async (req,
         petition_id: petitionId,
         status,
         comments: historyRemark,
-        updated_by: 'வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்'
+        updated_by: 'மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்'
       });
     assertNoDbError(insertHistoryError, 'Failed to record status history');
 
@@ -1349,7 +1349,7 @@ app.post('/api/admin/petitions/:id/update-status', requireAdminAuth, async (req,
       historyItem: {
         status,
         comments: historyRemark,
-        updatedBy: 'வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்',
+        updatedBy: 'மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்',
         date: new Date().toISOString()
       }
     });

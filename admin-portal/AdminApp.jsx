@@ -483,7 +483,7 @@ export default function AdminApp() {
               {tamil ? "தமிழ்நாடு சட்டமன்ற உறுப்பினர் அலுவலகம்" : "TAMIL NADU LEGISLATIVE ASSEMBLY"}
             </span>
             <h1 className="admin-page-title">
-              {tamil ? "வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்" : "Office of V.M.S. Mustafa, MLA"}
+              {tamil ? "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்" : "Office of V.M.S. Mustafa, MLA"}
             </h1>
             <p className="admin-page-subtitle">
               {tamil
@@ -597,7 +597,7 @@ export default function AdminApp() {
           <img src="/hero-thalaivar.png" alt="Emblem" className="admin-topbar-emblem" />
           <div>
             <h1 className="admin-topbar-title">
-              {tamil ? "வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்" : "Office of V.M.S. Mustafa, MLA"}
+              {tamil ? "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம்" : "Office of V.M.S. Mustafa, MLA"}
             </h1>
             <span className="admin-topbar-subtitle">
               {tamil
@@ -1222,7 +1222,7 @@ export default function AdminApp() {
                 </h3>
                 <small style={{ color: "#6b5a51" }}>
                   {tamil
-                    ? "வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம் · மதுரை மத்தியம்"
+                    ? "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா தொகுதி அலுவலகம் · மதுரை மத்தியம்"
                     : "Office of V.M.S. Mustafa, MLA · Madurai Central Constituency"}
                 </small>
               </div>

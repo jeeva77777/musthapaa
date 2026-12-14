@@ -74,7 +74,7 @@ const WARD_MARKERS = [
     categoryEn: "MLA Constituency Office",
     color: "#f59e0b", // Warm Amber
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="2" y1="21" x2="22" y2="21"/><path d="M4 10v11M8 10v11M12 10v11M16 10v11M20 10v11M12 2L2 7h20L12 2z"/></svg>`,
-    titleTa: "வி.எம்.எஸ். முஸ்தபா எம்.எல்.ஏ அலுவலகம் & மக்கள் மையம்",
+    titleTa: "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா எம்.எல்.ஏ அலுவலகம் & மக்கள் மையம்",
     titleEn: "V.M.S. Mustafa MLA Constituency Office & Citizen Hub",
     locationTa: "சிம்மக்கல் / எஸ்.எஸ். காலனி, மதுரை மத்தியம், மதுரை",
     locationEn: "Simmakkal / SS Colony, Madurai Central, Madurai",
@@ -453,7 +453,7 @@ export default function ConstituencyMap({ tamil = true }) {
         </div>
         <p>
           {tamil
-            ? "சட்டமன்ற உறுப்பினர் வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்) அவர்களின் மதுரை மத்திய சட்டமன்ற தொகுதிக்குட்பட்ட முக்கிய வார்டு எல்லைகள், குடிமக்கள் சேவை மையங்கள், மருத்துவமனை, தீயணைப்பு, மின்சார வாரிய அலுவலகம் (EB Office) மற்றும் காவல் நிலையங்களின் ஒருங்கிணைந்த வரைபடம். எந்தவொரு இடத்தையும் கிளிக் செய்தால் நேரடியாக Google Maps வழிகாட்டல் (Directions) திறக்கும்."
+            ? "சட்டமன்ற உறுப்பினர் மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா அவர்களின் மதுரை மத்திய சட்டமன்ற தொகுதிக்குட்பட்ட முக்கிய வார்டு எல்லைகள், குடிமக்கள் சேவை மையங்கள், மருத்துவமனை, தீயணைப்பு, மின்சார வாரிய அலுவலகம் (EB Office) மற்றும் காவல் நிலையங்களின் ஒருங்கிணைந்த வரைபடம். எந்தவொரு இடத்தையும் கிளிக் செய்தால் நேரடியாக Google Maps வழிகாட்டல் (Directions) திறக்கும்."
             : "Interactive ward boundary map of Madurai Central Assembly Constituency, Madurai, represented by MLA V.M.S. Mustafa (Madhar Badhurudeen), highlighting key administrative offices, healthcare facilities, fire and rescue station, TANGEDCO EB office, and public safety centers. Click any location to open Google Maps directions directly."}
         </p>
       </div>

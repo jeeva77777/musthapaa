@@ -18,7 +18,7 @@ const MLA_OFFICE = {
   titleEn: "MLA Office",
   titleTa: "எம்.எல்.ஏ அலுவலகம்",
   fullTitleEn: "V.M.S. Mustafa (Madhar Badhurudeen) MLA Constituency Office & Citizen Hub",
-  fullTitleTa: "வி.எம்.எஸ். முஸ்தபா (மதார் பதுருதீன்) எம்.எல்.ஏ அலுவலகம் & மக்கள் மையம்",
+  fullTitleTa: "மதார் பதூருதீன் (எ) வி.எம்.எஸ். முஸ்தபா எம்.எல்.ஏ அலுவலகம் & மக்கள் மையம்",
   addressEn: "Madurai Central Assembly Constituency Office, Simmakkal / SS Colony, Madurai, Tamil Nadu 625001",
   addressTa: "மதுரை மத்திய சட்டமன்றத் தொகுதி அலுவலகம், சிம்மக்கல் / எஸ்.எஸ். காலனி, மதுரை, தமிழ்நாடு 625001",
   email: "mlamaduraicentral@tn.gov.in",
